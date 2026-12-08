@@ -84,7 +84,7 @@ Decided 2026-12-08:
 - **Synthesiser output:** a vanilla 1-gene **genepack**, so it also works with the vanilla gene bank and assembler.
 - **Nutritious Cum:** **reimplement** with our own code, defNames and textures. Placeholders until art exists.
 - **Exclusions:** incompatible with **both** Transhumanist and Flesh Purity (vanilla tag `FleshAugmentation`).
-- Meme defName `GM_GeneticMastery`. Its icon is `Textures/UI/Memes/GM_GeneticMastery.png` (256 px, from the author's art).
+- Meme defName `GM_GeneticMastery`. Its icon is the vanilla xenogerm texture, which the author preferred over generated art.
 
 - Nutritious Cum reimplemented with the same numbers. Additions: the two genes are mutually exclusive
   (`exclusionTags`), and the cumslut stomach installs like a vanilla prosthetic.
