@@ -55,7 +55,7 @@
     <defName>GM_FabricateArchiteGene</defName>
     <label>fabricate archite gene</label>
     <researchPrerequisite>Archogenetics</researchPrerequisite>
-    <description>Extract DNA from cum and fabricate a genepack holding one chosen archite gene. Costs 100 cum per point of complexity plus metabolism (counted as a positive number), at least 100, plus the gene's archite capsules.</description>
+    <description>Extract DNA from cum and fabricate a genepack holding one chosen archite gene. Costs 100 cum per point of complexity plus metabolism (counted as a positive number), at least 100, doubled for archite genes, plus the gene's archite capsules.</description>
     <ingredients>
       <li>
         <filter>

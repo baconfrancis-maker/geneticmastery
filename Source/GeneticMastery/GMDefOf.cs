@@ -14,7 +14,7 @@ namespace GeneticMastery
 		public static ThingDef Cumpilation_Cum = null!;
 
 		public static MemeDef GM_GeneticMastery = null!;
-		public static JobDef GM_LoadGenepackIntoPod = null!;
+		public static JobDef GM_ImplantGenepack = null!;
 
 		// Ideology (a hard dependency).
 		public static ThingDef BiosculpterPod = null!;

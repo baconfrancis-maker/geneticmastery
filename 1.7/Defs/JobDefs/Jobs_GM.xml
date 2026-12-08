@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
+  <!-- Fetch a genepack (from the ground or a gene bank), load it into a biosculpter pod and start the gene implant cycle. -->
   <JobDef>
-    <defName>GM_LoadGenepackIntoPod</defName>
-    <driverClass>GeneticMastery.JobDriver_LoadGenepackIntoPod</driverClass>
-    <reportString>loading TargetA into TargetB.</reportString>
-    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    <defName>GM_ImplantGenepack</defName>
+    <driverClass>GeneticMastery.JobDriver_ImplantGenepack</driverClass>
+    <reportString>fetching TargetA for gene implant.</reportString>
+    <casualInterruptible>false</casualInterruptible>
   </JobDef>
 
 </Defs>

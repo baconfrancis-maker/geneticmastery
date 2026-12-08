@@ -46,15 +46,16 @@ A patch swaps the `GeneAssembler` class for `Building_GeneAssemblerWithBills` (a
 Gene assemblers built before the mod was enabled keep the old class: deconstruct and rebuild them to get the tab.
 Bills: *fabricate gene* (Xenogermination) and *fabricate archite gene* (Archogenetics). `Bill_FabricateGene` stores
 the chosen gene, picked in `Dialog_PickGene`, a grid of gene cards like the vanilla xenotype editor.
-`RecipeWorker_FabricateGene.GetIngredientCount` charges max(100, (complexity + |metabolism|) x 100) cum, plus archite capsules.
+`RecipeWorker_FabricateGene.GetIngredientCount` charges max(100, (complexity + |metabolism|) x 100) cum (x2 for archite genes), plus archite capsules.
 On completion the bill spawns a one-gene genepack. New fabrication bills are swapped in by a postfix on
 `BillUtility.MakeNewBill`.
 
 ### Biosculpter gene cycles
 `1.7/Patches/BiosculpterPod_GM_GeneCycles.xml` adds two cycles to the vanilla pod (`GeneCycles.cs`):
-`CompBiosculpterPod_ImplantGenepackCycle` (holds a genepack, hauled in by `WorkGiver_LoadGenepackIntoPod` /
-`JobDriver_LoadGenepackIntoPod`) and `CompBiosculpterPod_RemoveGeneCycle` (cum cost via the vanilla
-`extraRequiredIngredients`). Postfixes on `CompBiosculpterPod.CannotUseNowCycleReason` and
+`CompBiosculpterPod_ImplantGenepackCycle` (right-click option; `JobDriver_ImplantGenepack` fetches the genepack from
+the ground or a gene bank, loads it and calls `TryAcceptPawn`) and `CompBiosculpterPod_RemoveGeneCycle` (right-click
+option; cum cost via the vanilla `extraRequiredIngredients` on a per-pod copy of its properties, then the vanilla
+enter job). Postfixes on `CompBiosculpterPod.CannotUseNowCycleReason` and
 `CannotUseNowPawnCycleReason` add our rules: the meme, the metabolism limit, the chosen pawn.
 
 ### Cum nutrition (reimplements the Nutritious Cum mod)

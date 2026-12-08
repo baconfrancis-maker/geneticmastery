@@ -12,10 +12,17 @@ namespace GeneticMastery
 	{
 		public const int CumPerPoint = 100;
 		public const int MinCumCost = 100;
+		public const int ArchiteCumMultiplier = 2;
 
-		/// <summary>(complexity + |metabolism|) x 100 cum, at least 100 (for genes with no other cost).</summary>
-		public static int CumCost(GeneDef gene) =>
-			Math.Max(MinCumCost, (gene.biostatCpx + Math.Abs(gene.biostatMet)) * CumPerPoint);
+		/// <summary>
+		/// (complexity + |metabolism|) x 100 cum, at least 100 (for genes with no other cost); archite genes x2.
+		/// Also the price of removing the gene in the biosculpter pod.
+		/// </summary>
+		public static int CumCost(GeneDef gene)
+		{
+			int cost = Math.Max(MinCumCost, (gene.biostatCpx + Math.Abs(gene.biostatMet)) * CumPerPoint);
+			return IsArchite(gene) ? cost * ArchiteCumMultiplier : cost;
+		}
 
 		public static int ArchiteCost(GeneDef gene) => Math.Max(0, gene.biostatArc);
 

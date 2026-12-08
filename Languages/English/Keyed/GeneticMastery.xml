@@ -9,27 +9,24 @@
   <!-- Biosculpter pod gene cycles -->
   <GM_CycleNeedsMeme>only for followers of an ideoligion with the {MEME} meme</GM_CycleNeedsMeme>
   <GM_CycleNoGenes>this pawn can't have genes</GM_CycleNoGenes>
-  <GM_NoGenepackLoaded>no genepack loaded</GM_NoGenepackLoaded>
-  <GM_GenepackOnItsWay>waiting for the genepack to be loaded</GM_GenepackOnItsWay>
-  <GM_AlreadyHasGenes>already has every gene in the genepack</GM_AlreadyHasGenes>
+  <GM_PodNotReady>the pod isn't ready</GM_PodNotReady>
+  <GM_NoGenepackLoaded>use "start cycle with a genepack" in the pod's right-click menu</GM_NoGenepackLoaded>
+  <GM_AlreadyHasGenes>already has every gene in it</GM_AlreadyHasGenes>
   <GM_MetabolismTooLow>metabolism would drop to {0} (the limit is {1})</GM_MetabolismTooLow>
+  <GM_ImplantGenepackOption>Start {0} cycle with a genepack...</GM_ImplantGenepackOption>
+  <GM_InGeneBank>in gene bank</GM_InGeneBank>
+  <GM_NoGenepacksAvailable>No reachable genepacks on the ground or in gene banks</GM_NoGenepacksAvailable>
+  <GM_ImplantGenepackReport>implanting {0}.</GM_ImplantGenepackReport>
+  <GM_CouldNotEnterPod>{PAWN_labelShort} could not enter the biosculpter pod. The genepack was left inside it.</GM_CouldNotEnterPod>
   <GM_GenesImplanted>{PAWN_labelShort} gained the xenogenes: {1}.</GM_GenesImplanted>
   <GM_LoadedGenepack>Loaded: {0}</GM_LoadedGenepack>
-  <GM_LoadGenepack>Load genepack</GM_LoadGenepack>
-  <GM_ChangeGenepack>Change genepack</GM_ChangeGenepack>
-  <GM_LoadGenepackDesc>Choose a genepack for the gene implant cycle. A hauler brings it to the pod. Genepacks inside gene banks must be taken out first.</GM_LoadGenepackDesc>
-  <GM_LoadGenepackWanted>Waiting for a hauler to bring {0}. Click to choose another genepack.</GM_LoadGenepackWanted>
-  <GM_CancelGenepack>(don't load a genepack)</GM_CancelGenepack>
-  <GM_NoGenepacksOnMap>No genepacks lying on the map</GM_NoGenepacksOnMap>
   <GM_EjectGenepack>Eject genepack</GM_EjectGenepack>
   <GM_EjectGenepackDesc>Take {0} out of the pod.</GM_EjectGenepackDesc>
-  <GM_NoGeneChosen>no gene chosen to remove</GM_NoGeneChosen>
+  <GM_RemoveGeneOption>Start {0} cycle...</GM_RemoveGeneOption>
+  <GM_NoGeneChosen>use "start gene removal cycle" in the pod's right-click menu to pick the gene</GM_NoGeneChosen>
   <GM_GeneRemovalOtherPawn>the chosen gene belongs to {PAWN_labelShort}</GM_GeneRemovalOtherPawn>
   <GM_NoSuchXenogene>no longer has the xenogene {0}</GM_NoSuchXenogene>
+  <GM_NoXenogenes>has no xenogenes</GM_NoXenogenes>
   <GM_GeneRemoved>{PAWN_labelShort} lost the xenogene {1}.</GM_GeneRemoved>
-  <GM_ChooseGeneToRemove>Choose gene to remove</GM_ChooseGeneToRemove>
-  <GM_ChooseGeneToRemoveDesc>Choose a colonist and one of their xenogenes for the gene removal cycle.</GM_ChooseGeneToRemoveDesc>
   <GM_ChosenGeneToRemove>Removing {0} from {PAWN_labelShort}.</GM_ChosenGeneToRemove>
-  <GM_CancelGeneRemoval>(don't remove a gene)</GM_CancelGeneRemoval>
-  <GM_NoXenogenes>No colonists here have xenogenes</GM_NoXenogenes>
 </LanguageData>

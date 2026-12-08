@@ -93,7 +93,7 @@ Decided 2026-12-08:
   author chose to reuse the **vanilla gene assembler** instead: it gets a Bills tab next to its xenogerm assembly,
   worked under the Research work type. Research follows the vanilla branch: *fabricate gene* needs Xenogermination, and *fabricate archite gene* needs
   Archogenetics (Xenogermination -> Gene processor -> Archogenetics). Adding a bill opens a gene picker laid out
-  like the xenotype editor (card grid, collapsible categories, search). The cost is max(100, (complexity + |metabolism|) x 100) cum,
+  like the xenotype editor (card grid, collapsible categories, search). The cost is max(100, (complexity + |metabolism|) x 100) cum, doubled for archite genes (2026-12-09),
   set by the author on 2026-12-08. Work 4000, Intellectual 6. Output is one vanilla genepack.
 
 - **Art (2026-12-08):** only the mod logo (`About/Preview.png`) is custom. Everything else reuses vanilla graphics,
@@ -103,9 +103,11 @@ Decided 2026-12-08:
   (pod speed rules apply, so Biosculpting: Accelerated is faster). No research: only pawns whose ideoligion has the
   Genetic Mastery meme may use them.
   - *Gene implant:* adds the genes of a loaded genepack as xenogenes, next to the existing ones (a xenogerm
-    replaces them instead). The genepack is used up. The player picks a genepack with a pod button and a hauler
-    brings it. Keeps the vanilla metabolism limit (total metabolism >= -5).
-  - *Gene removal:* removes one chosen xenogene (never endogenes) from one chosen pawn. Costs 100 cum, which the
-    pawn brings along like the medicine for bioregeneration.
+    replaces them instead). The genepack is used up. Keeps the vanilla metabolism limit (total metabolism >= -5).
+  - *Gene removal:* removes one chosen xenogene (never endogenes). Costs as much cum as fabricating that gene
+    (decided 2026-12-09; was a flat 100). The pawn brings the cum along like the medicine for bioregeneration.
+  - **Two steps (2026-12-09):** fabricate the genepack, then right-click the pod with the pawn and pick a genepack
+    (from the ground or a gene bank) or a xenogene. The pawn fetches what is needed and climbs in.
+  - **No complexity cap** for the pod: overdoing genes is part of the fun (author, 2026-12-09). Cost balances it.
 
 - **Research (2026-12-08):** the meme grants no research. Gene fabrication needs the normal research (author's choice).

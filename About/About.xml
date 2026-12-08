@@ -19,13 +19,14 @@ Genetic Mastery adds an ideoligion that treats the genome as something to be per
 <b><color=#8fd3e0>Gene fabrication</color></b>
 - The vanilla gene assembler gets a Bills tab: fabricate a genepack holding any single gene you choose.
 - Pick the gene in a picker laid out like the xenotype editor, with search and categories.
-- Costs cum: 100 per point of complexity plus metabolism (at least 100). Archite genes also cost their archite capsules.
+- Costs cum: 100 per point of complexity plus metabolism (at least 100). Archite genes cost double, plus their archite capsules.
 - Needs Xenogermination research; archite genes need Archogenetics.
 
 <b><color=#8fd3e0>Biosculpter gene cycles</color></b>
 Two 1-hour cycles, only for followers of Genetic Mastery:
 - <b>Gene implant:</b> adds a genepack's genes as xenogenes, next to the ones the pawn already has. The genepack is used up. The vanilla metabolism limit still applies.
-- <b>Gene removal:</b> removes one chosen xenogene for 100 cum.
+- <b>Gene removal:</b> removes one chosen xenogene for as much cum as fabricating it.
+Right-click the pod with a pawn and pick a genepack or gene: the pawn fetches what is needed, even from a gene bank, and climbs in.
 
 <b><color=#8fd3e0>Cum nutrition</color></b>
 - Pawns treat cum as tasty raw food.
