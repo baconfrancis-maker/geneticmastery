@@ -108,5 +108,4 @@ Decided 2026-12-08:
   - *Gene removal:* removes one chosen xenogene (never endogenes) from one chosen pawn. Costs 100 cum, which the
     pawn brings along like the medicine for bioregeneration.
 
-Still open:
-- Should the meme also grant research (e.g. Xenogermination) on game start? Possible in code; asked the author.
+- **Research (2026-12-08):** the meme grants no research. Gene fabrication needs the normal research (author's choice).
