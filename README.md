@@ -1,83 +1,158 @@
 # Genetic Mastery
 
-*Humanity must evolve itself to perfection.* A RimJobWorld add-on for RimWorld **1.7**.
+*"Humanity must evolve itself to perfection."*
 
-## Layout
-```
-About/About.xml              mod metadata (packageId baconfrancis.geneticmastery)
-LoadFolders.xml              1.7 only; optional integrations load via IfModActive
-1.7/                         always loaded (Defs/, Patches/, Assemblies/ for the core, when there is one)
-1.7/Mods/RJWQuirks/          loaded only with rjw.quirks active
-Source/                      C# projects; Directory.Build.props holds the shared 1.7 build settings
-Tools/ApiDump/               lists real 1.7 game API (types, methods, private ones too)
-```
+A RimJobWorld add-on for RimWorld **1.7**. It adds an ideoligion that treats the genome as something to be perfected,
+and the tools to do it: **grow any gene from cum**, then **add it to a pawn, or take one away, in the biosculpter
+pod**. Cum becomes a real resource, and pawns who live on it can be bred for it.
 
-## Building
-```bash
-cd Source/GeneticMastery && dotnet build -c Release          # core
-cd Source/GeneticMastery.Quirks && dotnet build -c Release   # rjw-quirks integration
-```
-Each project writes its DLL straight into the matching `1.7/.../Assemblies/` folder.
-If the game is somewhere else, add `-p:RimWorldDir=D:\path\to\RimWorld\`.
+- [What it adds](#what-it-adds)
+- [Requirements](#requirements)
+- [How to play](#how-to-play)
+- [Getting enough cum](#getting-enough-cum)
+- [Mod settings](#mod-settings)
+- [FAQ](#faq)
+- [Credits and license](#credits-and-license)
 
-### Notes on 1.7
-- 1.7 runs on **.NET 10 (CoreCLR)**: target `net10.0`. Game references are `Assembly-CSharp.dll`, `UnityStubs.dll`
-  and `Waylith.dll` in the RimWorld root. Harmony comes from workshop item 2009463077 `/1.7/`.
-- Most RJW mods still ship net472 DLLs from their `1.6/` folders, and they load fine on 1.7. Referencing them works,
-  as long as our code doesn't touch members whose signatures use Unity types.
-- The 1.7 API differs from 1.6 in places, e.g. `Pawn_GeneTracker.Notify_GenesChanged` is now private. Check with
-  `cd Tools/ApiDump && dotnet run -- "../../../../Assembly-CSharp.dll" "<typeRegex>" "<memberRegex>"`.
+Modders and the curious: see [docs/TECHNICAL.md](docs/TECHNICAL.md) for how it works inside, and
+[docs/DESIGN.md](docs/DESIGN.md) for the design decisions.
 
-## Features
-### Genes grant rjw-quirks quirks (`GeneticMastery.Quirks`)
-Put `GrantQuirksExtension` on any GeneDef:
-```xml
-<modExtensions>
-  <li Class="GeneticMastery.Quirks.GrantQuirksExtension"><quirks><li>Cumslut</li></quirks></li>
-</modExtensions>
-```
-Pawns with that gene active get the quirk when the gene is added, when they are generated, and on game load
-(so existing saves are covered). The quirk's own requirements still apply. The quirk stays if the gene is removed.
-Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Genes_GM_Quirks.xml`).
+## What it adds
 
-### Gene fabrication (at the vanilla gene assembler)
-A patch swaps the `GeneAssembler` class for `Building_GeneAssemblerWithBills` (adds a bill stack) and adds the
-`ITab_GeneFabricationBills` tab. Bills are worked under **Research** via `GM_DoBillsGeneFabricator`.
-Gene assemblers built before the mod was enabled keep the old class: deconstruct and rebuild them to get the tab.
-Bills: *fabricate gene* (Xenogermination) and *fabricate archite gene* (Archogenetics). `Bill_FabricateGene` stores
-the chosen gene, picked in `Dialog_PickGene`, a grid of gene cards like the vanilla xenotype editor.
-`RecipeWorker_FabricateGene.GetIngredientCount` charges max(100, (complexity + |metabolism|) x 100) cum (x2 for archite genes), plus archite capsules.
-On completion the bill spawns a one-gene genepack. New fabrication bills are swapped in by a postfix on
-`BillUtility.MakeNewBill`.
+| | |
+|---|---|
+| **Genetic Mastery meme** | A transhumanist-style meme built around perfecting the body through genes. |
+| **Gene fabrication** | The vanilla gene assembler gets a Bills tab: turn cum into a genepack holding **any single gene**. |
+| **Gene implant cycle** | A 1-hour biosculpter cycle that **adds** a genepack's genes to a pawn, keeping the genes they already have. |
+| **Gene removal cycle** | A 1-hour biosculpter cycle that removes one xenogene. |
+| **Cum tank** | Every biosculpter pod gets a tank that haulers keep filled with cum; the gene cycles draw from it. |
+| **Cum nutrition** | Cum is tasty food, two cum digestion genes and two matching artificial stomachs. |
+| **RJW Quirks support** | With RJW Quirks active, the cum digestion genes grant the Cumslut quirk. |
 
-### Biosculpter gene cycles
-`1.7/Patches/BiosculpterPod_GM_GeneCycles.xml` adds two cycles to the vanilla pod (`GeneCycles.cs`):
-`CompBiosculpterPod_ImplantGenepackCycle` (right-click option; `JobDriver_ImplantGenepack` fetches the genepack from
-the ground or a gene bank, loads it and queues the vanilla enter job) and `CompBiosculpterPod_RemoveGeneCycle` (right-click
-option, then the vanilla enter job). Both take their cum from a `CompRefuelable` cum tank on the pod (added by the
-same patch); a postfix on `CompBiosculpterPod.TryAcceptPawn` pays when the pawn enters. Postfixes on `CompBiosculpterPod.CannotUseNowCycleReason` and
-`CannotUseNowPawnCycleReason` add our rules: the meme, the metabolism limit, the chosen pawn.
+No new buildings: everything uses the vanilla gene assembler and biosculpter pod, and vanilla graphics.
 
-### Mod settings
-`Settings.cs`: `GMSettings` (saved by `GeneticMasteryMod`). Costs and the meme toggle are read live;
-work amount, cycle length and tank size are written into the defs at startup and when the window closes
-(`ApplyToDefs`). Defaults are the balance in `docs/DESIGN.md`.
+## Requirements
+- RimWorld 1.7 with **Ideology** and **Biotech**
+- [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)
+- [RimJobWorld](https://gitgud.io/Ed86/rjw)
+- [Cumpilation](https://github.com/vegapnk/Cumpilation): provides the cum item and the ways to collect it
+- Optional: RJW Quirks, rjw-genes (great together, see [Getting enough cum](#getting-enough-cum))
 
-### Cum nutrition (reimplements the Nutritious Cum mod)
-- Stats `GM_CumNutritionFactor`, `GM_NonCumNutritionFactor` (scale food nutrition; patch on `FoodUtility.NutritionForEater`)
-  and `GM_StuffedNutritionPerHour` (fed by a comp patched onto Cumpilation's `Cumpilation_Cumstuffed` hediff).
-- Genes `GM_CumDigestion` (cum x2.5) and `GM_HyperCumDigestion` (cum x5, other food x0.2), mutually exclusive.
-- Stomachs `GM_CumDigestionStomach` (bionic) and `GM_CumslutStomach` (prosthetic), same effects as the genes.
-- Cum is `RawTasty`. Marked `incompatibleWith` the old `sugg.nutritious.cum`.
+Load it after the mods above. It **replaces Nutritious Cum**: don't use both.
 
-## Credits
+**Installing:** put the `GeneticMastery` folder (this repository) into `RimWorld/Mods/` and enable it.
+
+## How to play
+
+### 1. Adopt the meme
+When you create or reform your ideoligion, pick the **Genetic Mastery** meme. It can't be combined with
+Transhumanist or Flesh Purity, and it requires one of these precepts:
+- accelerated biosculpting
+- demanded age reversal
+- approved body modification
+- not minding nutrient paste
+
+Accelerated biosculpting is a good pick, because it speeds up every pod cycle.
+
+The meme also unlocks transhumanist floors, the sleep accelerator and the neural supercharger, and gives a techist
+style. Only followers of the meme can use the gene cycles (you can turn this off in the settings).
+
+### 2. Fabricate a gene
+1. Research **Xenogermination**. For archite genes you also need **Archogenetics**.
+2. Select a **gene assembler**, open its **Bills** tab and add **fabricate gene** (or **fabricate archite gene**).
+3. A gene picker opens, laid out like the xenotype editor. Search or browse, click a gene, and accept. Hover a gene
+   to see its cost. You can change the gene later with the button under the bill.
+4. A colonist with Intellectual 6+ and the Research work type brings the cum and fabricates the genepack.
+
+**Cost:** 100 cum per point of complexity plus metabolism (metabolism counts as a positive number), at least 100.
+Archite genes cost double, plus their archite capsules.
+
+> Gene assemblers built **before** you enabled the mod don't get the Bills tab. Deconstruct and rebuild them.
+
+### 3. Fill the cum tank
+Every biosculpter pod now has a **cum tank** (up to 5000). Haulers fill it on their own up to the target level shown
+in the pod's info panel (default 300). Raise the target with the slider before big implants, turn auto-refuel off
+to stop it, or eject the cum to get it back.
+
+### 4. Implant a gene
+1. Make sure the pod has nutrition loaded and is empty.
+2. Select the pawn, right-click the pod and choose **Start gene implant cycle with a genepack…**
+3. Pick a genepack. Genepacks on the ground and in gene banks are listed with their cost for this pawn. Ones that
+   would add nothing, break the metabolism limit or cost more than the tank holds are greyed out with the reason.
+4. The pawn fetches the genepack (taking it out of the gene bank if needed), loads it and climbs in. One hour later
+   they have the new genes as xenogenes, and the genepack is used up.
+
+**Cost:** 50 cum per point of the pawn's **total complexity after the implant**, counting all their genes. The more
+a pawn has been modified, the more each new gene costs. Example: a pawn at complexity 12 implanting a
+3-complexity gene pays 750 cum.
+
+Unlike a xenogerm, an implant **adds** genes instead of replacing the pawn's xenogenes, so you can keep stacking.
+The vanilla metabolism limit (−5) still applies.
+
+### 5. Remove a gene
+Select the pawn, right-click the pod and choose **Start gene removal cycle…**, then pick one of their xenogenes.
+Native genes (endogenes) can't be removed. It costs as much cum as fabricating that gene, from the tank.
+
+### Cum as food
+- Pawns treat cum as tasty raw food.
+- **Cum digestion** gene: cum gives 250% nutrition, and being cumstuffed slowly feeds the pawn.
+- **Hyper cum digestion** gene: cum gives 500% nutrition, all other food only 20%.
+- The **cum digestion stomach** (bionic) and **cumslut stomach** (prosthetic) give the same effects to pawns without
+  the genes.
+- With RJW Quirks, both genes grant the **Cumslut** quirk.
+
+## Getting enough cum
+Cum comes from Cumpilation's gatherers: each orgasm into one makes about 1 cum per 25 fluid. An average human makes
+about 20 fluid, so **1 cum per orgasm**. That is slow, so dedicated producers pay off. Everything below multiplies
+the same fluid output, so they stack:
+
+| Source | Effect | Notes |
+|---|---|---|
+| *Much fluid* / *very much fluid* gene (rjw-genes) | x3 / **x15** | applied once, when the gene is added |
+| *Evergrowth* gene (rjw-genes) | grows the penis to max size (x2) in ~5 days, then x1.05 fluid per day | stops boosting fluid at multiplier 100 (about 40 days with very much fluid) |
+| *Fluid increase* biosculpter cycle (Cumpilation) | **x1.3 per cycle**, permanent | 2.25 days per cycle, no cap; accelerated biosculpting halves it |
+| *Lecithin* (Cumpilation, drug lab) | x1.5 for ~2 days | worth it only on a producer who orgasms often |
+
+A pawn with very much fluid reaches multiplier 100 after about 7 fluid increase cycles (roughly two weeks of pod
+time, one with accelerated biosculpting): about **80 cum per orgasm**, or **160** once evergrowth has grown the penis
+to maximum size. Evergrowth alone gets there in about 40 days. Pod cycles keep going past that; evergrowth doesn't.
+
+## Mod settings
+Options → Mod settings → **Genetic Mastery**. Every slider shows its default.
+
+| Setting | Default |
+|---|---|
+| Fabrication: cum per point / minimum cost | 100 / 100 |
+| Fabrication: archite cum multiplier | x2 |
+| Fabrication: work amount | 4000 |
+| Gene cycles need the meme | on |
+| Gene cycle length | 1 hour |
+| Implant: cum per complexity point | 50 (0 = free) |
+| Removal: cost as a share of the fabrication cost | 100% (0% = free) |
+| Cum tank size | 5000 |
+
+## FAQ
+**My gene assembler has no Bills tab.** It was built before the mod was enabled. Rebuild it.
+
+**The pawn walked to the gene bank but nothing happened.** The genepack may have been moved or used meanwhile. Order
+it again.
+
+**The pawn loaded the genepack but didn't get in.** The genepack stays in the pod. Use the vanilla gene implant cycle
+option on the pod, or the **Eject genepack** button.
+
+**Why does the pod show a cum tank even for colonists who don't follow the meme?** The tank belongs to the pod.
+It sits unused unless someone runs a gene cycle.
+
+**Can I use it on an existing save?** Yes. Existing biosculpter pods get the tank and cycles. Gene assemblers need
+rebuilding.
+
+## Credits and license
 - **Nutritious Cum** by **sugg** (https://gitgud.io/nazeeeem/nutritious-cum): the cum digestion genes, the stomachs
   and "nutrition while cumstuffed" are based on that mod's features and numbers. They're reimplemented here for
   RimWorld 1.7 with new code; no code or art was copied. Thanks to sugg for the original idea and design.
+- Built on RimJobWorld, Cumpilation, rjw-genes and RJW Quirks, whose mechanics this mod uses and explains.
 
-## License
-MIT (see `LICENSE`): anyone may use, change and redistribute this mod, including its logo, as long as the
-copyright notice is kept. This covers only this mod's own files. RimWorld's textures, which the mod uses by path,
-are not included and stay Ludeon's. The mods it depends on keep their own licenses (Cumpilation: AGPL-3.0;
-RJW and RJW Quirks: MIT); none of their code or files are included here. Nutritious Cum's features are
-reimplemented in new code and credited in `About/About.xml`.
+**License:** MIT (see [LICENSE](LICENSE)): anyone may use, change and redistribute this mod, including its logo, as
+long as the copyright notice is kept. This covers only this mod's own files. RimWorld's textures, which the mod uses
+by path, are not included and stay Ludeon's. The mods it depends on keep their own licenses (Cumpilation:
+AGPL-3.0; RJW and RJW Quirks: MIT); none of their code or files are included here.
