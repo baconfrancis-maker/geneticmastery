@@ -46,3 +46,8 @@ Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Ge
 - Genes `GM_CumDigestion` (cum x2.5) and `GM_HyperCumDigestion` (cum x5, other food x0.2), mutually exclusive.
 - Stomachs `GM_CumDigestionStomach` (bionic) and `GM_CumslutStomach` (prosthetic), same effects as the genes.
 - Cum is `RawTasty`. Marked `incompatibleWith` the old `sugg.nutritious.cum`.
+
+## Credits
+- **Nutritious Cum** by **sugg** (https://gitgud.io/nazeeeem/nutritious-cum): the cum digestion genes, the stomachs
+  and "nutrition while cumstuffed" are based on that mod's features and numbers. They're reimplemented here for
+  RimWorld 1.7 with new code; no code or art was copied. Thanks to sugg for the original idea and design.

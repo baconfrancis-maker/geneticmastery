@@ -6,7 +6,10 @@
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
-	<description>Humanity must evolve itself to perfection.</description>
+	<description>Humanity must evolve itself to perfection.
+
+Credits:
+- Cum digestion genes and stomachs are based on Nutritious Cum by sugg (https://gitgud.io/nazeeeem/nutritious-cum), reimplemented for RimWorld 1.7. Thanks to sugg for the original idea and design.</description>
 
 	<modDependencies>
 		<li>

@@ -55,6 +55,8 @@ Description, along the lines of: *"Humanity must evolve itself to perfection."*
 
 ## 4. Nutritious Cum, absorbed [spec] - DONE (step 2)
 
+Credited in About.xml and README.md: Nutritious Cum by sugg, https://gitgud.io/nazeeeem/nutritious-cum.
+
 Bring the features of the outdated Nutritious Cum mod into this mod, including the quirk fix that is already done
 (`GeneticMastery.Quirks`).
 
