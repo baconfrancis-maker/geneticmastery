@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Behaviour from the Nutritious Cum mod, reimplemented. With rjw-quirks active, both genes also grant the
+       Cumslut quirk (1.7/Mods/RJWQuirks/Patches/Genes_GM_Quirks.xml). -->
+
+  <GeneDef>
+    <defName>GM_CumDigestion</defName>
+    <label>cum digestion</label>
+    <description>Carriers of this gene have a stomach adapted to cum. They get much more nutrition from it, digest ordinary food as well as anyone, and slowly absorb nutrition while cumstuffed.</description>
+    <!-- TODO art: placeholder icon (vanilla). -->
+    <iconPath>UI/Icons/Genes/Gene_RobustDigestion</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>1100</displayOrderInCategory>
+    <statOffsets>
+      <GM_CumNutritionFactor>1.5</GM_CumNutritionFactor>
+      <GM_StuffedNutritionPerHour>0.01</GM_StuffedNutritionPerHour>
+    </statOffsets>
+    <exclusionTags>
+      <li>GM_CumDigestion</li>
+    </exclusionTags>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-1</biostatMet>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>GM_HyperCumDigestion</defName>
+    <label>hyper cum digestion</label>
+    <description>Carriers of this gene have a stomach built almost entirely around cum. It nourishes them enormously and keeps feeding them while they are cumstuffed, but ordinary food barely sustains them at all.</description>
+    <!-- TODO art: placeholder icon (vanilla). -->
+    <iconPath>UI/Icons/Genes/Gene_StrongStomach</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>1101</displayOrderInCategory>
+    <statOffsets>
+      <GM_CumNutritionFactor>4</GM_CumNutritionFactor>
+      <GM_StuffedNutritionPerHour>0.05</GM_StuffedNutritionPerHour>
+    </statOffsets>
+    <statFactors>
+      <GM_NonCumNutritionFactor>0.2</GM_NonCumNutritionFactor>
+    </statFactors>
+    <exclusionTags>
+      <li>GM_CumDigestion</li>
+    </exclusionTags>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>0</biostatMet>
+  </GeneDef>
+
+</Defs>

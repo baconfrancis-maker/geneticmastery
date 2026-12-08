@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!-- Core assembly, always loaded (1.7/Assemblies). -->
+	<PropertyGroup>
+		<RootNamespace>GeneticMastery</RootNamespace>
+		<AssemblyName>GeneticMastery</AssemblyName>
+		<OutputPath>$(ModDir)$(GameVersion)\Assemblies\</OutputPath>
+	</PropertyGroup>
+</Project>

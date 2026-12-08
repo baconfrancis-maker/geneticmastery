@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Behaviour from the Nutritious Cum mod, reimplemented. Item graphics, crafting bench and research come
+       from the vanilla parent defs (BodyPartBionicBase / BodyPartProstheticMakeableBase). -->
+
+  <!-- ===== Cum digestion stomach (bionic, no downside) ===== -->
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>GM_CumDigestionStomach</defName>
+    <label>cum digestion stomach</label>
+    <labelNoun>a cum digestion stomach</labelNoun>
+    <description>An installed artificial stomach tuned for cum. It extracts far more nutrition from cum without affecting ordinary digestion, and slowly feeds its owner while they are cumstuffed.</description>
+    <descriptionHyperlinks>
+      <ThingDef>GM_CumDigestionStomach</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>GM_CumDigestionStomach</spawnThingOnRemoved>
+    <addedPartProps>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <GM_CumNutritionFactor>1.5</GM_CumNutritionFactor>
+          <GM_StuffedNutritionPerHour>0.01</GM_StuffedNutritionPerHour>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>GM_CumDigestionStomach</defName>
+    <label>cum digestion stomach</label>
+    <description>An artificial stomach tuned for cum. It extracts far more nutrition from cum without affecting ordinary digestion, and slowly feeds its owner while they are cumstuffed.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>GM_InstallCumDigestionStomach</RecipeDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>2</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallBodyPartArtificialBase">
+    <defName>GM_InstallCumDigestionStomach</defName>
+    <label>install cum digestion stomach</label>
+    <description>Install a cum digestion stomach.</description>
+    <descriptionHyperlinks>
+      <ThingDef>GM_CumDigestionStomach</ThingDef>
+      <HediffDef>GM_CumDigestionStomach</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing cum digestion stomach.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>GM_CumDigestionStomach</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>GM_CumDigestionStomach</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Stomach</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>GM_CumDigestionStomach</addsHediff>
+  </RecipeDef>
+
+  <!-- ===== Cumslut stomach (cheap prosthetic, cum only) ===== -->
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>GM_CumslutStomach</defName>
+    <label>cumslut stomach</label>
+    <labelNoun>a cumslut stomach</labelNoun>
+    <description>An installed crude artificial stomach that digests cum superbly and almost nothing else. Its owner must live on cum, but it keeps feeding them while they are cumstuffed.</description>
+    <descriptionHyperlinks>
+      <ThingDef>GM_CumslutStomach</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>GM_CumslutStomach</spawnThingOnRemoved>
+    <addedPartProps>
+      <betterThanNatural>false</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <GM_CumNutritionFactor>4</GM_CumNutritionFactor>
+          <GM_StuffedNutritionPerHour>0.05</GM_StuffedNutritionPerHour>
+        </statOffsets>
+        <statFactors>
+          <GM_NonCumNutritionFactor>0.2</GM_NonCumNutritionFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartProstheticMakeableBase">
+    <defName>GM_CumslutStomach</defName>
+    <label>cumslut stomach</label>
+    <description>A crude artificial stomach that digests cum superbly and almost nothing else. Its owner must live on cum, but it keeps feeding them while they are cumstuffed.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>GM_InstallCumslutStomach</RecipeDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <Mass>2</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallBodyPartProstheticBase">
+    <defName>GM_InstallCumslutStomach</defName>
+    <label>install cumslut stomach</label>
+    <description>Install a cumslut stomach.</description>
+    <descriptionHyperlinks>
+      <ThingDef>GM_CumslutStomach</ThingDef>
+      <HediffDef>GM_CumslutStomach</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing cumslut stomach.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>GM_CumslutStomach</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>GM_CumslutStomach</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Stomach</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>GM_CumslutStomach</addsHediff>
+  </RecipeDef>
+
+</Defs>

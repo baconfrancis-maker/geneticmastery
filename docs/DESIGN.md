@@ -53,7 +53,7 @@ Description, along the lines of: *"Humanity must evolve itself to perfection."*
 - [plan] New `CompProperties_BiosculpterPod_Cycle` subclasses, patched onto the vanilla `BiosculpterPod` ThingDef.
   The tricky part: vanilla cycles take no parameters, so we need a "choose gene" step when the cycle is selected.
 
-## 4. Nutritious Cum, absorbed [spec]
+## 4. Nutritious Cum, absorbed [spec] - DONE (step 2)
 
 Bring the features of the outdated Nutritious Cum mod into this mod, including the quirk fix that is already done
 (`GeneticMastery.Quirks`).
@@ -83,6 +83,9 @@ Decided 2026-12-08:
 - **Nutritious Cum:** **reimplement** with our own code, defNames and textures. Placeholders until art exists.
 - **Exclusions:** incompatible with **both** Transhumanist and Flesh Purity (vanilla tag `FleshAugmentation`).
 - Meme defName `GM_GeneticMastery`. Its icon is a placeholder (vanilla xenogerm texture).
+
+- Nutritious Cum reimplemented with the same numbers. Additions: the two genes are mutually exclusive
+  (`exclusionTags`), and the cumslut stomach installs like a vanilla prosthetic.
 
 Still open:
 - Minimum cost for genes with complexity <= 0 (currently they would be free).

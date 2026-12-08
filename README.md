@@ -14,7 +14,8 @@ Tools/ApiDump/               lists real 1.7 game API (types, methods, private on
 
 ## Building
 ```bash
-cd Source/GeneticMastery.Quirks && dotnet build -c Release
+cd Source/GeneticMastery && dotnet build -c Release          # core
+cd Source/GeneticMastery.Quirks && dotnet build -c Release   # rjw-quirks integration
 ```
 Each project writes its DLL straight into the matching `1.7/.../Assemblies/` folder.
 If the game is somewhere else, add `-p:RimWorldDir=D:\path\to\RimWorld\`.
@@ -37,4 +38,11 @@ Put `GrantQuirksExtension` on any GeneDef:
 ```
 Pawns with that gene active get the quirk when the gene is added, when they are generated, and on game load
 (so existing saves are covered). The quirk's own requirements still apply. The quirk stays if the gene is removed.
-Currently applied to Nutritious Cum's two digestion genes, replacing their removed `CumSlut` trait.
+Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Genes_GM_Quirks.xml`).
+
+### Cum nutrition (reimplements the Nutritious Cum mod)
+- Stats `GM_CumNutritionFactor`, `GM_NonCumNutritionFactor` (scale food nutrition; patch on `FoodUtility.NutritionForEater`)
+  and `GM_StuffedNutritionPerHour` (fed by a comp patched onto Cumpilation's `Cumpilation_Cumstuffed` hediff).
+- Genes `GM_CumDigestion` (cum x2.5) and `GM_HyperCumDigestion` (cum x5, other food x0.2), mutually exclusive.
+- Stomachs `GM_CumDigestionStomach` (bionic) and `GM_CumslutStomach` (prosthetic), same effects as the genes.
+- Cum is `RawTasty`. Marked `incompatibleWith` the old `sugg.nutritious.cum`.

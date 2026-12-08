@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- With rjw-quirks active, the cum digestion genes grant the Cumslut quirk.
+	     (Nutritious Cum's genes forced RJW's old CumSlut trait; RJW moved it into rjw-quirks as a quirk.) -->
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/GeneDef[defName="GM_CumDigestion" or defName="GM_HyperCumDigestion"]</xpath>
+		<value>
+			<li Class="GeneticMastery.Quirks.GrantQuirksExtension">
+				<quirks>
+					<li>Cumslut</li>
+				</quirks>
+			</li>
+		</value>
+	</Operation>
+</Patch>

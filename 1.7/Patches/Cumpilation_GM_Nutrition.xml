@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Cum counts as tasty raw food (pawns don't mind eating it raw). -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Cumpilation_Cum"]/ingestible/preferability</xpath>
+    <value>
+      <preferability>RawTasty</preferability>
+    </value>
+  </Operation>
+
+  <!-- While cumstuffed, feed the pawn by its GM_StuffedNutritionPerHour stat. The def inherits its comps from an
+       abstract parent; adding a <comps> list here merges with the inherited one. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Cumpilation_Cumstuffed"]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Cumpilation_Cumstuffed"]/comps</xpath>
+      <value>
+        <li Class="GeneticMastery.HediffCompProperties_StuffedNutrition" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Cumpilation_Cumstuffed"]</xpath>
+      <value>
+        <comps>
+          <li Class="GeneticMastery.HediffCompProperties_StuffedNutrition" />
+        </comps>
+      </value>
+    </nomatch>
+  </Operation>
+
+</Patch>

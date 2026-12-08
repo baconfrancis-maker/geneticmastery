@@ -27,6 +27,11 @@
 			<displayName>RimJobWorld</displayName>
 			<downloadUrl>https://gitgud.io/Ed86/rjw</downloadUrl>
 		</li>
+		<li>
+			<packageId>vegapnk.cumpilation</packageId>
+			<displayName>Cumpilation</displayName>
+			<downloadUrl>https://github.com/vegapnk/Cumpilation</downloadUrl>
+		</li>
 	</modDependencies>
 
 	<loadAfter>
@@ -36,6 +41,11 @@
 		<li>rim.job.world</li>
 		<li>rjw.quirks</li>
 		<li>vegapnk.rjw.genes</li>
-		<li>sugg.nutritious.cum</li>
+		<li>vegapnk.cumpilation</li>
 	</loadAfter>
+
+	<!-- Genetic Mastery reimplements Nutritious Cum's genes and stomachs. -->
+	<incompatibleWith>
+		<li>sugg.nutritious.cum</li>
+	</incompatibleWith>
 </ModMetaData>
