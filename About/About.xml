@@ -6,10 +6,42 @@
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
-	<description>Humanity must evolve itself to perfection.
+	<description><![CDATA[<i>"Humanity must evolve itself to perfection."</i>
 
-Credits:
-- Cum digestion genes and stomachs are based on Nutritious Cum by sugg (https://gitgud.io/nazeeeem/nutritious-cum), reimplemented for RimWorld 1.7. Thanks to sugg for the original idea and design.</description>
+Genetic Mastery adds an ideoligion that treats the genome as something to be perfected, and the tools to do it: any gene can be grown from cum, and added to or removed from a pawn in the biosculpter pod.
+
+<b><color=#8fd3e0>The Genetic Mastery meme</color></b>
+- A transhumanist-style meme built around self-improvement through genes.
+- Requires one of: accelerated biosculpting, demanded age reversal, approved body modification, or not minding nutrient paste.
+- Unlocks transhumanist floors, the sleep accelerator and the neural supercharger, and uses a techist style.
+- Cannot be combined with Transhumanist or Flesh Purity.
+
+<b><color=#8fd3e0>Gene fabrication</color></b>
+- The vanilla gene assembler gets a Bills tab: fabricate a genepack holding any single gene you choose.
+- Pick the gene in a picker laid out like the xenotype editor, with search and categories.
+- Costs cum: 100 per point of complexity plus metabolism (at least 100). Archite genes also cost their archite capsules.
+- Needs Xenogermination research; archite genes need Archogenetics.
+
+<b><color=#8fd3e0>Biosculpter gene cycles</color></b>
+Two 1-hour cycles, only for followers of Genetic Mastery:
+- <b>Gene implant:</b> adds a genepack's genes as xenogenes, next to the ones the pawn already has. The genepack is used up. The vanilla metabolism limit still applies.
+- <b>Gene removal:</b> removes one chosen xenogene for 100 cum.
+
+<b><color=#8fd3e0>Cum nutrition</color></b>
+- Pawns treat cum as tasty raw food.
+- <b>Cum digestion</b> gene: cum gives 250% nutrition, and being cumstuffed slowly feeds the pawn.
+- <b>Hyper cum digestion</b> gene: cum gives 500% nutrition, other food only 20%.
+- Matching bionic and prosthetic stomachs for pawns without the genes.
+- With RJW Quirks active, both genes grant the Cumslut quirk.
+
+<b><color=#8fd3e0>Requirements</color></b>
+Harmony, Ideology, Biotech, RimJobWorld and Cumpilation. RJW Quirks is optional.
+Gene assemblers built before you enable this mod must be rebuilt to get the Bills tab.
+Replaces Nutritious Cum: do not use both.
+
+<b><color=#8fd3e0>Credits</color></b>
+- Cum digestion genes and stomachs are based on Nutritious Cum by sugg (https://gitgud.io/nazeeeem/nutritious-cum), reimplemented for RimWorld 1.7. Thanks to sugg for the original idea and design.
+- Source and license (MIT): https://github.com/baconfrancis-maker/geneticmastery]]></description>
 
 	<modDependencies>
 		<li>
