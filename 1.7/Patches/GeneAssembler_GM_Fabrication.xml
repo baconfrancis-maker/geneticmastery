@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- The vanilla gene assembler also takes gene fabrication bills (docs/DESIGN.md section 2).
+       Its class gains a bill stack; xenogerm assembly works as before.
+       Assemblers built before this mod was enabled keep the old class: deconstruct and rebuild them. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="GeneAssembler"]/thingClass</xpath>
+    <value>
+      <thingClass>GeneticMastery.Building_GeneAssemblerWithBills</thingClass>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="GeneAssembler"]/inspectorTabs</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="GeneAssembler"]/inspectorTabs</xpath>
+      <value>
+        <li>GeneticMastery.ITab_GeneFabricationBills</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="GeneAssembler"]</xpath>
+      <value>
+        <inspectorTabs>
+          <li>GeneticMastery.ITab_GeneFabricationBills</li>
+        </inspectorTabs>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="GeneAssembler"]/descriptionHyperlinks</xpath>
+    <value>
+      <ThingDef>Cumpilation_Cum</ThingDef>
+    </value>
+  </Operation>
+
+</Patch>

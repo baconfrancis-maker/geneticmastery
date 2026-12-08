@@ -40,8 +40,10 @@ Pawns with that gene active get the quirk when the gene is added, when they are 
 (so existing saves are covered). The quirk's own requirements still apply. The quirk stays if the gene is removed.
 Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Genes_GM_Quirks.xml`).
 
-### Gene fabricator
-`GM_GeneFabricator` work table (reuses the gene assembler texture), worked under **Research** via `GM_DoBillsGeneFabricator`.
+### Gene fabrication (at the vanilla gene assembler)
+A patch swaps the `GeneAssembler` class for `Building_GeneAssemblerWithBills` (adds a bill stack) and adds the
+`ITab_GeneFabricationBills` tab. Bills are worked under **Research** via `GM_DoBillsGeneFabricator`.
+Gene assemblers built before the mod was enabled keep the old class: deconstruct and rebuild them to get the tab.
 Bills: *fabricate gene* (Xenogermination) and *fabricate archite gene* (Archogenetics). `Bill_FabricateGene` stores
 the chosen gene, picked in `Dialog_PickGene`, a grid of gene cards like the vanilla xenotype editor.
 `RecipeWorker_FabricateGene.GetIngredientCount` charges max(100, (complexity + |metabolism|) x 100) cum, plus archite capsules.

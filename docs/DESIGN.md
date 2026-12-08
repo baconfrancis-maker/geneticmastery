@@ -89,9 +89,9 @@ Decided 2026-12-08:
 - Nutritious Cum reimplemented with the same numbers. Additions: the two genes are mutually exclusive
   (`exclusionTags`), and the cumslut stomach installs like a vanilla prosthetic.
 
-- **Gene fabricator (step 3)** (renamed from "DNA synthesiser" at the author's request): building `GM_GeneFabricator`
-  (3x2, Biotech tab, reuses the gene assembler texture, tinted; 200 W; laboratory), worked under the Research work type.
-  Research follows the vanilla branch: *fabricate gene* needs Xenogermination, and *fabricate archite gene* needs
+- **Gene fabrication (step 3)**: first a separate "gene fabricator" building (earlier "DNA synthesiser"). On 2026-12-08 the
+  author chose to reuse the **vanilla gene assembler** instead: it gets a Bills tab next to its xenogerm assembly,
+  worked under the Research work type. Research follows the vanilla branch: *fabricate gene* needs Xenogermination, and *fabricate archite gene* needs
   Archogenetics (Xenogermination -> Gene processor -> Archogenetics). Adding a bill opens a gene picker laid out
   like the xenotype editor (card grid, collapsible categories, search). The cost is max(100, (complexity + |metabolism|) x 100) cum,
   set by the author on 2026-12-08. Work 4000, Intellectual 6. Output is one vanilla genepack.
@@ -102,4 +102,4 @@ Decided 2026-12-08:
 Still open:
 - Removal: xenogenes only, or endogenes too?
 - Should applying a gene in the pod respect a metabolism limit (vanilla assembler: >= -5)?
-- Research gating for the biosculpter pod cycles (the fabricator is decided: Xenogermination / Archogenetics).
+- Research gating for the biosculpter pod cycles (fabrication is decided: Xenogermination / Archogenetics).

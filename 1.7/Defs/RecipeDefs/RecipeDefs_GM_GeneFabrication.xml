@@ -1,73 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Gene fabricator: turns cum into a genepack holding one chosen gene. See docs/DESIGN.md section 2.
-       Gene choice and cost are per bill (GeneticMastery.Bill_FabricateGene / RecipeWorker_FabricateGene). -->
-  <ThingDef ParentName="BenchBase">
-    <defName>GM_GeneFabricator</defName>
-    <label>gene fabricator</label>
-    <description>A workbench that extracts DNA from cum and fabricates a genepack holding one gene of your choice. Each gene costs cum in proportion to its complexity and metabolism. Archite genes also need archite capsules and archogenetics research.</description>
-    <thingClass>Building_WorkTable</thingClass>
-    <designationCategory>Biotech</designationCategory>
-    <uiOrder>2150</uiOrder>
-    <researchPrerequisites>
-      <li>Xenogermination</li>
-    </researchPrerequisites>
-    <!-- Reuses the vanilla gene assembler's texture, tinted (the author's choice). -->
-    <graphicData>
-      <texPath>Things/Building/Misc/GeneAssembler/GeneAssembler</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(3, 2)</drawSize>
-      <color>(170,215,225)</color>
-      <shadowData>
-        <volume>(2.55, 0.75, 1.7)</volume>
-      </shadowData>
-    </graphicData>
-    <size>(3, 2)</size>
-    <altitudeLayer>Building</altitudeLayer>
-    <passability>PassThroughOnly</passability>
-    <pathCost>42</pathCost>
-    <fillPercent>0.4</fillPercent>
-    <castEdgeShadows>true</castEdgeShadows>
-    <hasInteractionCell>true</hasInteractionCell>
-    <interactionCellOffset>(0, 0, 2)</interactionCellOffset>
-    <defaultPlacingRot>South</defaultPlacingRot>
-    <surfaceType>Item</surfaceType>
-    <inspectorTabs>
-      <li>ITab_Bills</li>
-    </inspectorTabs>
-    <descriptionHyperlinks>
-      <ThingDef>Genepack</ThingDef>
-      <ThingDef>Cumpilation_Cum</ThingDef>
-      <ThingDef>ArchiteCapsule</ThingDef>
-    </descriptionHyperlinks>
-    <statBases>
-      <MaxHitPoints>350</MaxHitPoints>
-      <WorkToBuild>10000</WorkToBuild>
-      <Mass>35</Mass>
-      <Flammability>0.5</Flammability>
-    </statBases>
-    <costList>
-      <Steel>150</Steel>
-      <ComponentIndustrial>6</ComponentIndustrial>
-    </costList>
-    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
-    <building>
-      <workTableRoomRole>Laboratory</workTableRoomRole>
-      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
-      <buildingTags>
-        <li>Biotech</li>
-      </buildingTags>
-    </building>
-    <comps>
-      <li Class="CompProperties_Power">
-        <compClass>CompPowerTrader</compClass>
-        <basePowerConsumption>200</basePowerConsumption>
-        <idlePowerDraw>30</idlePowerDraw>
-      </li>
-      <li Class="CompProperties_Flickable" />
-    </comps>
-  </ThingDef>
+  <!-- Gene fabrication bills, done at the vanilla gene assembler (see Patches/GeneAssembler_GM_Fabrication.xml
+       and docs/DESIGN.md section 2). Gene choice and cost are per bill
+       (GeneticMastery.Bill_FabricateGene / RecipeWorker_FabricateGene). -->
 
   <!-- ===== Recipes. Ingredient counts here are placeholders: the real ones come from the chosen gene. ===== -->
 
@@ -82,7 +18,7 @@
       <Intellectual>6</Intellectual>
     </skillRequirements>
     <recipeUsers>
-      <li>GM_GeneFabricator</li>
+      <li>GeneAssembler</li>
     </recipeUsers>
     <descriptionHyperlinks>
       <ThingDef>Genepack</ThingDef>
@@ -151,7 +87,7 @@
     </modExtensions>
   </RecipeDef>
 
-  <!-- Without a work giver that lists the bench, no pawn ever looks at its bills. Research, like the gene assembler. -->
+  <!-- Without a work giver that lists the assembler, no pawn ever looks at its bills. Research, like xenogerm assembly. -->
   <WorkGiverDef>
     <defName>GM_DoBillsGeneFabricator</defName>
     <label>fabricate genes</label>
@@ -159,7 +95,7 @@
     <workType>Research</workType>
     <priorityInType>115</priorityInType>
     <fixedBillGiverDefs>
-      <li>GM_GeneFabricator</li>
+      <li>GeneAssembler</li>
     </fixedBillGiverDefs>
     <verb>fabricate genes</verb>
     <gerund>fabricating genes at</gerund>
