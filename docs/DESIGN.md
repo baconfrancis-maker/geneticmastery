@@ -96,6 +96,9 @@ Decided 2026-12-08:
   like the xenotype editor (card grid, collapsible categories, search). The cost is max(100, (complexity + |metabolism|) x 100) cum,
   set by the author on 2026-12-08. Work 4000, Intellectual 6. Output is one vanilla genepack.
 
+- **Art (2026-12-08):** only the mod logo (`About/Preview.png`) is custom. Everything else reuses vanilla graphics,
+  which suits the author.
+
 Still open:
 - Removal: xenogenes only, or endogenes too?
 - Should applying a gene in the pod respect a metabolism limit (vanilla assembler: >= -5)?
