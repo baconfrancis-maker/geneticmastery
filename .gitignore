@@ -4,3 +4,6 @@ Source/**/bin/
 *.user
 Tools/**/bin/
 Tools/**/obj/
+
+# Raw generated art: may carry generator metadata; only processed textures are committed.
+Art/incoming/

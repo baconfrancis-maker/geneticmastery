@@ -8,8 +8,7 @@
     <defName>GM_GeneticMastery</defName>
     <label>genetic mastery</label>
     <description>Humanity must evolve itself to perfection.</description>
-    <!-- TODO art: placeholder icon (vanilla xenogerm item). Vanilla textures live in Data/<DLC>/Assets.zip. -->
-    <iconPath>Things/Item/Special/Xenogerm</iconPath>
+    <iconPath>UI/Memes/GM_GeneticMastery</iconPath>
     <groupDef>Misc</groupDef>
     <impact>2</impact>
     <!-- Shared with Transhumanist and Flesh Purity: incompatible with both. -->
