@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- DNA synthesiser: turns cum into a genepack holding one chosen gene. See docs/DESIGN.md section 2.
+       Gene choice and cost are per bill (GeneticMastery.Bill_SynthesizeGene / RecipeWorker_SynthesizeGene). -->
+  <ThingDef ParentName="BenchBase">
+    <defName>GM_DNASynthesizer</defName>
+    <label>DNA synthesizer</label>
+    <description>A workbench that extracts DNA from cum and rewrites it into a genepack holding one gene of your choice. Each gene costs cum in proportion to its complexity; archite genes also need archite capsules.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2150</uiOrder>
+    <researchPrerequisites>
+      <li>Xenogermination</li>
+    </researchPrerequisites>
+    <!-- TODO art: placeholder, the vanilla gene assembler's texture. -->
+    <graphicData>
+      <texPath>Things/Building/Misc/GeneAssembler/GeneAssembler</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3, 2)</drawSize>
+      <color>(170,215,225)</color>
+      <shadowData>
+        <volume>(2.55, 0.75, 1.7)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3, 2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, 2)</interactionCellOffset>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <surfaceType>Item</surfaceType>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <descriptionHyperlinks>
+      <ThingDef>Genepack</ThingDef>
+      <ThingDef>Cumpilation_Cum</ThingDef>
+      <ThingDef>ArchiteCapsule</ThingDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>10000</WorkToBuild>
+      <Mass>35</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <building>
+      <workTableRoomRole>Laboratory</workTableRoomRole>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+        <idlePowerDraw>30</idlePowerDraw>
+      </li>
+      <li Class="CompProperties_Flickable" />
+    </comps>
+  </ThingDef>
+
+  <!-- ===== Recipes. Ingredient counts here are placeholders: the real ones come from the chosen gene. ===== -->
+
+  <RecipeDef Abstract="True" Name="GM_SynthesizeGeneBase">
+    <workerClass>GeneticMastery.RecipeWorker_SynthesizeGene</workerClass>
+    <jobString>Synthesizing gene.</jobString>
+    <workAmount>4000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <workSkillLearnFactor>0.5</workSkillLearnFactor>
+    <skillRequirements>
+      <Intellectual>6</Intellectual>
+    </skillRequirements>
+    <recipeUsers>
+      <li>GM_DNASynthesizer</li>
+    </recipeUsers>
+    <descriptionHyperlinks>
+      <ThingDef>Genepack</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <RecipeDef ParentName="GM_SynthesizeGeneBase">
+    <defName>GM_SynthesizeGene</defName>
+    <label>synthesize gene</label>
+    <description>Extract DNA from cum and synthesize a genepack holding one chosen non-archite gene. Costs 100 cum per point of gene complexity (at least 100).</description>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Cumpilation_Cum</li>
+          </thingDefs>
+        </filter>
+        <count>100</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Cumpilation_Cum</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="GeneticMastery.GeneSynthesisRecipeExtension">
+        <archite>false</archite>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="GM_SynthesizeGeneBase">
+    <defName>GM_SynthesizeArchiteGene</defName>
+    <label>synthesize archite gene</label>
+    <description>Extract DNA from cum and synthesize a genepack holding one chosen archite gene. Costs 100 cum per point of gene complexity (at least 100), plus the gene's archite capsules.</description>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Cumpilation_Cum</li>
+          </thingDefs>
+        </filter>
+        <count>100</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ArchiteCapsule</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Cumpilation_Cum</li>
+        <li>ArchiteCapsule</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="GeneticMastery.GeneSynthesisRecipeExtension">
+        <archite>true</archite>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+</Defs>

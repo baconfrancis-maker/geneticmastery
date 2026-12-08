@@ -10,6 +10,6 @@ foreach (var th in md.TypeDefinitions) { var t = md.GetTypeDefinition(th);
   var lines = new List<string>();
   foreach (var mh in t.GetMethods()) { var m = md.GetMethodDefinition(mh); var n = md.GetString(m.Name); if (mre != null && !mre.IsMatch(n)) continue;
     var ps = string.Join(", ", m.GetParameters().Select(p => md.GetString(md.GetParameter(p).Name)));
-    lines.Add($"  {(m.Attributes & System.Reflection.MethodAttributes.MemberAccessMask)} {((m.Attributes & System.Reflection.MethodAttributes.Static)!=0?"static ":"")}{n}({ps})"); }
+    lines.Add($"  {(m.Attributes & System.Reflection.MethodAttributes.MemberAccessMask)} {((m.Attributes & System.Reflection.MethodAttributes.Static)!=0?"static ":"")}{((m.Attributes & System.Reflection.MethodAttributes.Abstract)!=0?"abstract ":(m.Attributes & System.Reflection.MethodAttributes.Virtual)!=0?((m.Attributes & System.Reflection.MethodAttributes.Final)!=0?"sealed ":"virtual "):"")}{n}({ps})"); }
   foreach (var fh in t.GetFields()) { var f = md.GetFieldDefinition(fh); var n = md.GetString(f.Name); if (mre != null && !mre.IsMatch(n)) continue; lines.Add($"  field {(f.Attributes & System.Reflection.FieldAttributes.FieldAccessMask)} {n}"); }
   if (mre == null || lines.Count > 0) { Console.WriteLine($"== {full} : {bt}"); lines.ForEach(Console.WriteLine); } }

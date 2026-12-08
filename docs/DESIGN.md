@@ -37,7 +37,7 @@ Description, along the lines of: *"Humanity must evolve itself to perfection."*
   we also become incompatible with Flesh Purity, which fits the theme.
 - [plan] Write our own symbol packs and generalRules text, about evolution and genes rather than machines.
 
-## 2. DNA synthesiser: a new building [spec]
+## 2. DNA synthesiser: a new building [spec] - BUILT (step 3), awaiting in-game test
 
 - Takes cum, extracts its DNA, and produces a **gene of choice**. Archite genes are possible.
 - Cost: **gene complexity × 100 cum**. Archite genes also cost their vanilla archite capsules (`biostatArc`), to keep the game balanced.
@@ -89,8 +89,13 @@ Decided 2026-12-08:
 - Nutritious Cum reimplemented with the same numbers. Additions: the two genes are mutually exclusive
   (`exclusionTags`), and the cumslut stomach installs like a vanilla prosthetic.
 
+- **Synthesiser (step 3):** building `GM_DNASynthesizer` (3x2, Biotech tab, Xenogermination research, 200 W,
+  laboratory). Two bills: *synthesize gene* (non-archite) and *synthesize archite gene* (adds capsules). Adding
+  a bill opens a searchable gene picker, and the bill's details window can change the gene. The cost is
+  max(1, complexity) x 100 cum, so complexity <= 0 genes cost 100. Work 4000, Intellectual 6. Output is one
+  vanilla genepack. Placeholder art is the gene assembler texture, tinted.
+
 Still open:
-- Minimum cost for genes with complexity <= 0 (currently they would be free).
 - Removal: xenogenes only, or endogenes too?
 - Should applying a gene in the pod respect a metabolism limit (vanilla assembler: >= -5)?
 - Research gating for the synthesiser and the pod cycles.

@@ -40,6 +40,12 @@ Pawns with that gene active get the quirk when the gene is added, when they are 
 (so existing saves are covered). The quirk's own requirements still apply. The quirk stays if the gene is removed.
 Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Genes_GM_Quirks.xml`).
 
+### DNA synthesizer
+`GM_DNASynthesizer` work table with bills *synthesize gene* / *synthesize archite gene*. `Bill_SynthesizeGene` stores
+the chosen gene (picked in `Dialog_PickGene`). `RecipeWorker_SynthesizeGene.GetIngredientCount` charges
+max(1, complexity) x 100 cum, plus archite capsules. On completion the bill spawns a one-gene genepack.
+New synthesis bills are swapped in by a postfix on `BillUtility.MakeNewBill`.
+
 ### Cum nutrition (reimplements the Nutritious Cum mod)
 - Stats `GM_CumNutritionFactor`, `GM_NonCumNutritionFactor` (scale food nutrition; patch on `FoodUtility.NutritionForEater`)
   and `GM_StuffedNutritionPerHour` (fed by a comp patched onto Cumpilation's `Cumpilation_Cumstuffed` hediff).

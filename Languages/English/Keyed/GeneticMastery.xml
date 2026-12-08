@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DNA synthesizer -->
+  <GM_ChooseGene>choose a gene</GM_ChooseGene>
+  <GM_Change>change</GM_Change>
+  <GM_SynthesisCost>Cost: {0} cum</GM_SynthesisCost>
+  <GM_SynthesisArchiteCost>{0} archite capsules</GM_SynthesisArchiteCost>
+  <GM_Complexity>complexity</GM_Complexity>
+  <GM_Metabolism>metabolism</GM_Metabolism>
+</LanguageData>
