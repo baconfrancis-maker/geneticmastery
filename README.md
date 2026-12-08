@@ -53,9 +53,9 @@ On completion the bill spawns a one-gene genepack. New fabrication bills are swa
 ### Biosculpter gene cycles
 `1.7/Patches/BiosculpterPod_GM_GeneCycles.xml` adds two cycles to the vanilla pod (`GeneCycles.cs`):
 `CompBiosculpterPod_ImplantGenepackCycle` (right-click option; `JobDriver_ImplantGenepack` fetches the genepack from
-the ground or a gene bank, loads it and calls `TryAcceptPawn`) and `CompBiosculpterPod_RemoveGeneCycle` (right-click
-option; cum cost via the vanilla `extraRequiredIngredients` on a per-pod copy of its properties, then the vanilla
-enter job). Postfixes on `CompBiosculpterPod.CannotUseNowCycleReason` and
+the ground or a gene bank, loads it and queues the vanilla enter job) and `CompBiosculpterPod_RemoveGeneCycle` (right-click
+option, then the vanilla enter job). Both take their cum from a `CompRefuelable` cum tank on the pod (added by the
+same patch); a postfix on `CompBiosculpterPod.TryAcceptPawn` pays when the pawn enters. Postfixes on `CompBiosculpterPod.CannotUseNowCycleReason` and
 `CannotUseNowPawnCycleReason` add our rules: the meme, the metabolism limit, the chosen pawn.
 
 ### Cum nutrition (reimplements the Nutritious Cum mod)

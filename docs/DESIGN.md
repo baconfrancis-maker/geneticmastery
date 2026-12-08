@@ -107,9 +107,12 @@ Decided 2026-12-08:
     Costs 50 cum x the pawn's total complexity after the implant (all active genes, endogenes too; metabolism not
     counted; at least 50), so heavily modified pawns pay more (author, 2026-12-09; lowered from 100 after testing).
   - *Gene removal:* removes one chosen xenogene (never endogenes). Costs as much cum as fabricating that gene
-    (decided 2026-12-09; was a flat 100). The pawn brings the cum along like the medicine for bioregeneration.
+    (decided 2026-12-09; was a flat 100). Paid from the cum tank.
   - **Two steps (2026-12-09):** fabricate the genepack, then right-click the pod with the pawn and pick a genepack
     (from the ground or a gene bank) or a xenogene. The pawn fetches what is needed and climbs in.
+  - **Cum tank (2026-12-09):** both cycles take their cum from a tank on the pod (the vanilla refuel mechanic:
+    haulers fill it, target-level slider, auto-refuel toggle, eject). Paid when the pawn enters. Pod nutrition was
+    rejected: vanilla turns it into one number, needs only ~5 nutrition and shares it with every cycle.
   - **No complexity cap** for the pod: overdoing genes is part of the fun (author, 2026-12-09). Cost balances it.
 
 - **Research (2026-12-08):** the meme grants no research. Gene fabrication needs the normal research (author's choice).
