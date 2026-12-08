@@ -77,5 +77,15 @@ can be reimplemented independently, with our own code, defNames and art. Its cod
 5. Balancing pass: mod settings, research gating.
 
 ## 6. Open questions
-See the conversation log / issues. They are summarised here once they're decided:
-- (none decided yet)
+Decided 2026-12-08:
+- **Gene pool:** any gene in the game can be synthesised. Cost is the only limit.
+- **Synthesiser output:** a vanilla 1-gene **genepack**, so it also works with the vanilla gene bank and assembler.
+- **Nutritious Cum:** **reimplement** with our own code, defNames and textures. Placeholders until art exists.
+- **Exclusions:** incompatible with **both** Transhumanist and Flesh Purity (vanilla tag `FleshAugmentation`).
+- Meme defName `GM_GeneticMastery`. Its icon is a placeholder (vanilla genepack texture).
+
+Still open:
+- Minimum cost for genes with complexity <= 0 (currently they would be free).
+- Removal: xenogenes only, or endogenes too?
+- Should applying a gene in the pod respect a metabolism limit (vanilla assembler: >= -5)?
+- Research gating for the synthesiser and the pod cycles.

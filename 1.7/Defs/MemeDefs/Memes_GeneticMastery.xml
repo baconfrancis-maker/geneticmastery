@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Modelled on vanilla Transhumanist (Data/Ideology/Defs/MemeDefs/Memes_Misc.xml), focused on the self
+       instead of on technology. See docs/DESIGN.md section 1. Precepts locked to Transhumanist are opened
+       up for this meme in Patches/Precepts_GeneticMastery.xml. -->
+  <MemeDef>
+    <defName>GM_GeneticMastery</defName>
+    <label>genetic mastery</label>
+    <description>Humanity must evolve itself to perfection.</description>
+    <!-- TODO art: placeholder icon (vanilla genepack). -->
+    <iconPath>Things/Item/Special/Genepack</iconPath>
+    <groupDef>Misc</groupDef>
+    <impact>2</impact>
+    <!-- Shared with Transhumanist and Flesh Purity: incompatible with both. -->
+    <exclusionTags>
+      <li>FleshAugmentation</li>
+    </exclusionTags>
+    <generalRules>
+      <rulesStrings>
+        <li>memeAdjective->genetic</li>
+        <li>memeAdjective->evolved</li>
+        <li>memeAdjective->perfected</li>
+        <li>memeCreed->lineage</li>
+        <li>memeCreed->strain</li>
+        <li>memeCreed->bloodline</li>
+        <li>memeCreed->helix</li>
+        <li>memeHyphenPrefix->gene</li>
+        <li>memeHyphenPrefix->helix</li>
+        <li>memeHyphenPrefix->evo</li>
+        <li>memeHyphenPrefix->primal</li>
+        <li>memeConcept->evolution</li>
+        <li>memeConcept->perfection</li>
+        <li>memeConcept->the genome</li>
+        <li>memeConcept->the bloodline</li>
+        <li>memeConcept->ascension</li>
+        <li>memeLeaderNoun->progenitor</li>
+        <li>memeLeaderNoun->sequencer</li>
+        <li>memeLeaderNoun->shaper</li>
+        <li>memeLeaderAdjective->primal</li>
+        <li>memeLeaderAdjective->perfect</li>
+        <li>memeMoralist->splicer</li>
+        <li>memeMoralist->shaper</li>
+        <li>memeMoralist->geneweaver</li>
+        <li>memeMoralist->sequencer</li>
+      </rulesStrings>
+    </generalRules>
+    <descriptionMaker>
+      <rules>
+        <rulesStrings>
+          <!-- theist myth -->
+          <li>creation(tag=meme_GM_GeneticMastery)        ->[deity0_name] wove the first strands of life, and left them unfinished so that we might complete [deity0_possessive] work in our own flesh.</li>
+          <li>episode(uses=1,tag=meme_GM_GeneticMastery)  ->The first geneweavers read the threads [deity0_name] had left in their blood, which pleased [deity0_objective].</li>
+          <!-- theist founder -->
+          <li>intro(tag=meme_GM_GeneticMastery)           ->On the [place_summary] [place_name], the [memberNamePlural] heard [deity0_name] speaking to them through the pulse of their own blood.</li>
+          <li>conflict(tag=meme_GM_GeneticMastery)        ->A [foeLeader] who feared change called the [memberNamePlural] abominations, and [foeLeader_possessive] [foeSoldiers] burned their gene vats with [place_personalWeapon]s.</li>
+          <li>founderJoin(tag=meme_GM_GeneticMastery)     ->A gifted [place_job] named [founderName] rewrote [founder_possessive] own blood to grow strong enough to stand against the [foeSoldiers].</li>
+          <li>victory(tag=meme_GM_GeneticMastery)         ->[founderName] received the perfect sequence from [deity0_name], and shared it with the [memberNamePlural], who rose above the [foeSoldiers] as a new kind of human.</li>
+          <!-- ideological founder -->
+          <li>setup(tag=meme_GM_GeneticMastery)           ->[founderName] was a geneticist who saw that humanity had stopped evolving the day it learned to build machines to do its work.</li>
+          <li>story(uses=1,tag=meme_GM_GeneticMastery)    ->[founderName] gathered those willing to remake themselves, one gene at a time, until nothing of the old weakness remained.</li>
+          <!-- ideological lesson -->
+          <li>lessonIntro(tag=meme_GM_GeneticMastery)         ->The eldest shaper of my lineage made me sequence my own blood, strand by strand. I thought it was a test of patience, but in truth she was showing me that</li>
+          <li>lesson(tag=meme_GM_GeneticMastery)              ->humanity is not finished, and the only hands fit to finish it are our own</li>
+          <li>lessonReinforcement(tag=meme_GM_GeneticMastery) ->I have read it in my own genes since.</li>
+          <!-- archist -->
+          <li>archistBasis(tag=meme_GM_GeneticMastery)    ->The archotechs were once flesh that refused to stop evolving.</li>
+          <li>archistFact(tag=meme_GM_GeneticMastery)     ->Every archite gene is a step along the path the archotechs walked.</li>
+          <li>archistProphecy(tag=meme_GM_GeneticMastery) ->[inTheEnd], the archotechs will recognize those who perfected themselves as kin, and the unchanged will be left behind.</li>
+          <!-- animist -->
+          <li>animistBasis(tag=meme_GM_GeneticMastery)    ->Every living spirit is written in its blood, and those who learn to read that writing may rewrite their own spirit.</li>
+          <li>animistFact(tag=meme_GM_GeneticMastery)     ->When a gene passes from one body to another, a sliver of spirit passes with it.</li>
+          <li>animistProphecy(tag=meme_GM_GeneticMastery) ->[itIsSaid] that the bearer of the [relic0_name] will one day carry the perfect sequence, and all who share it will be made whole.</li>
+        </rulesStrings>
+      </rules>
+    </descriptionMaker>
+    <symbolPacks>
+      <li>
+        <ideoName>Perfectionism</ideoName>
+        <theme>perfection</theme>
+        <adjective>perfectionist</adjective>
+        <member>perfectionist</member>
+      </li>
+      <li>
+        <ideoName>Evolutionism</ideoName>
+        <theme>evolution</theme>
+        <adjective>evolutionist</adjective>
+        <member>evolver</member>
+      </li>
+      <li>
+        <ideoName>Helixism</ideoName>
+        <theme>the helix</theme>
+        <adjective>helixian</adjective>
+        <member>helixian</member>
+      </li>
+      <li>
+        <ideoName>Ascendancy</ideoName>
+        <theme>ascension</theme>
+        <adjective>ascendant</adjective>
+        <member>ascendant</member>
+      </li>
+    </symbolPacks>
+    <!-- Kept from Transhumanist (the spec lists only four differences). -->
+    <preferredWeaponClasses>
+      <noble>Ultratech</noble>
+      <despised>Neolithic</despised>
+    </preferredWeaponClasses>
+    <!-- Unlike Transhumanist: no SleepAccelerator_Preferred, no NeuralSupercharge_Preferred,
+         no Slicecap (selectOneOrNone) and no Research specialist role. -->
+    <requireOne>
+      <li>
+        <li>Biosculpting_Accelerated</li>
+      </li>
+      <li>
+        <li>AgeReversal_Demanded</li>
+      </li>
+      <li>
+        <li>NutrientPasteEating_DontMind</li>
+      </li>
+      <li>
+        <li>BodyMod_Approved</li>
+      </li>
+    </requireOne>
+    <styleItemTags>
+      <li>
+        <tag>NoBeard</tag>
+        <weightFactor>2</weightFactor>
+      </li>
+    </styleItemTags>
+    <thingStyleCategories>
+      <li>
+        <category>Techist</category>
+        <priority>4</priority>
+      </li>
+    </thingStyleCategories>
+    <addDesignators>
+      <li>Tile_Transhumanist</li>
+      <li>SleepAccelerator</li>
+      <li>NeuralSupercharger</li>
+    </addDesignators>
+    <addDesignatorGroups>
+      <li>Floor_Transhumanist_Carpet</li>
+    </addDesignatorGroups>
+    <agreeableTraits>
+      <li>Transhumanist</li> <!-- "body modder" -->
+    </agreeableTraits>
+    <disagreeableTraits>
+      <li>BodyPurist</li>
+    </disagreeableTraits>
+  </MemeDef>
+
+</Defs>

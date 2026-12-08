@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Vanilla locks these precepts to Transhumanist (requiredMemes = "any of these memes").
+       Open them up for Genetic Mastery so its requireOne can use them. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PreceptDef[defName="Biosculpting_Accelerated" or defName="AgeReversal_Demanded" or defName="NutrientPasteEating_DontMind"]/requiredMemes</xpath>
+    <value>
+      <li>GM_GeneticMastery</li>
+    </value>
+  </Operation>
+
+  <!-- "Body modification: approved, can't disapprove": block the disapproving options like Transhumanist does. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PreceptDef[defName="BodyMod_Disapproved" or defName="BodyMod_Abhorrent"]/conflictingMemes</xpath>
+    <value>
+      <li>GM_GeneticMastery</li>
+    </value>
+  </Operation>
+
+  <!-- Weighting for random ideoligion generation. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PreceptDef[defName="BodyMod_Approved" or defName="NutrientPasteEating_DontMind"]/associatedMemes</xpath>
+    <value>
+      <li>GM_GeneticMastery</li>
+    </value>
+  </Operation>
+</Patch>
