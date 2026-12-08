@@ -24,7 +24,7 @@ Genetic Mastery adds an ideoligion that treats the genome as something to be per
 
 <b><color=#8fd3e0>Biosculpter gene cycles</color></b>
 Two 1-hour cycles, only for followers of Genetic Mastery:
-- <b>Gene implant:</b> adds a genepack's genes as xenogenes, next to the ones the pawn already has. The genepack is used up, and it costs 100 cum per point of the pawn's total complexity afterwards, so heavily modified pawns pay more. The vanilla metabolism limit still applies.
+- <b>Gene implant:</b> adds a genepack's genes as xenogenes, next to the ones the pawn already has. The genepack is used up, and it costs 50 cum per point of the pawn's total complexity afterwards, so heavily modified pawns pay more. The vanilla metabolism limit still applies.
 - <b>Gene removal:</b> removes one chosen xenogene for as much cum as fabricating it.
 Right-click the pod with a pawn and pick a genepack or gene: the pawn fetches what is needed, even from a gene bank, and climbs in.
 

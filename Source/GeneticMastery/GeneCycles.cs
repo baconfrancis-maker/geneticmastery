@@ -50,10 +50,11 @@ namespace GeneticMastery
 			}
 		}
 
-		/// <summary>False (with a message) if the colony's stockpiles hold less cum than the cost.</summary>
+		/// <summary>False (with a message) if the map holds less unforbidden cum than the cost, stored or not.</summary>
 		protected bool EnoughCum(int cost)
 		{
-			int have = parent.Map.resourceCounter.GetCount(GMDefOf.Cumpilation_Cum);
+			int have = parent.Map.listerThings.ThingsOfDef(GMDefOf.Cumpilation_Cum)
+				.Where(t => !t.IsForbidden(Faction.OfPlayer)).Sum(t => t.stackCount);
 			if (have >= cost)
 			{
 				return true;
@@ -129,7 +130,7 @@ namespace GeneticMastery
 	/// <summary>
 	/// Adds the genes of a genepack to the occupant as xenogenes, next to the ones they have. The genepack is used up.
 	/// The pawn fetches the genepack (from the ground or a gene bank) and loads it; then the vanilla enter job
-	/// gathers the cum (100 x the pawn's complexity after the implant) and the pawn climbs in.
+	/// gathers the cum (50 x the pawn's complexity after the implant) and the pawn climbs in.
 	/// </summary>
 	public class CompBiosculpterPod_ImplantGenepackCycle : CompBiosculpterPod_GeneCycle, IThingHolder
 	{
@@ -165,10 +166,12 @@ namespace GeneticMastery
 			pack.GeneSet.GenesListForReading.Where(g => !pawn.genes.HasXenogene(g)).ToList();
 
 		/// <summary>Why this pawn can't take this genepack's genes, or null.</summary>
-		/// <summary>100 cum x the pawn's total complexity after the implant (metabolism not counted), at least 100.</summary>
+		public const int ImplantCumPerPoint = 50;
+
+		/// <summary>50 cum x the pawn's total complexity after the implant (metabolism not counted), at least 50.</summary>
 		public static int ImplantCost(Pawn pawn, Genepack pack) =>
-			System.Math.Max(GeneFabrication.MinCumCost,
-				(Complexity(pawn) + NewGenes(pawn, pack).Sum(g => g.biostatCpx)) * GeneFabrication.CumPerPoint);
+			System.Math.Max(ImplantCumPerPoint,
+				(Complexity(pawn) + NewGenes(pawn, pack).Sum(g => g.biostatCpx)) * ImplantCumPerPoint);
 
 		private static string? GenepackReason(Pawn pawn, Genepack pack)
 		{
@@ -338,7 +341,7 @@ namespace GeneticMastery
 		{
 			base.PostExposeData();
 			int cost = CumCost;
-			Scribe_Values.Look(ref cost, "gmImplantCost", GeneFabrication.MinCumCost);
+			Scribe_Values.Look(ref cost, "gmImplantCost", ImplantCumPerPoint);
 			CumCost = cost;
 			Scribe_Deep.Look(ref holder, "gmGenepack", this);
 			if (Scribe.mode == LoadSaveMode.PostLoadInit && holder == null)

@@ -11,12 +11,12 @@
         <compClass>GeneticMastery.CompBiosculpterPod_ImplantGenepackCycle</compClass>
         <key>gm_implantGenepack</key>
         <label>gene implant</label>
-        <description>Add the genes of a genepack to the occupant as xenogenes, keeping the ones they already have. The genepack is used up. Costs 100 cum per point of the pawn's total complexity after the implant. Right-click the pod with a pawn selected and pick a genepack: the pawn fetches it, from the ground or a gene bank, brings the cum and climbs in. Only for followers of Genetic Mastery.</description>
+        <description>Add the genes of a genepack to the occupant as xenogenes, keeping the ones they already have. The genepack is used up. Costs 50 cum per point of the pawn's total complexity after the implant. Right-click the pod with a pawn selected and pick a genepack: the pawn fetches it, from the ground or a gene bank, brings the cum and climbs in. Only for followers of Genetic Mastery.</description>
         <iconPath>Things/Item/Special/Xenogerm</iconPath>
         <durationDays>0.0416667</durationDays>
         <operatingColor>(0.45,0.85,0.55)</operatingColor>
         <extraRequiredIngredients>
-          <!-- Placeholder: each pod sets this to 100 x the pawn's complexity after the implant (CompBiosculpterPod_ImplantGenepackCycle). -->
+          <!-- Placeholder: each pod sets this to 50 x the pawn's complexity after the implant (CompBiosculpterPod_ImplantGenepackCycle). -->
           <Cumpilation_Cum>100</Cumpilation_Cum>
         </extraRequiredIngredients>
       </li>

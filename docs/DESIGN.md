@@ -104,8 +104,8 @@ Decided 2026-12-08:
   Genetic Mastery meme may use them.
   - *Gene implant:* adds the genes of a loaded genepack as xenogenes, next to the existing ones (a xenogerm
     replaces them instead). The genepack is used up. Keeps the vanilla metabolism limit (total metabolism >= -5).
-    Costs 100 cum x the pawn's total complexity after the implant (all active genes, endogenes too; metabolism not
-    counted; at least 100), so heavily modified pawns pay more (author, 2026-12-09).
+    Costs 50 cum x the pawn's total complexity after the implant (all active genes, endogenes too; metabolism not
+    counted; at least 50), so heavily modified pawns pay more (author, 2026-12-09; lowered from 100 after testing).
   - *Gene removal:* removes one chosen xenogene (never endogenes). Costs as much cum as fabricating that gene
     (decided 2026-12-09; was a flat 100). The pawn brings the cum along like the medicine for bioregeneration.
   - **Two steps (2026-12-09):** fabricate the genepack, then right-click the pod with the pawn and pick a genepack
