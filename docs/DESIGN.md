@@ -82,7 +82,7 @@ Decided 2026-12-08:
 - **Synthesiser output:** a vanilla 1-gene **genepack**, so it also works with the vanilla gene bank and assembler.
 - **Nutritious Cum:** **reimplement** with our own code, defNames and textures. Placeholders until art exists.
 - **Exclusions:** incompatible with **both** Transhumanist and Flesh Purity (vanilla tag `FleshAugmentation`).
-- Meme defName `GM_GeneticMastery`. Its icon is a placeholder (vanilla genepack texture).
+- Meme defName `GM_GeneticMastery`. Its icon is a placeholder (vanilla xenogerm texture).
 
 Still open:
 - Minimum cost for genes with complexity <= 0 (currently they would be free).
