@@ -17,6 +17,7 @@
   <GM_InGeneBank>in gene bank</GM_InGeneBank>
   <GM_NoGenepacksAvailable>No reachable genepacks on the ground or in gene banks</GM_NoGenepacksAvailable>
   <GM_ImplantGenepackReport>implanting {0}.</GM_ImplantGenepackReport>
+  <GM_NotEnoughCum>Needs {0} cum, the colony has {1}.</GM_NotEnoughCum>
   <GM_CouldNotEnterPod>{PAWN_labelShort} could not enter the biosculpter pod. The genepack was left inside it.</GM_CouldNotEnterPod>
   <GM_GenesImplanted>{PAWN_labelShort} gained the xenogenes: {1}.</GM_GenesImplanted>
   <GM_LoadedGenepack>Loaded: {0}</GM_LoadedGenepack>

@@ -30,6 +30,65 @@ namespace GeneticMastery
 	{
 		protected CompBiosculpterPod Pod => parent.GetComp<CompBiosculpterPod>();
 
+		// Each pod keeps its own copy of the properties so its cum count can follow the chosen gene or genepack.
+		public override void Initialize(CompProperties props)
+		{
+			base.Initialize(props is CompProperties_BiosculpterPod_GeneCycle p ? p.CopyForOnePod() : props);
+		}
+
+		/// <summary>Cum the pawn must bring for the next cycle (vanilla extraRequiredIngredients).</summary>
+		protected int CumCost
+		{
+			get => Props.extraRequiredIngredients?.FirstOrDefault(i => i.thingDef == GMDefOf.Cumpilation_Cum)?.count ?? 0;
+			set
+			{
+				ThingDefCountClass? cum = Props.extraRequiredIngredients?.FirstOrDefault(i => i.thingDef == GMDefOf.Cumpilation_Cum);
+				if (cum != null)
+				{
+					cum.count = value;
+				}
+			}
+		}
+
+		/// <summary>False (with a message) if the colony's stockpiles hold less cum than the cost.</summary>
+		protected bool EnoughCum(int cost)
+		{
+			int have = parent.Map.resourceCounter.GetCount(GMDefOf.Cumpilation_Cum);
+			if (have >= cost)
+			{
+				return true;
+			}
+			Messages.Message("GM_NotEnoughCum".Translate(cost, have), parent, MessageTypeDefOf.RejectInput, false);
+			return false;
+		}
+
+		/// <summary>Sends the pawn into this cycle the vanilla way, which also gathers the cycle's ingredients.</summary>
+		public bool TryOrderVanillaEnter(Pawn pawn, bool queueFirst)
+		{
+			CompBiosculpterPod pod = Pod;
+			string? reason = pod.CannotUseNowPawnCycleReason(pawn, pawn, this, true);
+			if (reason != null)
+			{
+				Messages.Message(reason, parent, MessageTypeDefOf.RejectInput, false);
+				return false;
+			}
+			Job job = pod.EnterBiosculpterJob();
+			pod.PrepareCycleJob(pawn, pawn, this, job);
+			if (queueFirst)
+			{
+				pawn.jobs.jobQueue.EnqueueFirst(job, JobTag.Misc);
+			}
+			else
+			{
+				pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc, false);
+			}
+			return true;
+		}
+
+		/// <summary>Total complexity of the pawn's active genes (endogenes and xenogenes).</summary>
+		protected static int Complexity(Pawn pawn) =>
+			pawn.genes.GenesListForReading.Where(g => !g.Overridden).Sum(g => g.def.biostatCpx);
+
 		/// <summary>Why the cycle can't start at all right now, or null.</summary>
 		public virtual string? CannotUseReason() => null;
 
@@ -69,7 +128,8 @@ namespace GeneticMastery
 
 	/// <summary>
 	/// Adds the genes of a genepack to the occupant as xenogenes, next to the ones they have. The genepack is used up.
-	/// The pawn fetches the genepack (from the ground or a gene bank), loads it and climbs in.
+	/// The pawn fetches the genepack (from the ground or a gene bank) and loads it; then the vanilla enter job
+	/// gathers the cum (100 x the pawn's complexity after the implant) and the pawn climbs in.
 	/// </summary>
 	public class CompBiosculpterPod_ImplantGenepackCycle : CompBiosculpterPod_GeneCycle, IThingHolder
 	{
@@ -86,7 +146,12 @@ namespace GeneticMastery
 		public void GetChildHolders(List<IThingHolder> outChildren) =>
 			ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
 
-		public void Load(Genepack genepack) => holder.TryAddOrTransfer(genepack, false);
+		/// <summary>Loads the genepack and prices the cycle for the pawn who will take it.</summary>
+		public void Load(Genepack genepack, Pawn pawn)
+		{
+			CumCost = ImplantCost(pawn, genepack);
+			holder.TryAddOrTransfer(genepack, false);
+		}
 
 		private void Eject()
 		{
@@ -100,6 +165,11 @@ namespace GeneticMastery
 			pack.GeneSet.GenesListForReading.Where(g => !pawn.genes.HasXenogene(g)).ToList();
 
 		/// <summary>Why this pawn can't take this genepack's genes, or null.</summary>
+		/// <summary>100 cum x the pawn's total complexity after the implant (metabolism not counted), at least 100.</summary>
+		public static int ImplantCost(Pawn pawn, Genepack pack) =>
+			System.Math.Max(GeneFabrication.MinCumCost,
+				(Complexity(pawn) + NewGenes(pawn, pack).Sum(g => g.biostatCpx)) * GeneFabrication.CumPerPoint);
+
 		private static string? GenepackReason(Pawn pawn, Genepack pack)
 		{
 			List<GeneDef> genes = NewGenes(pawn, pack);
@@ -171,7 +241,8 @@ namespace GeneticMastery
 			var options = new List<FloatMenuOption>();
 			foreach ((Genepack pack, Thing? bank) in AvailableGenepacks(pawn))
 			{
-				string label = pack.LabelCap + (bank != null ? " (" + "GM_InGeneBank".Translate() + ")" : "");
+				string label = pack.LabelCap + (bank != null ? " (" + "GM_InGeneBank".Translate() + ")" : "")
+					+ " - " + "GM_FabricationCost".Translate(ImplantCost(pawn, pack));
 				string? reason = GenepackReason(pawn, pack);
 				if (reason != null)
 				{
@@ -191,6 +262,10 @@ namespace GeneticMastery
 
 		private void OrderImplant(Pawn pawn, Genepack pack, Thing? bank)
 		{
+			if (!EnoughCum(ImplantCost(pawn, pack)))
+			{
+				return;
+			}
 			Job job = JobMaker.MakeJob(GMDefOf.GM_ImplantGenepack, pack, parent, bank);
 			job.count = 1;
 			pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc, false);
@@ -262,6 +337,9 @@ namespace GeneticMastery
 		public override void PostExposeData()
 		{
 			base.PostExposeData();
+			int cost = CumCost;
+			Scribe_Values.Look(ref cost, "gmImplantCost", GeneFabrication.MinCumCost);
+			CumCost = cost;
 			Scribe_Deep.Look(ref holder, "gmGenepack", this);
 			if (Scribe.mode == LoadSaveMode.PostLoadInit && holder == null)
 			{
@@ -280,19 +358,8 @@ namespace GeneticMastery
 		public Pawn? target;
 		public GeneDef? gene;
 
-		public override void Initialize(CompProperties props)
-		{
-			base.Initialize(props is CompProperties_BiosculpterPod_GeneCycle p ? p.CopyForOnePod() : props);
-		}
-
-		private void UpdateCost()
-		{
-			ThingDefCountClass? cum = Props.extraRequiredIngredients?.FirstOrDefault(i => i.thingDef == GMDefOf.Cumpilation_Cum);
-			if (cum != null)
-			{
-				cum.count = gene != null ? GeneFabrication.CumCost(gene) : GeneFabrication.MinCumCost;
-			}
-		}
+		private void UpdateCost() =>
+			CumCost = gene != null ? GeneFabrication.CumCost(gene) : GeneFabrication.MinCumCost;
 
 		private void Choose(Pawn? pawn, GeneDef? def)
 		{
@@ -357,17 +424,10 @@ namespace GeneticMastery
 		private void OrderRemoval(Pawn pawn, GeneDef def)
 		{
 			Choose(pawn, def);
-			CompBiosculpterPod pod = Pod;
-			string? reason = pod.CannotUseNowPawnCycleReason(pawn, pawn, this, true);
-			if (reason != null)
+			if (!TryOrderVanillaEnter(pawn, false))
 			{
-				Messages.Message(reason, parent, MessageTypeDefOf.RejectInput, false);
 				Choose(null, null);
-				return;
 			}
-			Job job = pod.EnterBiosculpterJob();
-			pod.PrepareCycleJob(pawn, pawn, this, job);
-			pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc, false);
 		}
 
 		public override void CycleCompleted(Pawn occupant)
@@ -436,7 +496,7 @@ namespace GeneticMastery
 		}
 	}
 
-	// ===== The pawn fetches a genepack, loads it into the pod and climbs in =====
+	// ===== The pawn fetches a genepack and loads it into the pod; the vanilla enter job does the rest =====
 
 	public class JobDriver_ImplantGenepack : JobDriver
 	{
@@ -505,10 +565,11 @@ namespace GeneticMastery
 					EndJobWith(JobCondition.Incompletable);
 					return;
 				}
-				cycle.Load(pack);
-				if (!pod.TryAcceptPawn(pawn, cycle))
+				cycle.Load(pack, pawn);
+				// The vanilla enter job gathers the cum and puts the pawn in. If it can't start, the genepack stays
+				// in the pod for the vanilla cycle option or the eject button.
+				if (!cycle.TryOrderVanillaEnter(pawn, true))
 				{
-					// Leave the genepack in the pod; the vanilla option or the eject button can use it.
 					Messages.Message("GM_CouldNotEnterPod".Translate(pawn.Named("PAWN")), Pod, MessageTypeDefOf.RejectInput, false);
 				}
 			};
