@@ -6,7 +6,7 @@
   <ThingDef ParentName="BenchBase">
     <defName>GM_GeneFabricator</defName>
     <label>gene fabricator</label>
-    <description>A workbench that extracts DNA from cum and fabricates a genepack holding one gene of your choice. Each gene costs cum in proportion to its complexity. Archite genes also need archite capsules and archogenetics research.</description>
+    <description>A workbench that extracts DNA from cum and fabricates a genepack holding one gene of your choice. Each gene costs cum in proportion to its complexity and metabolism. Archite genes also need archite capsules and archogenetics research.</description>
     <thingClass>Building_WorkTable</thingClass>
     <designationCategory>Biotech</designationCategory>
     <uiOrder>2150</uiOrder>
@@ -92,7 +92,7 @@
   <RecipeDef ParentName="GM_FabricateGeneBase">
     <defName>GM_FabricateGene</defName>
     <label>fabricate gene</label>
-    <description>Extract DNA from cum and fabricate a genepack holding one chosen non-archite gene. Costs 100 cum per point of gene complexity (at least 100).</description>
+    <description>Extract DNA from cum and fabricate a genepack holding one chosen non-archite gene. Costs 100 cum per point of complexity plus metabolism (counted as a positive number), at least 100.</description>
     <ingredients>
       <li>
         <filter>
@@ -119,7 +119,7 @@
     <defName>GM_FabricateArchiteGene</defName>
     <label>fabricate archite gene</label>
     <researchPrerequisite>Archogenetics</researchPrerequisite>
-    <description>Extract DNA from cum and fabricate a genepack holding one chosen archite gene. Costs 100 cum per point of gene complexity (at least 100), plus the gene's archite capsules.</description>
+    <description>Extract DNA from cum and fabricate a genepack holding one chosen archite gene. Costs 100 cum per point of complexity plus metabolism (counted as a positive number), at least 100, plus the gene's archite capsules.</description>
     <ingredients>
       <li>
         <filter>

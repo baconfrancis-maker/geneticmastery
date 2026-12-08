@@ -10,10 +10,12 @@ namespace GeneticMastery
 	/// <summary>Cost rules for fabricating a gene. See docs/DESIGN.md section 2.</summary>
 	public static class GeneFabrication
 	{
-		public const int CumPerComplexity = 100;
+		public const int CumPerPoint = 100;
+		public const int MinCumCost = 100;
 
-		/// <summary>Complexity x 100 cum; genes with complexity 0 or less still cost 100.</summary>
-		public static int CumCost(GeneDef gene) => Math.Max(1, gene.biostatCpx) * CumPerComplexity;
+		/// <summary>(complexity + |metabolism|) x 100 cum, at least 100 (for genes with no other cost).</summary>
+		public static int CumCost(GeneDef gene) =>
+			Math.Max(MinCumCost, (gene.biostatCpx + Math.Abs(gene.biostatMet)) * CumPerPoint);
 
 		public static int ArchiteCost(GeneDef gene) => Math.Max(0, gene.biostatArc);
 

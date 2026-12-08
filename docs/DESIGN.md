@@ -93,8 +93,8 @@ Decided 2026-12-08:
   (3x2, Biotech tab, reuses the gene assembler texture, tinted; 200 W; laboratory), worked under the Research work type.
   Research follows the vanilla branch: *fabricate gene* needs Xenogermination, and *fabricate archite gene* needs
   Archogenetics (Xenogermination -> Gene processor -> Archogenetics). Adding a bill opens a gene picker laid out
-  like the xenotype editor (card grid, collapsible categories, search). The cost is max(1, complexity) x 100 cum,
-  so complexity <= 0 genes cost 100. Work 4000, Intellectual 6. Output is one vanilla genepack.
+  like the xenotype editor (card grid, collapsible categories, search). The cost is max(100, (complexity + |metabolism|) x 100) cum,
+  set by the author on 2026-12-08. Work 4000, Intellectual 6. Output is one vanilla genepack.
 
 Still open:
 - Removal: xenogenes only, or endogenes too?
