@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- DNA synthesiser: turns cum into a genepack holding one chosen gene. See docs/DESIGN.md section 2.
-       Gene choice and cost are per bill (GeneticMastery.Bill_SynthesizeGene / RecipeWorker_SynthesizeGene). -->
+  <!-- Gene fabricator: turns cum into a genepack holding one chosen gene. See docs/DESIGN.md section 2.
+       Gene choice and cost are per bill (GeneticMastery.Bill_FabricateGene / RecipeWorker_FabricateGene). -->
   <ThingDef ParentName="BenchBase">
-    <defName>GM_DNASynthesizer</defName>
-    <label>DNA synthesizer</label>
-    <description>A workbench that extracts DNA from cum and rewrites it into a genepack holding one gene of your choice. Each gene costs cum in proportion to its complexity; archite genes also need archite capsules.</description>
+    <defName>GM_GeneFabricator</defName>
+    <label>gene fabricator</label>
+    <description>A workbench that extracts DNA from cum and fabricates a genepack holding one gene of your choice. Each gene costs cum in proportion to its complexity. Archite genes also need archite capsules and archogenetics research.</description>
     <thingClass>Building_WorkTable</thingClass>
     <designationCategory>Biotech</designationCategory>
     <uiOrder>2150</uiOrder>
     <researchPrerequisites>
       <li>Xenogermination</li>
     </researchPrerequisites>
-    <!-- TODO art: placeholder, the vanilla gene assembler's texture. -->
+    <!-- Reuses the vanilla gene assembler's texture, tinted (the author's choice). -->
     <graphicData>
       <texPath>Things/Building/Misc/GeneAssembler/GeneAssembler</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -71,9 +71,9 @@
 
   <!-- ===== Recipes. Ingredient counts here are placeholders: the real ones come from the chosen gene. ===== -->
 
-  <RecipeDef Abstract="True" Name="GM_SynthesizeGeneBase">
-    <workerClass>GeneticMastery.RecipeWorker_SynthesizeGene</workerClass>
-    <jobString>Synthesizing gene.</jobString>
+  <RecipeDef Abstract="True" Name="GM_FabricateGeneBase">
+    <workerClass>GeneticMastery.RecipeWorker_FabricateGene</workerClass>
+    <jobString>Fabricating gene.</jobString>
     <workAmount>4000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Intellectual</workSkill>
@@ -82,17 +82,17 @@
       <Intellectual>6</Intellectual>
     </skillRequirements>
     <recipeUsers>
-      <li>GM_DNASynthesizer</li>
+      <li>GM_GeneFabricator</li>
     </recipeUsers>
     <descriptionHyperlinks>
       <ThingDef>Genepack</ThingDef>
     </descriptionHyperlinks>
   </RecipeDef>
 
-  <RecipeDef ParentName="GM_SynthesizeGeneBase">
-    <defName>GM_SynthesizeGene</defName>
-    <label>synthesize gene</label>
-    <description>Extract DNA from cum and synthesize a genepack holding one chosen non-archite gene. Costs 100 cum per point of gene complexity (at least 100).</description>
+  <RecipeDef ParentName="GM_FabricateGeneBase">
+    <defName>GM_FabricateGene</defName>
+    <label>fabricate gene</label>
+    <description>Extract DNA from cum and fabricate a genepack holding one chosen non-archite gene. Costs 100 cum per point of gene complexity (at least 100).</description>
     <ingredients>
       <li>
         <filter>
@@ -109,16 +109,17 @@
       </thingDefs>
     </fixedIngredientFilter>
     <modExtensions>
-      <li Class="GeneticMastery.GeneSynthesisRecipeExtension">
+      <li Class="GeneticMastery.GeneFabricationRecipeExtension">
         <archite>false</archite>
       </li>
     </modExtensions>
   </RecipeDef>
 
-  <RecipeDef ParentName="GM_SynthesizeGeneBase">
-    <defName>GM_SynthesizeArchiteGene</defName>
-    <label>synthesize archite gene</label>
-    <description>Extract DNA from cum and synthesize a genepack holding one chosen archite gene. Costs 100 cum per point of gene complexity (at least 100), plus the gene's archite capsules.</description>
+  <RecipeDef ParentName="GM_FabricateGeneBase">
+    <defName>GM_FabricateArchiteGene</defName>
+    <label>fabricate archite gene</label>
+    <researchPrerequisite>Archogenetics</researchPrerequisite>
+    <description>Extract DNA from cum and fabricate a genepack holding one chosen archite gene. Costs 100 cum per point of gene complexity (at least 100), plus the gene's archite capsules.</description>
     <ingredients>
       <li>
         <filter>
@@ -144,10 +145,28 @@
       </thingDefs>
     </fixedIngredientFilter>
     <modExtensions>
-      <li Class="GeneticMastery.GeneSynthesisRecipeExtension">
+      <li Class="GeneticMastery.GeneFabricationRecipeExtension">
         <archite>true</archite>
       </li>
     </modExtensions>
   </RecipeDef>
+
+  <!-- Without a work giver that lists the bench, no pawn ever looks at its bills. Research, like the gene assembler. -->
+  <WorkGiverDef>
+    <defName>GM_DoBillsGeneFabricator</defName>
+    <label>fabricate genes</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Research</workType>
+    <priorityInType>115</priorityInType>
+    <fixedBillGiverDefs>
+      <li>GM_GeneFabricator</li>
+    </fixedBillGiverDefs>
+    <verb>fabricate genes</verb>
+    <gerund>fabricating genes at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
 
 </Defs>
