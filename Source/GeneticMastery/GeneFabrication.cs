@@ -83,16 +83,23 @@ namespace GeneticMastery
 			GenPlace.TryPlaceThing(pack, billDoer.Position, billDoer.Map, ThingPlaceMode.Near);
 		}
 
-		// Bill details window: a "choose gene" button above the usual repeat settings.
-		protected override void DoConfigInterface(UnityEngine.Rect baseRect, UnityEngine.Color baseColor)
+		// The "choose gene" button lives on the bill's status line, below the row: the row's top line holds
+		// vanilla's delete / copy / reorder buttons, which a button there would cover.
+		private const float GeneButtonHeight = 26f;
+		private const float GeneButtonWidth = 220f;
+
+		protected override float StatusLineMinHeight => Math.Max(base.StatusLineMinHeight, GeneButtonHeight);
+
+		public override void DoStatusLineInterface(UnityEngine.Rect rect)
 		{
-			var buttonRect = new UnityEngine.Rect(baseRect.x, baseRect.y, baseRect.width, 30f);
+			float width = Math.Min(GeneButtonWidth, rect.width);
+			var buttonRect = new UnityEngine.Rect(rect.x, rect.y, width, GeneButtonHeight);
 			string label = gene == null ? "GM_ChooseGene".Translate().CapitalizeFirst() : $"{gene.LabelCap} ({"GM_Change".Translate()})";
 			if (Widgets.ButtonText(buttonRect, label))
 			{
 				Find.WindowStack.Add(new Dialog_PickGene(this));
 			}
-			base.DoConfigInterface(new UnityEngine.Rect(baseRect.x, baseRect.y + 36f, baseRect.width, baseRect.height - 36f), baseColor);
+			base.DoStatusLineInterface(new UnityEngine.Rect(rect.x + width + 6f, rect.y, rect.width - width - 6f, rect.height));
 		}
 
 		public override Bill Clone()
