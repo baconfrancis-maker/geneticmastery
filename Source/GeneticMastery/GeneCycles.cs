@@ -100,7 +100,7 @@ namespace GeneticMastery
 		/// <summary>The meme and gene checks only.</summary>
 		protected static string? PawnReason(Pawn pawn)
 		{
-			if (pawn.Ideo == null || !pawn.Ideo.HasMeme(GMDefOf.GM_GeneticMastery))
+			if (GeneticMasteryMod.Settings.requireMeme && (pawn.Ideo == null || !pawn.Ideo.HasMeme(GMDefOf.GM_GeneticMastery)))
 			{
 				return "GM_CycleNeedsMeme".Translate(GMDefOf.GM_GeneticMastery.label.Named("MEME"));
 			}
@@ -138,7 +138,7 @@ namespace GeneticMastery
 	/// </summary>
 	public class CompBiosculpterPod_ImplantGenepackCycle : CompBiosculpterPod_GeneCycle, IThingHolder
 	{
-		public const int ImplantCumPerPoint = 50;
+		private static int ImplantCumPerPoint => GeneticMasteryMod.Settings.implantCumPerPoint;
 
 		private ThingOwner<Thing> holder;
 
@@ -355,7 +355,7 @@ namespace GeneticMastery
 		public Pawn? target;
 		public GeneDef? gene;
 
-		public override int? CumCostFor(Pawn pawn) => gene != null ? GeneFabrication.CumCost(gene) : null;
+		public override int? CumCostFor(Pawn pawn) => gene != null ? GeneFabrication.RemovalCost(gene) : null;
 
 		public override string? CannotUseReason() =>
 			target == null || gene == null ? "GM_NoGeneChosen".Translate() : null;
@@ -403,7 +403,7 @@ namespace GeneticMastery
 			foreach (Gene g in pawn.genes.Xenogenes)
 			{
 				GeneDef def = g.def;
-				int cost = GeneFabrication.CumCost(def);
+				int cost = GeneFabrication.RemovalCost(def);
 				string label = def.LabelCap + " - " + "GM_FabricationCost".Translate(cost);
 				string? reason = TankReason(cost);
 				if (reason != null)

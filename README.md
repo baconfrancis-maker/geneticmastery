@@ -58,6 +58,11 @@ option, then the vanilla enter job). Both take their cum from a `CompRefuelable`
 same patch); a postfix on `CompBiosculpterPod.TryAcceptPawn` pays when the pawn enters. Postfixes on `CompBiosculpterPod.CannotUseNowCycleReason` and
 `CannotUseNowPawnCycleReason` add our rules: the meme, the metabolism limit, the chosen pawn.
 
+### Mod settings
+`Settings.cs`: `GMSettings` (saved by `GeneticMasteryMod`). Costs and the meme toggle are read live;
+work amount, cycle length and tank size are written into the defs at startup and when the window closes
+(`ApplyToDefs`). Defaults are the balance in `docs/DESIGN.md`.
+
 ### Cum nutrition (reimplements the Nutritious Cum mod)
 - Stats `GM_CumNutritionFactor`, `GM_NonCumNutritionFactor` (scale food nutrition; patch on `FoodUtility.NutritionForEater`)
   and `GM_StuffedNutritionPerHour` (fed by a comp patched onto Cumpilation's `Cumpilation_Cumstuffed` hediff).

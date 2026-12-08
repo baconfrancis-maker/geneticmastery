@@ -10,19 +10,20 @@ namespace GeneticMastery
 	/// <summary>Cost rules for fabricating a gene. See docs/DESIGN.md section 2.</summary>
 	public static class GeneFabrication
 	{
-		public const int CumPerPoint = 100;
-		public const int MinCumCost = 100;
-		public const int ArchiteCumMultiplier = 2;
+		private static GMSettings S => GeneticMasteryMod.Settings;
 
 		/// <summary>
 		/// (complexity + |metabolism|) x 100 cum, at least 100 (for genes with no other cost); archite genes x2.
-		/// Also the price of removing the gene in the biosculpter pod.
+		/// The numbers are mod settings; these are the defaults.
 		/// </summary>
 		public static int CumCost(GeneDef gene)
 		{
-			int cost = Math.Max(MinCumCost, (gene.biostatCpx + Math.Abs(gene.biostatMet)) * CumPerPoint);
-			return IsArchite(gene) ? cost * ArchiteCumMultiplier : cost;
+			int cost = Math.Max(S.minCumCost, (gene.biostatCpx + Math.Abs(gene.biostatMet)) * S.cumPerPoint);
+			return IsArchite(gene) ? (int)Math.Round(cost * S.architeMultiplier) : cost;
 		}
+
+		/// <summary>Removing a xenogene in the pod: the fabrication cost x the removal setting (default 100%).</summary>
+		public static int RemovalCost(GeneDef gene) => (int)Math.Round(CumCost(gene) * S.removalCostFactor);
 
 		public static int ArchiteCost(GeneDef gene) => Math.Max(0, gene.biostatArc);
 

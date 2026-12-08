@@ -30,4 +30,27 @@
   <GM_NoXenogenes>has no xenogenes</GM_NoXenogenes>
   <GM_GeneRemoved>{PAWN_labelShort} lost the xenogene {1}.</GM_GeneRemoved>
   <GM_ChosenGeneToRemove>Removing {0} from {PAWN_labelShort}.</GM_ChosenGeneToRemove>
+  <!-- Mod settings -->
+  <GM_SettingsFabrication>Gene fabrication (gene assembler)</GM_SettingsFabrication>
+  <GM_SettingsCycles>Biosculpter gene cycles</GM_SettingsCycles>
+  <GM_SettingDefault>(default {0})</GM_SettingDefault>
+  <GM_SettingsReset>Reset to defaults</GM_SettingsReset>
+  <GM_SettingCumPerPoint>Cum per point: {0}</GM_SettingCumPerPoint>
+  <GM_SettingCumPerPointDesc>Fabricating a gene costs this much cum per point of complexity plus metabolism (counted as a positive number).</GM_SettingCumPerPointDesc>
+  <GM_SettingMinCumCost>Minimum cost: {0} cum</GM_SettingMinCumCost>
+  <GM_SettingMinCumCostDesc>The lowest cost of fabricating any gene, for genes with no complexity or metabolism.</GM_SettingMinCumCostDesc>
+  <GM_SettingArchiteMultiplier>Archite cum multiplier: {0}</GM_SettingArchiteMultiplier>
+  <GM_SettingArchiteMultiplierDesc>Archite genes cost this many times the normal cum. Their archite capsules are paid on top.</GM_SettingArchiteMultiplierDesc>
+  <GM_SettingFabricationWork>Work to fabricate: {0}</GM_SettingFabricationWork>
+  <GM_SettingFabricationWorkDesc>Work amount of a fabrication bill. Vanilla xenogerm assembly is comparable.</GM_SettingFabricationWorkDesc>
+  <GM_SettingRequireMeme>Gene cycles need the Genetic Mastery meme</GM_SettingRequireMeme>
+  <GM_SettingRequireMemeDesc>When on, only pawns whose ideoligion has the Genetic Mastery meme can use the gene implant and gene removal cycles.</GM_SettingRequireMemeDesc>
+  <GM_SettingCycleHours>Cycle length: {0}</GM_SettingCycleHours>
+  <GM_SettingCycleHoursDesc>Base length of both gene cycles. The pod's own speed rules (Biosculpting: Accelerated, biotuning, cleanliness) still apply.</GM_SettingCycleHoursDesc>
+  <GM_SettingImplantCumPerPoint>Implant cum per complexity point: {0}</GM_SettingImplantCumPerPoint>
+  <GM_SettingImplantCumPerPointDesc>A gene implant costs this much cum per point of the pawn's total complexity after the implant. 0 makes implants free.</GM_SettingImplantCumPerPointDesc>
+  <GM_SettingRemovalCostFactor>Removal cost: {0} of the fabrication cost</GM_SettingRemovalCostFactor>
+  <GM_SettingRemovalCostFactorDesc>Removing a xenogene costs this share of what fabricating that gene costs. 0% makes removal free.</GM_SettingRemovalCostFactorDesc>
+  <GM_SettingTankCapacity>Cum tank size: {0}</GM_SettingTankCapacity>
+  <GM_SettingTankCapacityDesc>How much cum each biosculpter pod's tank holds. This caps the most expensive implant: with 50 cum per point, 5000 allows up to complexity 100.</GM_SettingTankCapacityDesc>
 </LanguageData>

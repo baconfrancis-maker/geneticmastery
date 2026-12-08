@@ -116,4 +116,7 @@ Decided 2026-12-08:
     rejected: vanilla turns it into one number, needs only ~5 nutrition and shares it with every cycle.
   - **No complexity cap** for the pod: overdoing genes is part of the fun (author, 2026-12-09). Cost balances it.
 
+- **Mod settings (step 5, 2026-12-09):** sliders for fabrication cum per point (100), minimum cost (100), archite
+  multiplier (x2), fabrication work (4000), meme requirement (on), cycle length (1 h), implant cum per complexity
+  point (50), removal cost as a share of the fabrication cost (100%) and tank size (5000). Defaults = the balance above.
 - **Research (2026-12-08):** the meme grants no research. Gene fabrication needs the normal research (author's choice).
