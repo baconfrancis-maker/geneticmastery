@@ -68,3 +68,10 @@ On completion the bill spawns a one-gene genepack. New fabrication bills are swa
 - **Nutritious Cum** by **sugg** (https://gitgud.io/nazeeeem/nutritious-cum): the cum digestion genes, the stomachs
   and "nutrition while cumstuffed" are based on that mod's features and numbers. They're reimplemented here for
   RimWorld 1.7 with new code; no code or art was copied. Thanks to sugg for the original idea and design.
+
+## License
+MIT (see `LICENSE`): anyone may use, change and redistribute this mod, including its logo, as long as the
+copyright notice is kept. This covers only this mod's own files. RimWorld's textures, which the mod uses by path,
+are not included and stay Ludeon's. The mods it depends on keep their own licenses (Cumpilation: AGPL-3.0;
+RJW and RJW Quirks: MIT); none of their code or files are included here. Nutritious Cum's features are
+reimplemented in new code and credited in `About/About.xml`.
