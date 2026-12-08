@@ -2,7 +2,7 @@
 
 > *Humanity must evolve itself to perfection.*
 
-A new way to manipulate pawns' xenogenes: DNA is extracted from cum (an RJW/Cumpilation resource), synthesised
+A new way to manipulate pawns' xenogenes: DNA is extracted from cum (an RJW/Cumpilation resource), fabricated
 into a chosen gene, and applied or removed quickly in the biosculpter pod. The mod also comes with its own meme.
 
 Status per section: **[spec]** = the author's requirement, **[plan]** = proposed implementation, **[open]** = needs a decision.
@@ -74,14 +74,14 @@ can be reimplemented independently, with our own code, defNames and art. Its cod
 
 1. Meme. XML only, and it can be tested on its own.
 2. Nutritious Cum features, reimplemented. Small, and it brings in the Cumpilation dependency early.
-3. DNA synthesiser and the gene item.
+3. Gene fabricator (was: DNA synthesiser) and the gene item.
 4. Biosculpter apply/remove cycles. These carry the most C#.
 5. Balancing pass: mod settings, research gating.
 
 ## 6. Open questions
 Decided 2026-12-08:
-- **Gene pool:** any gene in the game can be synthesised. Cost is the only limit.
-- **Synthesiser output:** a vanilla 1-gene **genepack**, so it also works with the vanilla gene bank and assembler.
+- **Gene pool:** any gene in the game can be fabricated. Cost is the only limit.
+- **Fabricator output:** a vanilla 1-gene **genepack**, so it also works with the vanilla gene bank and assembler.
 - **Nutritious Cum:** **reimplement** with our own code, defNames and textures. Placeholders until art exists.
 - **Exclusions:** incompatible with **both** Transhumanist and Flesh Purity (vanilla tag `FleshAugmentation`).
 - Meme defName `GM_GeneticMastery`. Its icon is the vanilla xenogerm texture, which the author preferred over generated art.
@@ -99,4 +99,4 @@ Decided 2026-12-08:
 Still open:
 - Removal: xenogenes only, or endogenes too?
 - Should applying a gene in the pod respect a metabolism limit (vanilla assembler: >= -5)?
-- Research gating for the synthesiser and the pod cycles.
+- Research gating for the biosculpter pod cycles (the fabricator is decided: Xenogermination / Archogenetics).
