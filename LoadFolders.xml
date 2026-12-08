@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<loadFolders>
+	<v1.7>
+		<li>/</li>
+		<li>1.7</li>
+		<!-- Optional integrations: only loaded when the other mod is active, so their DLLs never
+		     reference a missing assembly. -->
+		<li IfModActive="rjw.quirks">1.7/Mods/RJWQuirks</li>
+	</v1.7>
+</loadFolders>

@@ -1,0 +1,42 @@
+<Project>
+	<!-- Shared build settings for every project under Source/.
+	     RimWorld 1.7 runs on a .NET 10 CoreCLR (the "Waylith" engine), not Mono/net472:
+	     game references come from the RimWorld root, Unity types live in UnityStubs.dll. -->
+	<PropertyGroup>
+		<GameVersion>1.7</GameVersion>
+		<TargetFramework>net10.0</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Optimize>true</Optimize>
+		<!-- Embedded PDB: line numbers in in-game stack traces, nothing extra to ship. -->
+		<DebugType>embedded</DebugType>
+		<!-- RimWorld loads only the dll: no .deps.json, no ref assembly, no copied dependencies. -->
+		<GenerateDependencyFile>false</GenerateDependencyFile>
+		<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+		<CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+		<!-- Paths. Override RimWorldDir on the command line if the game lives elsewhere. -->
+		<ModDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))\</ModDir>
+		<RimWorldDir Condition="'$(RimWorldDir)' == ''">$([System.IO.Path]::GetFullPath('$(ModDir)..\..'))\</RimWorldDir>
+		<ModsDir>$(RimWorldDir)Mods\</ModsDir>
+		<WorkshopDir>$([System.IO.Path]::GetFullPath('$(RimWorldDir)..\..\workshop\content\294100'))\</WorkshopDir>
+
+		<!-- Write neutral source paths into the DLL's debug info instead of this machine's paths. -->
+		<PathMap>$(ModDir)=/GeneticMastery/</PathMap>
+		<Deterministic>true</Deterministic>
+
+		<BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+		<!-- MSB3245 = a reference could not be found: fail loudly instead of building a broken dll. -->
+		<WarningsAsErrors>$(WarningsAsErrors);MSB3245</WarningsAsErrors>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="Assembly-CSharp" HintPath="$(RimWorldDir)Assembly-CSharp.dll" Private="false" />
+		<Reference Include="UnityStubs" HintPath="$(RimWorldDir)UnityStubs.dll" Private="false" />
+		<Reference Include="Waylith" HintPath="$(RimWorldDir)Waylith.dll" Private="false" />
+		<Reference Include="0Harmony" HintPath="$(WorkshopDir)2009463077\$(GameVersion)\Assemblies\0Harmony.dll" Private="false" />
+	</ItemGroup>
+</Project>

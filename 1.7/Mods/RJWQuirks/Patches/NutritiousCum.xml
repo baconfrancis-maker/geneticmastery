@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Nutritious Cum's genes used to force RJW's CumSlut trait, which RJW moved into rjw-quirks as the
+	     "Cumslut" quirk. Grant the quirk instead. (The dead trait reference itself is removed by
+	     RimWorld/ModFixes/patches/nutritious-cum.) PatchOperationFindMod matches the mod's <name>. -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Nutritious Cum</li>
+		</mods>
+		<match Class="PatchOperationAddModExtension">
+			<xpath>Defs/GeneDef[defName="NutritiousCum_CumDigestion" or defName="NutritiousCum_HyperCumDigestion"]</xpath>
+			<value>
+				<li Class="GeneticMastery.Quirks.GrantQuirksExtension">
+					<quirks>
+						<li>Cumslut</li>
+					</quirks>
+				</li>
+			</value>
+		</match>
+	</Operation>
+</Patch>

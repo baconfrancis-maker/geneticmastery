@@ -1,0 +1,81 @@
+# Genetic Mastery: design
+
+> *Humanity must evolve itself to perfection.*
+
+A new way to manipulate pawns' xenogenes: DNA is extracted from cum (an RJW/Cumpilation resource), synthesised
+into a chosen gene, and applied or removed quickly in the biosculpter pod. The mod also comes with its own meme.
+
+Status per section: **[spec]** = the author's requirement, **[plan]** = proposed implementation, **[open]** = needs a decision.
+
+---
+
+## 1. Meme: Genetic Mastery [spec]
+
+Modelled on vanilla **Transhumanist** (`Data/Ideology/Defs/MemeDefs/Memes_Misc.xml`), but focused on the self rather than on technology.
+
+Description, along the lines of: *"Humanity must evolve itself to perfection."*
+
+**Keeps from Transhumanist**
+- Required precepts (via `requireOne`, so they can't be changed):
+  - Biosculpting: Accelerated (`Biosculpting_Accelerated`)
+  - Age reversal: Demanded (`AgeReversal_Demanded`)
+  - Eating nutrient paste: Don't mind (`NutrientPasteEating_DontMind`)
+  - Body modification: Approved (`BodyMod_Approved`). This can't be changed to disapprove.
+- Buildable via `addDesignators` and `addDesignatorGroups`: hex tile (`Tile_Transhumanist`), hex carpet
+  (`Floor_Transhumanist_Carpet` group), neural supercharger, sleep accelerator.
+- Style: Techist (`thingStyleCategories`).
+- Agreeable trait: Body modder (`Transhumanist`). Disagreeable: Body purist (`BodyPurist`).
+
+**Differs from Transhumanist**: it does *not* have
+- Sleep accelerator: Preferred
+- Neural supercharge: Preferred
+- Slicecap: Relaxed (the `selectOneOrNone` apparel pair)
+- Research specialist role
+
+**Incompatible with Transhumanist.**
+- [plan] Use the exclusion tag `FleshAugmentation`. Vanilla shares this tag between Transhumanist and Flesh Purity, so
+  we also become incompatible with Flesh Purity, which fits the theme.
+- [plan] Write our own symbol packs and generalRules text, about evolution and genes rather than machines.
+
+## 2. DNA synthesiser: a new building [spec]
+
+- Takes cum, extracts its DNA, and produces a **gene of choice**. Archite genes are possible.
+- Cost: **gene complexity × 100 cum**. Archite genes also cost their vanilla archite capsules (`biostatArc`), to keep the game balanced.
+- [plan] Cum item is `Cumpilation_Cum` (stack 250, $0.10 each). Cumpilation becomes a dependency.
+- [plan] A work-bill style UI: pick a gene, pawn hauls cum (+ capsules), works, and the building produces the gene item.
+- [plan] Tunable in mod settings: cum per complexity (default 100), minimum cost for complexity ≤ 0 genes.
+
+## 3. Biosculpter pod: gene cycles [spec]
+
+- **Apply gene** cycle: applies a gene of choice almost instantly. Default 1 hour, following the pod's normal rules,
+  so speed-ups such as *Biosculpting: Accelerated* still apply.
+- **Remove gene** cycle: removes a gene. Cost is complexity × 100 cum.
+- [plan] New `CompProperties_BiosculpterPod_Cycle` subclasses, patched onto the vanilla `BiosculpterPod` ThingDef.
+  The tricky part: vanilla cycles take no parameters, so we need a "choose gene" step when the cycle is selected.
+
+## 4. Nutritious Cum, absorbed [spec]
+
+Bring the features of the outdated Nutritious Cum mod into this mod, including the quirk fix that is already done
+(`GeneticMastery.Quirks`).
+
+Features to carry over, from its README:
+- Cumslut stomach: a prosthetic. Cum gives more food, other food gives less, and the pawn gets food over time while stuffed.
+- Cum digestion stomach: a weaker version with no penalty, plus food over time while stuffed.
+- Hyper cum digestion gene: same effect as the cumslut stomach, and gives the Cumslut quirk.
+- Cum digestion gene: same effect as the cum digestion stomach, and gives the Cumslut quirk.
+
+[open] **Licensing:** nutritious-cum has no LICENSE file, which means all rights are reserved. Its code and
+textures can't be copied into a mod that may be published unless the author gives permission. The features themselves
+can be reimplemented independently, with our own code, defNames and art. Its code is only about 214 lines.
+
+## 5. Build order [plan]
+
+1. Meme. XML only, and it can be tested on its own.
+2. Nutritious Cum features, reimplemented. Small, and it brings in the Cumpilation dependency early.
+3. DNA synthesiser and the gene item.
+4. Biosculpter apply/remove cycles. These carry the most C#.
+5. Balancing pass: mod settings, research gating.
+
+## 6. Open questions
+See the conversation log / issues. They are summarised here once they're decided:
+- (none decided yet)

@@ -1,0 +1,40 @@
+# Genetic Mastery
+
+*Humanity must evolve itself to perfection.* A RimJobWorld add-on for RimWorld **1.7**.
+
+## Layout
+```
+About/About.xml              mod metadata (packageId baconfrancis.geneticmastery)
+LoadFolders.xml              1.7 only; optional integrations load via IfModActive
+1.7/                         always loaded (Defs/, Patches/, Assemblies/ for the core, when there is one)
+1.7/Mods/RJWQuirks/          loaded only with rjw.quirks active
+Source/                      C# projects; Directory.Build.props holds the shared 1.7 build settings
+Tools/ApiDump/               lists real 1.7 game API (types, methods, private ones too)
+```
+
+## Building
+```bash
+cd Source/GeneticMastery.Quirks && dotnet build -c Release
+```
+Each project writes its DLL straight into the matching `1.7/.../Assemblies/` folder.
+If the game is somewhere else, add `-p:RimWorldDir=D:\path\to\RimWorld\`.
+
+### Notes on 1.7
+- 1.7 runs on **.NET 10 (CoreCLR)**: target `net10.0`. Game references are `Assembly-CSharp.dll`, `UnityStubs.dll`
+  and `Waylith.dll` in the RimWorld root. Harmony comes from workshop item 2009463077 `/1.7/`.
+- Most RJW mods still ship net472 DLLs from their `1.6/` folders, and they load fine on 1.7. Referencing them works,
+  as long as our code doesn't touch members whose signatures use Unity types.
+- The 1.7 API differs from 1.6 in places, e.g. `Pawn_GeneTracker.Notify_GenesChanged` is now private. Check with
+  `cd Tools/ApiDump && dotnet run -- "../../../../Assembly-CSharp.dll" "<typeRegex>" "<memberRegex>"`.
+
+## Features
+### Genes grant rjw-quirks quirks (`GeneticMastery.Quirks`)
+Put `GrantQuirksExtension` on any GeneDef:
+```xml
+<modExtensions>
+  <li Class="GeneticMastery.Quirks.GrantQuirksExtension"><quirks><li>Cumslut</li></quirks></li>
+</modExtensions>
+```
+Pawns with that gene active get the quirk when the gene is added, when they are generated, and on game load
+(so existing saves are covered). The quirk's own requirements still apply. The quirk stays if the gene is removed.
+Currently applied to Nutritious Cum's two digestion genes, replacing their removed `CumSlut` trait.

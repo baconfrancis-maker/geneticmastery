@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!-- Optional integration with RJW Quirks. Loaded only when rjw.quirks is active (see LoadFolders.xml). -->
+	<PropertyGroup>
+		<RootNamespace>GeneticMastery.Quirks</RootNamespace>
+		<AssemblyName>GeneticMastery.Quirks</AssemblyName>
+		<OutputPath>$(ModDir)$(GameVersion)\Mods\RJWQuirks\Assemblies\</OutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- rjw-quirks ships no 1.7 build yet; its 1.6 (net472) dll is what the game loads on 1.7. -->
+		<Reference Include="RJWQuirks" HintPath="$(ModsDir)rjw-quirks\1.6\Assemblies\RJWQuirks.dll" Private="false" />
+	</ItemGroup>
+</Project>
