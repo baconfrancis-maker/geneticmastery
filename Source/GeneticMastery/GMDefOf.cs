@@ -13,6 +13,12 @@ namespace GeneticMastery
 		// From Cumpilation (a hard dependency).
 		public static ThingDef Cumpilation_Cum = null!;
 
+		public static MemeDef GM_GeneticMastery = null!;
+		public static JobDef GM_LoadGenepackIntoPod = null!;
+
+		// Ideology (a hard dependency).
+		public static ThingDef BiosculpterPod = null!;
+
 		static GMDefOf()
 		{
 			DefOfHelper.EnsureInitializedInCtor(typeof(GMDefOf));

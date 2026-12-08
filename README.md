@@ -50,6 +50,13 @@ the chosen gene, picked in `Dialog_PickGene`, a grid of gene cards like the vani
 On completion the bill spawns a one-gene genepack. New fabrication bills are swapped in by a postfix on
 `BillUtility.MakeNewBill`.
 
+### Biosculpter gene cycles
+`1.7/Patches/BiosculpterPod_GM_GeneCycles.xml` adds two cycles to the vanilla pod (`GeneCycles.cs`):
+`CompBiosculpterPod_ImplantGenepackCycle` (holds a genepack, hauled in by `WorkGiver_LoadGenepackIntoPod` /
+`JobDriver_LoadGenepackIntoPod`) and `CompBiosculpterPod_RemoveGeneCycle` (cum cost via the vanilla
+`extraRequiredIngredients`). Postfixes on `CompBiosculpterPod.CannotUseNowCycleReason` and
+`CannotUseNowPawnCycleReason` add our rules: the meme, the metabolism limit, the chosen pawn.
+
 ### Cum nutrition (reimplements the Nutritious Cum mod)
 - Stats `GM_CumNutritionFactor`, `GM_NonCumNutritionFactor` (scale food nutrition; patch on `FoodUtility.NutritionForEater`)
   and `GM_StuffedNutritionPerHour` (fed by a comp patched onto Cumpilation's `Cumpilation_Cumstuffed` hediff).

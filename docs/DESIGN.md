@@ -99,7 +99,14 @@ Decided 2026-12-08:
 - **Art (2026-12-08):** only the mod logo (`About/Preview.png`) is custom. Everything else reuses vanilla graphics,
   which suits the author.
 
+- **Biosculpter gene cycles (step 4, decided 2026-12-08):** two cycles on the vanilla pod, 1 hour each
+  (pod speed rules apply, so Biosculpting: Accelerated is faster). No research: only pawns whose ideoligion has the
+  Genetic Mastery meme may use them.
+  - *Gene implant:* adds the genes of a loaded genepack as xenogenes, next to the existing ones (a xenogerm
+    replaces them instead). The genepack is used up. The player picks a genepack with a pod button and a hauler
+    brings it. Keeps the vanilla metabolism limit (total metabolism >= -5).
+  - *Gene removal:* removes one chosen xenogene (never endogenes) from one chosen pawn. Costs 100 cum, which the
+    pawn brings along like the medicine for bioregeneration.
+
 Still open:
-- Removal: xenogenes only, or endogenes too?
-- Should applying a gene in the pod respect a metabolism limit (vanilla assembler: >= -5)?
-- Research gating for the biosculpter pod cycles (fabrication is decided: Xenogermination / Archogenetics).
+- Should the meme also grant research (e.g. Xenogermination) on game start? Possible in code; asked the author.
