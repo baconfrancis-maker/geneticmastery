@@ -111,7 +111,8 @@ Decided 2026-12-08:
   - **Two steps (2026-12-09):** fabricate the genepack, then right-click the pod with the pawn and pick a genepack
     (from the ground or a gene bank) or a xenogene. The pawn fetches what is needed and climbs in.
   - **Cum tank (2026-12-09):** both cycles take their cum from a tank on the pod (the vanilla refuel mechanic:
-    haulers fill it, target-level slider, auto-refuel toggle, eject). Paid when the pawn enters. Pod nutrition was
+    haulers fill it, target-level slider, auto-refuel toggle, eject). Holds 5000 (complexity 100 at 50 per
+    point), default target 300 (author, 2026-12-09). Paid when the pawn enters. Pod nutrition was
     rejected: vanilla turns it into one number, needs only ~5 nutrition and shares it with every cycle.
   - **No complexity cap** for the pod: overdoing genes is part of the fun (author, 2026-12-09). Cost balances it.
 

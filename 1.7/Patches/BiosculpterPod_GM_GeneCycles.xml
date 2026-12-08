@@ -37,13 +37,13 @@
             <li>Cumpilation_Cum</li>
           </thingDefs>
         </fuelFilter>
-        <fuelCapacity>3000</fuelCapacity>
+        <fuelCapacity>5000</fuelCapacity>
         <initialFuelPercent>0</initialFuelPercent>
         <fuelConsumptionRate>0</fuelConsumptionRate>
         <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
         <autoRefuelPercent>0.8</autoRefuelPercent>
         <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
-        <initialConfigurableTargetFuelLevel>1000</initialConfigurableTargetFuelLevel>
+        <initialConfigurableTargetFuelLevel>300</initialConfigurableTargetFuelLevel>
         <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
         <initialAllowAutoRefuel>true</initialAllowAutoRefuel>
         <canEjectFuel>true</canEjectFuel>
