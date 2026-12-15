@@ -30,6 +30,10 @@
   <GM_NoXenogenes>has no xenogenes</GM_NoXenogenes>
   <GM_GeneRemoved>{PAWN_labelShort} lost the xenogene {1}.</GM_GeneRemoved>
   <GM_ChosenGeneToRemove>Removing {0} from {PAWN_labelShort}.</GM_ChosenGeneToRemove>
+  <GM_RushHourLabel>Cum rush: 1 hour</GM_RushHourLabel>
+  <GM_RushHourDesc>Flood the pod with cum from its tank to skip 1 hour of the cycle.\n\nCost: {0} cum (the tank has {1}).</GM_RushHourDesc>
+  <GM_RushAllLabel>Cum rush: finish</GM_RushAllLabel>
+  <GM_RushAllDesc>Flood the pod with cum from its tank to finish the cycle right now.\n\nCost: {0} cum (the tank has {1}).</GM_RushAllDesc>
   <!-- Mod settings -->
   <GM_SettingsFabrication>Gene fabrication (gene assembler)</GM_SettingsFabrication>
   <GM_SettingsCycles>Biosculpter gene cycles</GM_SettingsCycles>
@@ -43,14 +47,16 @@
   <GM_SettingArchiteMultiplierDesc>Archite genes cost this many times the normal cum. Their archite capsules are paid on top.</GM_SettingArchiteMultiplierDesc>
   <GM_SettingFabricationWork>Work to fabricate: {0}</GM_SettingFabricationWork>
   <GM_SettingFabricationWorkDesc>Work amount of a fabrication bill. Vanilla xenogerm assembly is comparable.</GM_SettingFabricationWorkDesc>
-  <GM_SettingRequireMeme>Gene cycles need the Genetic Mastery meme</GM_SettingRequireMeme>
-  <GM_SettingRequireMemeDesc>When on, only pawns whose ideoligion has the Genetic Mastery meme can use the gene implant and gene removal cycles.</GM_SettingRequireMemeDesc>
+  <GM_SettingRequireMeme>Gene cycles and cum rush need the Genetic Mastery meme</GM_SettingRequireMeme>
+  <GM_SettingRequireMemeDesc>When on, only pawns whose ideoligion has the Genetic Mastery meme can use the gene implant and gene removal cycles, and cum rush is only offered while the colony's primary ideoligion has the meme.</GM_SettingRequireMemeDesc>
   <GM_SettingCycleHours>Cycle length: {0}</GM_SettingCycleHours>
-  <GM_SettingCycleHoursDesc>Base length of both gene cycles. The pod's own speed rules (Biosculpting: Accelerated, biotuning, cleanliness) still apply.</GM_SettingCycleHoursDesc>
+  <GM_SettingCycleHoursDesc>Base length of both gene cycles. The pod's own speed rules (Biosculpting: Accelerated, biotuning, cleanliness) still apply. A cum rush can cut it short.</GM_SettingCycleHoursDesc>
+  <GM_SettingRushCumPerHour>Cum rush: {0} cum per hour</GM_SettingRushCumPerHour>
+  <GM_SettingRushCumPerHourDesc>While any biosculpter cycle runs, cum from the pod's tank can rush it, skipping cycle time. This is the price per hour skipped. 0 makes it free.</GM_SettingRushCumPerHourDesc>
   <GM_SettingImplantCumPerPoint>Implant cum per complexity point: {0}</GM_SettingImplantCumPerPoint>
   <GM_SettingImplantCumPerPointDesc>A gene implant costs this much cum per point of the pawn's total complexity after the implant. 0 makes implants free.</GM_SettingImplantCumPerPointDesc>
   <GM_SettingRemovalCostFactor>Removal cost: {0} of the fabrication cost</GM_SettingRemovalCostFactor>
   <GM_SettingRemovalCostFactorDesc>Removing a xenogene costs this share of what fabricating that gene costs. 0% makes removal free.</GM_SettingRemovalCostFactorDesc>
   <GM_SettingTankCapacity>Cum tank size: {0}</GM_SettingTankCapacity>
-  <GM_SettingTankCapacityDesc>How much cum each biosculpter pod's tank holds. This caps the most expensive implant: with 50 cum per point, 5000 allows up to complexity 100.</GM_SettingTankCapacityDesc>
+  <GM_SettingTankCapacityDesc>How much cum each biosculpter pod's tank holds. This caps the most expensive implant: with 10 cum per point, 5000 allows up to complexity 500.</GM_SettingTankCapacityDesc>
 </LanguageData>

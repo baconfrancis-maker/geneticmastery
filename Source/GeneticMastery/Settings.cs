@@ -15,8 +15,9 @@ namespace GeneticMastery
 		public const int DefaultFabricationWork = 4000;
 		// Biosculpter gene cycles
 		public const bool DefaultRequireMeme = true;
-		public const float DefaultCycleHours = 1f;
-		public const int DefaultImplantCumPerPoint = 50;
+		public const float DefaultCycleHours = 8f;
+		public const int DefaultRushCumPerHour = 100;
+		public const int DefaultImplantCumPerPoint = 10;
 		public const float DefaultRemovalCostFactor = 1f;
 		public const int DefaultTankCapacity = 5000;
 
@@ -26,6 +27,7 @@ namespace GeneticMastery
 		public int fabricationWork = DefaultFabricationWork;
 		public bool requireMeme = DefaultRequireMeme;
 		public float cycleHours = DefaultCycleHours;
+		public int rushCumPerHour = DefaultRushCumPerHour;
 		public int implantCumPerPoint = DefaultImplantCumPerPoint;
 		public float removalCostFactor = DefaultRemovalCostFactor;
 		public int tankCapacity = DefaultTankCapacity;
@@ -38,6 +40,7 @@ namespace GeneticMastery
 			fabricationWork = DefaultFabricationWork;
 			requireMeme = DefaultRequireMeme;
 			cycleHours = DefaultCycleHours;
+			rushCumPerHour = DefaultRushCumPerHour;
 			implantCumPerPoint = DefaultImplantCumPerPoint;
 			removalCostFactor = DefaultRemovalCostFactor;
 			tankCapacity = DefaultTankCapacity;
@@ -52,6 +55,7 @@ namespace GeneticMastery
 			Scribe_Values.Look(ref fabricationWork, "fabricationWork", DefaultFabricationWork);
 			Scribe_Values.Look(ref requireMeme, "requireMeme", DefaultRequireMeme);
 			Scribe_Values.Look(ref cycleHours, "cycleHours", DefaultCycleHours);
+			Scribe_Values.Look(ref rushCumPerHour, "rushCumPerHour", DefaultRushCumPerHour);
 			Scribe_Values.Look(ref implantCumPerPoint, "implantCumPerPoint", DefaultImplantCumPerPoint);
 			Scribe_Values.Look(ref removalCostFactor, "removalCostFactor", DefaultRemovalCostFactor);
 			Scribe_Values.Look(ref tankCapacity, "tankCapacity", DefaultTankCapacity);
@@ -112,7 +116,7 @@ namespace GeneticMastery
 		public override void DoSettingsWindowContents(Rect inRect)
 		{
 			GMSettings s = Settings;
-			var view = new Rect(0f, 0f, inRect.width - 20f, 560f);
+			var view = new Rect(0f, 0f, inRect.width - 20f, 620f);
 			Widgets.BeginScrollView(inRect, ref scroll, view, true);
 			var list = new Listing_Standard();
 			list.Begin(view);
@@ -128,6 +132,7 @@ namespace GeneticMastery
 			Heading(list, "GM_SettingsCycles");
 			list.CheckboxLabeled("GM_SettingRequireMeme".Translate(), ref s.requireMeme, "GM_SettingRequireMemeDesc".Translate(), 0f, 1f);
 			s.cycleHours = FloatSlider(list, "GM_SettingCycleHours", s.cycleHours, 0.25f, 24f, 0.25f, GMSettings.DefaultCycleHours, "{0} h");
+			s.rushCumPerHour = IntSlider(list, "GM_SettingRushCumPerHour", s.rushCumPerHour, 0, 1000, 10, GMSettings.DefaultRushCumPerHour);
 			s.implantCumPerPoint = IntSlider(list, "GM_SettingImplantCumPerPoint", s.implantCumPerPoint, 0, 500, 5, GMSettings.DefaultImplantCumPerPoint);
 			s.removalCostFactor = FloatSlider(list, "GM_SettingRemovalCostFactor", s.removalCostFactor, 0f, 5f, 0.25f,
 				GMSettings.DefaultRemovalCostFactor, "{0:P0}");

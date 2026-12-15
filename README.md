@@ -23,8 +23,8 @@ Modders and the curious: see [docs/TECHNICAL.md](docs/TECHNICAL.md) for how it w
 |---|---|
 | **Genetic Mastery meme** | A transhumanist-style meme built around perfecting the body through genes. |
 | **Gene fabrication** | The vanilla gene assembler gets a Bills tab: turn cum into a genepack holding **any single gene**. |
-| **Gene implant cycle** | A 1-hour biosculpter cycle that **adds** a genepack's genes to a pawn, keeping the genes they already have. |
-| **Gene removal cycle** | A 1-hour biosculpter cycle that removes one xenogene. |
+| **Gene implant cycle** | An 8-hour biosculpter cycle that **adds** a genepack's genes to a pawn, keeping the genes they already have. |
+| **Gene removal cycle** | An 8-hour biosculpter cycle that removes one xenogene. |
 | **Cum tank** | Every biosculpter pod gets a tank that haulers keep filled with cum; the gene cycles draw from it. |
 | **Cum nutrition** | Cum is tasty food, two cum digestion genes and two matching artificial stomachs. |
 | **RJW Quirks support** | With RJW Quirks active, the cum digestion genes grant the Cumslut quirk. |
@@ -79,15 +79,20 @@ to stop it, or eject the cum to get it back.
 2. Select the pawn, right-click the pod and choose **Start gene implant cycle with a genepack…**
 3. Pick a genepack. Genepacks on the ground and in gene banks are listed with their cost for this pawn. Ones that
    would add nothing, break the metabolism limit or cost more than the tank holds are greyed out with the reason.
-4. The pawn fetches the genepack (taking it out of the gene bank if needed), loads it and climbs in. One hour later
+4. The pawn fetches the genepack (taking it out of the gene bank if needed), loads it and climbs in. Eight hours later
    they have the new genes as xenogenes, and the genepack is used up.
 
-**Cost:** 50 cum per point of the pawn's **total complexity after the implant**, counting all their genes. The more
+**Cost:** 10 cum per point of the pawn's **total complexity after the implant**, counting all their genes. The more
 a pawn has been modified, the more each new gene costs. Example: a pawn at complexity 12 implanting a
-3-complexity gene pays 750 cum.
+3-complexity gene pays 150 cum.
 
 Unlike a xenogerm, an implant **adds** genes instead of replacing the pawn's xenogenes, so you can keep stacking.
 The vanilla metabolism limit (−5) still applies.
+
+**In a hurry?** While **any** biosculpter cycle runs (vanilla ones too, like age reversal or regeneration), the pod
+shows two buttons: **Cum rush: 1 hour** skips an hour of the cycle, and **Cum rush: finish** ends it right away. Both
+cost 100 cum per hour skipped (partial hours pro rata), paid from the pod's cum tank. Without a rush the cycle simply
+takes its full time. The buttons only show while your colony's primary ideoligion has the Genetic Mastery meme.
 
 ### 5. Remove a gene
 Select the pawn, right-click the pod and choose **Start gene removal cycle…**, then pick one of their xenogenes.
@@ -125,9 +130,10 @@ Options → Mod settings → **Genetic Mastery**. Every slider shows its default
 | Fabrication: cum per point / minimum cost | 100 / 100 |
 | Fabrication: archite cum multiplier | x2 |
 | Fabrication: work amount | 4000 |
-| Gene cycles need the meme | on |
-| Gene cycle length | 1 hour |
-| Implant: cum per complexity point | 50 (0 = free) |
+| Gene cycles and cum rush need the meme | on |
+| Gene cycle length | 8 hours |
+| Cum rush: cum per hour skipped | 100 (0 = free) |
+| Implant: cum per complexity point | 10 (0 = free) |
 | Removal: cost as a share of the fabrication cost | 100% (0% = free) |
 | Cum tank size | 5000 |
 

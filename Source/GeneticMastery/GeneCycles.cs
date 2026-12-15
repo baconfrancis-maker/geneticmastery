@@ -23,41 +23,17 @@ namespace GeneticMastery
 	{
 		protected CompBiosculpterPod Pod => parent.GetComp<CompBiosculpterPod>();
 
-		/// <summary>The pod's cum tank: the refuelable comp that takes cum (another mod could add other fuel).</summary>
-		public CompRefuelable? Tank
-		{
-			get
-			{
-				foreach (CompRefuelable comp in parent.GetComps<CompRefuelable>())
-				{
-					if (comp.Props.fuelFilter.Allows(GMDefOf.Cumpilation_Cum))
-					{
-						return comp;
-					}
-				}
-				return null;
-			}
-		}
+		/// <summary>The pod's cum tank (see <see cref="CumTank"/>).</summary>
+		public CompRefuelable? Tank => CumTank.Of(parent);
 
 		/// <summary>Cum this pawn's cycle takes from the tank, or null while nothing is chosen.</summary>
 		public abstract int? CumCostFor(Pawn pawn);
 
 		/// <summary>Why the tank can't pay this cost, or null.</summary>
-		protected string? TankReason(int cost)
-		{
-			float have = Tank?.Fuel ?? 0f;
-			return have + 0.01f < cost ? "GM_TankTooLow".Translate(cost, Mathf.FloorToInt(have)) : null;
-		}
+		protected string? TankReason(int cost) => CumTank.TooLowReason(parent, cost);
 
 		/// <summary>Takes the cost from the tank. Called when the pawn enters the pod.</summary>
-		public void PayFromTank(int cost)
-		{
-			CompRefuelable? tank = Tank;
-			if (tank != null && cost > 0)
-			{
-				tank.ConsumeFuel(Mathf.Min(cost, tank.Fuel));
-			}
-		}
+		public void PayFromTank(int cost) => CumTank.Pay(parent, cost);
 
 		/// <summary>Sends the pawn into this cycle with the vanilla enter job.</summary>
 		public bool TryOrderVanillaEnter(Pawn pawn, bool queueFirst)
@@ -133,7 +109,7 @@ namespace GeneticMastery
 
 	/// <summary>
 	/// Adds the genes of a genepack to the occupant as xenogenes, next to the ones they have. The genepack is used up,
-	/// and the tank pays 50 cum x the pawn's total complexity after the implant. The pawn fetches the genepack (from
+	/// and the tank pays 10 cum x the pawn's total complexity after the implant. The pawn fetches the genepack (from
 	/// the ground or a gene bank), loads it and climbs in.
 	/// </summary>
 	public class CompBiosculpterPod_ImplantGenepackCycle : CompBiosculpterPod_GeneCycle, IThingHolder
@@ -166,7 +142,7 @@ namespace GeneticMastery
 		private static List<GeneDef> NewGenes(Pawn pawn, Genepack pack) =>
 			pack.GeneSet.GenesListForReading.Where(g => !pawn.genes.HasXenogene(g)).ToList();
 
-		/// <summary>50 cum x the pawn's total complexity after the implant (metabolism not counted), at least 50.</summary>
+		/// <summary>10 cum x the pawn's total complexity after the implant (metabolism not counted), at least 10.</summary>
 		public static int ImplantCost(Pawn pawn, Genepack pack) =>
 			System.Math.Max(ImplantCumPerPoint,
 				(Complexity(pawn) + NewGenes(pawn, pack).Sum(g => g.biostatCpx)) * ImplantCumPerPoint);

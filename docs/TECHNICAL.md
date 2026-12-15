@@ -14,7 +14,7 @@ Source/GeneticMastery/       core C# project
 Source/GeneticMastery.Quirks/  RJW Quirks integration project
 Source/Directory.Build.props shared 1.7 build settings
 Tools/ApiDump/               lists real 1.7 game API from metadata (types, members, signatures, private ones too)
-Tools/IconTool/              icon helper (background removal, crop, resize); used for the logo
+Tools/IconTool/              icon helpers: background removal/crop/resize (logo), make_mod_icon.py (ModIcon.png)
 docs/                        DESIGN.md (decisions), TECHNICAL.md (this file)
 ```
 
@@ -102,6 +102,11 @@ Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Ge
 - Rules (shared base `CompBiosculpterPod_GeneCycle`): meme (setting), xenogenes only, implant blocked if total
   metabolism would go under `GeneTuning.BiostatRange.min`. Implant cost = max(per point, total complexity after
   implant x per point); removal cost = fabrication cost x removal factor.
+- Cum rush (`CumRush.cs`): `CompCumRush`, its own comp on the pod, adds two buttons while any cycle runs and the
+  colony's primary ideoligion has the meme. They lower vanilla's private
+  `CompBiosculpterPod.currentCycleTicksRemaining` (a float, via `AccessTools.FieldRefAccess`) and pay
+  `ceil(ticks / 2500 x per hour)` from the tank; at 0 the pod completes the cycle on its next tick. `CumTank` (same
+  file) finds, checks and drains the tank for both the rush and the gene cycles.
 
 ### Mod settings (`Settings.cs`)
 `GMSettings`, saved by `GeneticMasteryMod`. Costs and the meme toggle are read live. Work amount, cycle length and

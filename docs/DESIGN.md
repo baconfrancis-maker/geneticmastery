@@ -96,27 +96,34 @@ Decided 2026-12-08:
   like the xenotype editor (card grid, collapsible categories, search). The cost is max(100, (complexity + |metabolism|) x 100) cum, doubled for archite genes (2026-12-09),
   set by the author on 2026-12-08. Work 4000, Intellectual 6. Output is one vanilla genepack.
 
-- **Art (2026-12-08):** only the mod logo (`About/Preview.png`) is custom. Everything else reuses vanilla graphics,
+- **Art (2026-12-08):** only the mod logo (`About/Preview.png`) and the mod-list icon (`About/ModIcon.png`,
+  drawn by `Tools/IconTool/make_mod_icon.py`, 2026-12-15) are custom. Everything else reuses vanilla graphics,
   which suits the author.
 
-- **Biosculpter gene cycles (step 4, decided 2026-12-08):** two cycles on the vanilla pod, 1 hour each
+- **Biosculpter gene cycles (step 4, decided 2026-12-08):** two cycles on the vanilla pod, 8 hours each
   (pod speed rules apply, so Biosculpting: Accelerated is faster). No research: only pawns whose ideoligion has the
   Genetic Mastery meme may use them.
   - *Gene implant:* adds the genes of a loaded genepack as xenogenes, next to the existing ones (a xenogerm
     replaces them instead). The genepack is used up. Keeps the vanilla metabolism limit (total metabolism >= -5).
-    Costs 50 cum x the pawn's total complexity after the implant (all active genes, endogenes too; metabolism not
-    counted; at least 50), so heavily modified pawns pay more (author, 2026-12-09; lowered from 100 after testing).
+    Costs 10 cum x the pawn's total complexity after the implant (all active genes, endogenes too; metabolism not
+    counted; at least 10), so heavily modified pawns pay more (author, 2026-12-09; lowered from 100 after testing,
+    then to 10 on 2026-12-15).
   - *Gene removal:* removes one chosen xenogene (never endogenes). Costs as much cum as fabricating that gene
     (decided 2026-12-09; was a flat 100). Paid from the cum tank.
   - **Two steps (2026-12-09):** fabricate the genepack, then right-click the pod with the pawn and pick a genepack
     (from the ground or a gene bank) or a xenogene. The pawn fetches what is needed and climbs in.
   - **Cum tank (2026-12-09):** both cycles take their cum from a tank on the pod (the vanilla refuel mechanic:
-    haulers fill it, target-level slider, auto-refuel toggle, eject). Holds 5000 (complexity 100 at 50 per
+    haulers fill it, target-level slider, auto-refuel toggle, eject). Holds 5000 (complexity 500 at 10 per
     point), default target 300 (author, 2026-12-09). Paid when the pawn enters. Pod nutrition was
     rejected: vanilla turns it into one number, needs only ~5 nutrition and shares it with every cycle.
+  - **Cum rush (2026-12-15):** our cycles went from 1 to 8 hours, and while **any** cycle runs (vanilla ones too)
+    the pod offers "cum rush: 1 hour" and "cum rush: finish" buttons that pay 100 cum per hour skipped (pro rata,
+    rounded up) from the tank. Waiting or paying is the player's choice (author). Counted in cycle time, before the
+    pod's own speed factors. Only offered while the colony's primary ideoligion has the meme (same setting as the
+    cycles' meme requirement); the occupant's own ideoligion doesn't matter, so the colony can rush anyone.
   - **No complexity cap** for the pod: overdoing genes is part of the fun (author, 2026-12-09). Cost balances it.
 
 - **Mod settings (step 5, 2026-12-09):** sliders for fabrication cum per point (100), minimum cost (100), archite
-  multiplier (x2), fabrication work (4000), meme requirement (on), cycle length (1 h), implant cum per complexity
-  point (50), removal cost as a share of the fabrication cost (100%) and tank size (5000). Defaults = the balance above.
+  multiplier (x2), fabrication work (4000), meme requirement (on), cycle length (8 h), cum rush per hour (100), implant cum per complexity
+  point (10), removal cost as a share of the fabrication cost (100%) and tank size (5000). Defaults = the balance above.
 - **Research (2026-12-08):** the meme grants no research. Gene fabrication needs the normal research (author's choice).
