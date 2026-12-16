@@ -97,8 +97,10 @@ Decided 2026-12-08:
   set by the author on 2026-12-08. Work 4000, Intellectual 6. Output is one vanilla genepack.
 
 - **Art (2026-12-08):** only the mod logo (`About/Preview.png`) and the mod-list icon (`About/ModIcon.png`,
-  drawn by `Tools/IconTool/make_mod_icon.py`, 2026-12-15) are custom. Everything else reuses vanilla graphics,
-  which suits the author.
+  made by `Tools/IconTool/make_mod_icon.py`) are custom. Everything else reuses vanilla graphics,
+  which suits the author. The icon is the logo itself, simplified for ~24 px: drip cut off so it fills more of
+  the square, small details smoothed away, white sticker edge (author, 2026-12-16). Hand-drawn look-alikes
+  (2026-12-15/16) were rejected: they didn't look good next to the logo.
 
 - **Biosculpter gene cycles (step 4, decided 2026-12-08):** two cycles on the vanilla pod, 8 hours each
   (pod speed rules apply, so Biosculpting: Accelerated is faster). No research: only pawns whose ideoligion has the

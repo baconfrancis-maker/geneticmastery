@@ -14,7 +14,7 @@ Source/GeneticMastery/       core C# project
 Source/GeneticMastery.Quirks/  RJW Quirks integration project
 Source/Directory.Build.props shared 1.7 build settings
 Tools/ApiDump/               lists real 1.7 game API from metadata (types, members, signatures, private ones too)
-Tools/IconTool/              icon helpers: background removal/crop/resize (logo), make_mod_icon.py (ModIcon.png)
+Tools/IconTool/              icon helpers: background removal/crop/resize (logo), make_mod_icon.py (ModIcon.png from the logo)
 docs/                        DESIGN.md (decisions), TECHNICAL.md (this file)
 ```
 
