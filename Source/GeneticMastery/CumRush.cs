@@ -177,8 +177,7 @@ namespace GeneticMastery
 	}
 
 	/// <summary>
-	/// Cum rush on the growth vat: the vat runs a simulated world built from the DNA in the cum, and the child inside lives
-	/// and learns in it. Each step adds 25% vat learning (skill XP) and growth points worth 25% of what a child growing up
+	/// Cum rush on the growth vat: boosts the learning of the pawn inside. Each step adds 25% vat learning (skill XP) and growth points worth 25% of what a child growing up
 	/// outside with a full learning need would get (vanilla vat children get none). It does not change growth speed.
 	/// The steps stay with the child until they leave the vat.
 	/// </summary>

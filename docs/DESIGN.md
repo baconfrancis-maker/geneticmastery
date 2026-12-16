@@ -132,19 +132,19 @@ Decided 2026-12-08:
   - **No complexity cap** for the pod: overdoing genes is part of the fun (author, 2026-12-09). Cost balances it.
 
 - **Growth vat cum rush (2026-12-16, author):** the growth vat gets a cum tank, smaller than the pod's (1000, default
-  target 400), and the same cum rush button (100 cum per +25%, at most 8), so vat children don't end up "stupid".
-  Lore (author): the vat runs a simulated world built from the DNA in the cum; the simulation burns the DNA up, which
-  is why it needs volume. It boosts **learning only**, not growth speed: vat learning (skill XP) fills faster by the
-  bonus, and the child earns growth points at bonus x what a child outside with a full learning need earns for the
-  same span of childhood (vanilla vat children earn none, so the base is the outside rate). Four rushes = a well-raised child. The bonus stays
-  with the child until they leave the vat (author: "it only boosts learning", so there is no cycle to reset with).
-  Same meme rule as the pod.
-- **DNA-simulated backstories (2026-12-16, author):** 4+ rushes before 13 (the amount that maxes birthday choices)
-  replace vanilla's "vatgrown child" + "colonist" with our own childhood "DNA-simulated child" and adulthood
+  target 400), and the same cum rush button (100 cum per +25%, at most 8), to make up for vanilla vat learning.
+  The in-game explanation is in `GM_RushVatDesc`. It boosts **learning only**, not growth speed: vat learning (skill
+  XP) fills faster by the bonus, and the pawn earns growth points at bonus x the outside rate with a full learning
+  need (vanilla vat pawns earn none). Four rushes = full birthday choices. The bonus lasts until the pawn leaves the
+  vat (there is no cycle to reset with). Same meme rule as the pod.
+- **DNA-simulated backstories (2026-12-16, author):** 4+ rushes before 13 (the amount that gives full birthday
+  choices) replace vanilla's "vatgrown child" + "colonist" with our childhood "DNA-simulated child" and adulthood
   "DNA-simulated adult" (short "simulant"). Each gives +4 Social and +4 Sex (RJW Sexperience, only if loaded), +8 each
-  in total, and nothing else: they are tied to the DNA, not sex slaves (RJW's "Vat-Grown Sex Slave" was rejected; it
-  also disables Intellectual), and everything else they must learn after their early life in a tube. Given at 13 like
-  vanilla's vat-grown childhood, and only when vanilla picked that one (over ~20 days of aging in a vat).
+  in total, and nothing else; the rest the pawn has to learn. RJW's "Vat-Grown Sex Slave" was not used (it also
+  disables Intellectual). Given at 13 like vanilla's vat-grown childhood, and only when vanilla picked that one
+  (over ~20 days of aging in a vat).
+- **Public wording (2026-12-16, author):** the README keeps the growth vat section short and mechanical; the flavour
+  text stays in game only.
 
 - **Mod settings (step 5, 2026-12-09):** sliders for fabrication cum per point (100), minimum cost (100), archite
   multiplier (x2), fabrication work (4000), meme requirement (on), cycle length (8 h), cum per rush (100), most rushes (8), implant cum per complexity
