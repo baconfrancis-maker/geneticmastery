@@ -121,9 +121,33 @@ Decided 2026-12-08:
     rounded up) from the tank. Waiting or paying is the player's choice (author). Counted in cycle time, before the
     pod's own speed factors. Only offered while the colony's primary ideoligion has the meme (same setting as the
     cycles' meme requirement); the occupant's own ideoligion doesn't matter, so the colony can rush anyone.
+  - **Cum rush as a speed multiplier (2026-12-16, author):** replaces the 1 hour / finish buttons. One button: each
+    rush pays 100 cum and adds +25% cycle speed for the rest of the current cycle, up to 8 rushes (+200%). It
+    multiplies the pod's own speed factor (accelerated biosculpting, biotuning, cleanliness), applied as a postfix on
+    `CycleSpeedFactor`. Resets when the cycle ends.
+  - **Milky white glow (2026-12-15):** our gene cycles, Cumpilation's fluid increase cycle (was yellow) and any
+    cycle once it has been rushed make the pod glow milky white, as if the occupant were bathing in cum (author).
   - **No complexity cap** for the pod: overdoing genes is part of the fun (author, 2026-12-09). Cost balances it.
 
+- **Growth vat cum rush (2026-12-16, author):** the growth vat gets a cum tank, smaller than the pod's (1000, default
+  target 400), and the same cum rush button (100 cum per +25%, at most 8), so vat children don't end up "stupid".
+  Lore (author): the vat runs a simulated world built from the DNA in the cum; the simulation burns the DNA up, which
+  is why it needs volume. It boosts **learning only**, not growth speed: vat learning (skill XP) fills faster by the
+  bonus, and the child earns growth points at bonus x what a child outside with a full learning need earns for the
+  same span of childhood (vanilla vat children earn none, so the base is the outside rate). Four rushes = a well-raised child. The bonus stays
+  with the child until they leave the vat (author: "it only boosts learning", so there is no cycle to reset with).
+  Same meme rule as the pod.
+- **DNA-simulated backstories (2026-12-16, author):** 4+ rushes before 13 (the amount that maxes birthday choices)
+  replace vanilla's "vatgrown child" + "colonist" with our own childhood "DNA-simulated child" and adulthood
+  "DNA-simulated adult" (short "simulant"). Each gives +4 Social and +4 Sex (RJW Sexperience, only if loaded), +8 each
+  in total, and nothing else: they are tied to the DNA, not sex slaves (RJW's "Vat-Grown Sex Slave" was rejected; it
+  also disables Intellectual), and everything else they must learn after their early life in a tube. Given at 13 like
+  vanilla's vat-grown childhood, and only when vanilla picked that one (over ~20 days of aging in a vat).
+
 - **Mod settings (step 5, 2026-12-09):** sliders for fabrication cum per point (100), minimum cost (100), archite
-  multiplier (x2), fabrication work (4000), meme requirement (on), cycle length (8 h), cum rush per hour (100), implant cum per complexity
-  point (10), removal cost as a share of the fabrication cost (100%) and tank size (5000). Defaults = the balance above.
+  multiplier (x2), fabrication work (4000), meme requirement (on), cycle length (8 h), cum per rush (100), most rushes (8), implant cum per complexity
+  point (10), removal cost as a share of the fabrication cost (100%) and tank size (5000; growth vat 1000). Defaults = the balance above.
+- **Fluid stats (2026-12-15):** a sex part's info card shows its part and total fluid multipliers, so players can
+  see what their producers make (author). We only show them: rjw-genes' fluid gene quirk on transplants is theirs to
+  fix, and we stay out of it (author).
 - **Research (2026-12-08):** the meme grants no research. Gene fabrication needs the normal research (author's choice).

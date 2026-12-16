@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Cum rush for the vanilla growth vat (docs/DESIGN.md section 3): the vat runs a simulated world built from the DNA
+       in the cum, and the child inside learns in it. Each rush (CompGrowthVatCumRush) pays cum from the tank below and
+       boosts the child's learning (skill XP and growth points), not their growth speed. Biotech is a dependency. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="GrowthVat"]/comps</xpath>
+    <value>
+      <li>
+        <compClass>GeneticMastery.CompGrowthVatCumRush</compClass>
+      </li>
+      <!-- Cum tank: smaller than the pod's. The vanilla refuel mechanic, so haulers fill it. Never burns on its own. -->
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>cum</fuelLabel>
+        <fuelGizmoLabel>Cum tank</fuelGizmoLabel>
+        <outOfFuelMessage>Cum tank empty</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>Cumpilation_Cum</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>1000</fuelCapacity>
+        <initialFuelPercent>0</initialFuelPercent>
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>0.8</autoRefuelPercent>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>400</initialConfigurableTargetFuelLevel>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <initialAllowAutoRefuel>true</initialAllowAutoRefuel>
+        <canEjectFuel>true</canEjectFuel>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <drawFuelGaugeInMap>false</drawFuelGaugeInMap>
+        <factorByDifficulty>false</factorByDifficulty>
+        <functionsInVacuum>true</functionsInVacuum>
+      </li>
+    </value>
+  </Operation>
+
+</Patch>

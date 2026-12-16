@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Hidden marker: this child got 4+ cum rushes in a growth vat (CompGrowthVatCumRush). At 13 it turns
+       vanilla's "vatgrown child" + "colonist" into the DNA-simulated backstories and is removed (DNASimulation.cs). -->
+  <HediffDef>
+    <defName>GM_DNASimulated</defName>
+    <label>DNA-simulated</label>
+    <description>This child's learning was boosted by a growth vat's DNA simulation.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <becomeVisible>false</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

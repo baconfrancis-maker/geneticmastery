@@ -16,10 +16,13 @@ namespace GeneticMastery
 		// Biosculpter gene cycles
 		public const bool DefaultRequireMeme = true;
 		public const float DefaultCycleHours = 8f;
-		public const int DefaultRushCumPerHour = 100;
+		public const int DefaultRushCumPerStep = 100;
+		public const int DefaultRushMaxSteps = 8;
 		public const int DefaultImplantCumPerPoint = 10;
 		public const float DefaultRemovalCostFactor = 1f;
 		public const int DefaultTankCapacity = 5000;
+		// Growth vat
+		public const int DefaultVatTankCapacity = 1000;
 
 		public int cumPerPoint = DefaultCumPerPoint;
 		public int minCumCost = DefaultMinCumCost;
@@ -27,10 +30,12 @@ namespace GeneticMastery
 		public int fabricationWork = DefaultFabricationWork;
 		public bool requireMeme = DefaultRequireMeme;
 		public float cycleHours = DefaultCycleHours;
-		public int rushCumPerHour = DefaultRushCumPerHour;
+		public int rushCumPerStep = DefaultRushCumPerStep;
+		public int rushMaxSteps = DefaultRushMaxSteps;
 		public int implantCumPerPoint = DefaultImplantCumPerPoint;
 		public float removalCostFactor = DefaultRemovalCostFactor;
 		public int tankCapacity = DefaultTankCapacity;
+		public int vatTankCapacity = DefaultVatTankCapacity;
 
 		public void Reset()
 		{
@@ -40,10 +45,12 @@ namespace GeneticMastery
 			fabricationWork = DefaultFabricationWork;
 			requireMeme = DefaultRequireMeme;
 			cycleHours = DefaultCycleHours;
-			rushCumPerHour = DefaultRushCumPerHour;
+			rushCumPerStep = DefaultRushCumPerStep;
+			rushMaxSteps = DefaultRushMaxSteps;
 			implantCumPerPoint = DefaultImplantCumPerPoint;
 			removalCostFactor = DefaultRemovalCostFactor;
 			tankCapacity = DefaultTankCapacity;
+			vatTankCapacity = DefaultVatTankCapacity;
 		}
 
 		public override void ExposeData()
@@ -55,10 +62,12 @@ namespace GeneticMastery
 			Scribe_Values.Look(ref fabricationWork, "fabricationWork", DefaultFabricationWork);
 			Scribe_Values.Look(ref requireMeme, "requireMeme", DefaultRequireMeme);
 			Scribe_Values.Look(ref cycleHours, "cycleHours", DefaultCycleHours);
-			Scribe_Values.Look(ref rushCumPerHour, "rushCumPerHour", DefaultRushCumPerHour);
+			Scribe_Values.Look(ref rushCumPerStep, "rushCumPerStep", DefaultRushCumPerStep);
+			Scribe_Values.Look(ref rushMaxSteps, "rushMaxSteps", DefaultRushMaxSteps);
 			Scribe_Values.Look(ref implantCumPerPoint, "implantCumPerPoint", DefaultImplantCumPerPoint);
 			Scribe_Values.Look(ref removalCostFactor, "removalCostFactor", DefaultRemovalCostFactor);
 			Scribe_Values.Look(ref tankCapacity, "tankCapacity", DefaultTankCapacity);
+			Scribe_Values.Look(ref vatTankCapacity, "vatTankCapacity", DefaultVatTankCapacity);
 		}
 
 		/// <summary>
@@ -75,12 +84,18 @@ namespace GeneticMastery
 					recipe.workAmount = fabricationWork;
 				}
 			}
-			ThingDef? pod = DefDatabase<ThingDef>.GetNamedSilentFail("BiosculpterPod");
-			if (pod?.comps == null)
+			ApplyToBuilding("BiosculpterPod", tankCapacity);
+			ApplyToBuilding("GrowthVat", vatTankCapacity);
+		}
+
+		private void ApplyToBuilding(string defName, int capacity)
+		{
+			ThingDef? def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+			if (def?.comps == null)
 			{
 				return;
 			}
-			foreach (CompProperties props in pod.comps)
+			foreach (CompProperties props in def.comps)
 			{
 				if (props is CompProperties_BiosculpterPod_GeneCycle cycle)
 				{
@@ -89,7 +104,7 @@ namespace GeneticMastery
 				else if (props is CompProperties_Refuelable tank && tank.fuelFilter != null
 					&& tank.fuelFilter.Allows(GMDefOf.Cumpilation_Cum))
 				{
-					tank.fuelCapacity = tankCapacity;
+					tank.fuelCapacity = capacity;
 				}
 			}
 		}
@@ -116,7 +131,7 @@ namespace GeneticMastery
 		public override void DoSettingsWindowContents(Rect inRect)
 		{
 			GMSettings s = Settings;
-			var view = new Rect(0f, 0f, inRect.width - 20f, 620f);
+			var view = new Rect(0f, 0f, inRect.width - 20f, 720f);
 			Widgets.BeginScrollView(inRect, ref scroll, view, true);
 			var list = new Listing_Standard();
 			list.Begin(view);
@@ -132,11 +147,13 @@ namespace GeneticMastery
 			Heading(list, "GM_SettingsCycles");
 			list.CheckboxLabeled("GM_SettingRequireMeme".Translate(), ref s.requireMeme, "GM_SettingRequireMemeDesc".Translate(), 0f, 1f);
 			s.cycleHours = FloatSlider(list, "GM_SettingCycleHours", s.cycleHours, 0.25f, 24f, 0.25f, GMSettings.DefaultCycleHours, "{0} h");
-			s.rushCumPerHour = IntSlider(list, "GM_SettingRushCumPerHour", s.rushCumPerHour, 0, 1000, 10, GMSettings.DefaultRushCumPerHour);
+			s.rushCumPerStep = IntSlider(list, "GM_SettingRushCumPerStep", s.rushCumPerStep, 0, 1000, 10, GMSettings.DefaultRushCumPerStep);
+			s.rushMaxSteps = IntSlider(list, "GM_SettingRushMaxSteps", s.rushMaxSteps, 1, 20, 1, GMSettings.DefaultRushMaxSteps);
 			s.implantCumPerPoint = IntSlider(list, "GM_SettingImplantCumPerPoint", s.implantCumPerPoint, 0, 500, 5, GMSettings.DefaultImplantCumPerPoint);
 			s.removalCostFactor = FloatSlider(list, "GM_SettingRemovalCostFactor", s.removalCostFactor, 0f, 5f, 0.25f,
 				GMSettings.DefaultRemovalCostFactor, "{0:P0}");
 			s.tankCapacity = IntSlider(list, "GM_SettingTankCapacity", s.tankCapacity, 500, 20000, 500, GMSettings.DefaultTankCapacity);
+			s.vatTankCapacity = IntSlider(list, "GM_SettingVatTankCapacity", s.vatTankCapacity, 100, 10000, 100, GMSettings.DefaultVatTankCapacity);
 
 			list.Gap(18f);
 			if (list.ButtonText("GM_SettingsReset".Translate(), null, 0.3f))

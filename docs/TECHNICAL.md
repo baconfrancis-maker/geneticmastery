@@ -30,7 +30,8 @@ Builds are deterministic and path-mapped (`PathMap`), so no local paths end up i
 ### Notes on 1.7
 - 1.7 runs on **.NET 10 (CoreCLR)**: target `net10.0`. Game references are `Assembly-CSharp.dll`, `UnityStubs.dll`
   and `Waylith.dll` in the RimWorld root. Harmony comes from workshop item 2009463077 `/1.7/`.
-- Most RJW mods still ship net472 DLLs from their `1.6/` folders, and they load fine on 1.7. Referencing them works,
+- Most RJW mods still ship net472 DLLs from their `1.6/` folders, and they load fine on 1.7. Referencing them works
+  (the core project references `rjw/1.6/Assemblies/RJW.dll`, a hard dependency),
   as long as our code doesn't touch members whose signatures use Unity types.
 - The 1.7 API differs from 1.6 in places, e.g. `Pawn_GeneTracker.Notify_GenesChanged` is now private. Check with
   `cd Tools/ApiDump && dotnet run -- "../../../../Assembly-CSharp.dll" "<typeRegex>" "<memberRegex>"`.
@@ -48,6 +49,11 @@ Quirks: `baconfrancis.geneticmastery.quirks` (`GeneticMastery.Quirks/HarmonyPatc
 | `CompBiosculpterPod.CannotUseNowCycleReason` | postfix | our cycles' "can't start" reasons |
 | `CompBiosculpterPod.CannotUseNowPawnCycleReason(Pawn, Pawn, Cycle, bool)` | postfix | meme, metabolism, tank, chosen pawn |
 | `CompBiosculpterPod.TryAcceptPawn(Pawn, Cycle)` | prefix + postfix | price before, pay from the cum tank on success |
+| `CompBiosculpterPod.CycleSpeedFactor` (getter) | postfix | cum rush: x(1 + 0.25 x rushes) |
+| `LifeStageWorker_HumanlikeAdult.Notify_LifeStageStarted` | postfix | DNA-simulated backstories at 13 |
+| `CompBiosculpterPod.ColorizeEffecter` (private, by name) | prefix | a rushed cycle glows milky white |
+| `rjw.HediffComp_SexPart.SpecialDisplayStats` | postfix | fluid multiplier rows in a sex part's info card |
+| `rjw.CompThingBodyPart.SpecialDisplayStats` | postfix | part fluid multiplier on a removed part |
 | `Pawn_GeneTracker.Notify_GenesChanged` (private, by name) | postfix | quirks from genes |
 | `PawnGenerator.GeneratePawn(PawnGenerationRequest)` | postfix | quirks from genes |
 | `Game.FinalizeInit` | postfix | quirks sweep on load |
@@ -102,15 +108,37 @@ Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Ge
 - Rules (shared base `CompBiosculpterPod_GeneCycle`): meme (setting), xenogenes only, implant blocked if total
   metabolism would go under `GeneTuning.BiostatRange.min`. Implant cost = max(per point, total complexity after
   implant x per point); removal cost = fabrication cost x removal factor.
-- Cum rush (`CumRush.cs`): `CompCumRush`, its own comp on the pod, adds two buttons while any cycle runs and the
-  colony's primary ideoligion has the meme. They lower vanilla's private
-  `CompBiosculpterPod.currentCycleTicksRemaining` (a float, via `AccessTools.FieldRefAccess`) and pay
-  `ceil(ticks / 2500 x per hour)` from the tank; at 0 the pod completes the cycle on its next tick. `CumTank` (same
-  file) finds, checks and drains the tank for both the rush and the gene cycles.
+- Cum rush (`CumRush.cs`): `CompCumRushBase` holds the shared part: `steps` (saved as `gmCumRushSteps`), one gizmo
+  that pays `rushCumPerStep` from the tank and adds a step (+25%, `StepBonus`) up to `rushMaxSteps`, the meme check
+  and the inspect line. `CumTank` (same file) finds, checks and drains the tank for the rush and the gene cycles.
+  - Pod, `CompCumRush`: offered while the pod is occupied. The `CycleSpeedFactor` getter postfix multiplies the
+    result by 1 + bonus; vanilla's `CompTick` subtracts that factor from the private `currentCycleTicksRemaining`
+    every tick, so it stacks with vanilla's speed factors and its inspect string's time left. Steps reset in
+    `CompTick` once the pod is no longer occupied. The first step recolours vanilla's private `operatingEffecter`,
+    which vanilla only colours when it creates it (`CompTick`, the only reader of `operatingColor`); the
+    `ColorizeEffecter` prefix keeps it white when it is recreated, e.g. after loading.
+  - Growth vat, `CompGrowthVatCumRush` (`1.7/Patches/GrowthVat_GM_CumRush.xml`, with a 1000 cum tank): offered while
+    `SelectedPawn` is inside the vat (not for embryos). Saves the boosted child (`gmCumRushChild`); steps reset when
+    that child is gone. Every 250 ticks, while the vat is `Working` and powered, it adds `severityPerDay x bonus` to
+    the `VatLearning` hediff (vanilla's `Learn` fires at max severity) and, for children with
+    `canGainGrowthPoints`, adds growth points: private `GrowthPointsPerDayAtLearningLevel(1)` x bonus, scaled from
+    outside aging (`ChildAgingMultiplier`) to vat aging (`AgeTicksPerTickInGrowthVat` x `GrowthVatOccupantSpeed`).
+    Vanilla vat children earn no growth points at all: they only come from `Need_Learning.NeedInterval`, and needs
+    are frozen in the vat.
+  - DNA-simulated backstories (`DNASimulation.cs`, `1.7/Defs/BackstoryDefs/Backstories_GM_DNASimulated.xml`): the
+    rush that reaches `DNASimulation.RushesNeeded` (4) on a juvenile adds the hidden hediff `GM_DNASimulated`
+    (`1.7/Defs/HediffDefs/Hediffs_GM_DNASimulated.xml`, invisible stage). Vanilla sets both backstory slots of a
+    colonist in `LifeStageWorker_HumanlikeAdult.Notify_LifeStageStarted` when the juvenile stage ends (13): the
+    childhood from category `VatGrown` if `vatGrowTicks` > 1,200,000, else `AdultColonist`/`AdultTribal`, then the
+    adulthood from the latter if empty. Our postfix (same condition: previous stage juvenile, colonist) removes the
+    hediff and, if the new childhood is in `VatGrown`, sets `GM_DNASimulatedChild` and `GM_DNASimulatedAdult`
+    (category `GM_DNASimulated`, `requiresSpawnCategory`, so never random) and adds their `skillGains` to the skills
+    itself, since vanilla applies backstory skill gains only at generation. +4 Social each in XML; a
+    `[StaticConstructorOnStartup]` adds +4 `Sex` to both when RJW Sexperience's SkillDef `Sex` exists.
 
 ### Mod settings (`Settings.cs`)
 `GMSettings`, saved by `GeneticMasteryMod`. Costs and the meme toggle are read live. Work amount, cycle length and
-tank size live in defs: `ApplyToDefs` writes them at startup (`[StaticConstructorOnStartup]`) and whenever the
+tank sizes (pod and growth vat) live in defs: `ApplyToDefs` writes them at startup (`[StaticConstructorOnStartup]`) and whenever the
 settings window closes (`WriteSettings`).
 
 ### Cum nutrition (reimplements the Nutritious Cum mod)
@@ -120,6 +148,12 @@ settings window closes (`WriteSettings`).
 - Genes `GM_CumDigestion` (cum x2.5) and `GM_HyperCumDigestion` (cum x5, other food x0.2), mutually exclusive.
 - Stomachs `GM_CumDigestionStomach` (bionic) and `GM_CumslutStomach` (prosthetic), same effects as the genes.
 - `Cumpilation_Cum` preferability is set to `RawTasty`. Marked `incompatibleWith` the old `sugg.nutritious.cum`.
+
+### Fluid stats in the info card (`FluidStats.cs`)
+Read-only. RJW keeps `partFluidMultiplier` on the part (`HediffComp_SexPart`; copied to `CompThingBodyPart` when
+removed and back when installed), so it travels on transplant, but RJW only shows it in dev mode or a tooltip. We add
+"Fluid multiplier (part)" and "(total)" (`FluidMultiplier`: part x type base x size x body size x age) to the
+`RJW_GenitalStats` category, and the part value to the removed item's Implant stats.
 
 ## Cum production in other mods (for balancing)
 How the mods this one builds on turn sex into cum items (read from their 1.6 sources):

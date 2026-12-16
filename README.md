@@ -25,11 +25,12 @@ Modders and the curious: see [docs/TECHNICAL.md](docs/TECHNICAL.md) for how it w
 | **Gene fabrication** | The vanilla gene assembler gets a Bills tab: turn cum into a genepack holding **any single gene**. |
 | **Gene implant cycle** | An 8-hour biosculpter cycle that **adds** a genepack's genes to a pawn, keeping the genes they already have. |
 | **Gene removal cycle** | An 8-hour biosculpter cycle that removes one xenogene. |
-| **Cum tank** | Every biosculpter pod gets a tank that haulers keep filled with cum; the gene cycles draw from it. |
+| **Cum tank** | Every biosculpter pod and growth vat gets a tank that haulers keep filled with cum. |
+| **Cum rush** | Pay cum to speed up any biosculpter cycle, or to make a child in a growth vat learn more. |
 | **Cum nutrition** | Cum is tasty food, two cum digestion genes and two matching artificial stomachs. |
 | **RJW Quirks support** | With RJW Quirks active, the cum digestion genes grant the Cumslut quirk. |
 
-No new buildings: everything uses the vanilla gene assembler and biosculpter pod, and vanilla graphics.
+No new buildings: everything uses the vanilla gene assembler, biosculpter pod and growth vat, and vanilla graphics.
 
 ## Requirements
 - RimWorld 1.7 with **Ideology** and **Biotech**
@@ -90,9 +91,33 @@ Unlike a xenogerm, an implant **adds** genes instead of replacing the pawn's xen
 The vanilla metabolism limit (−5) still applies.
 
 **In a hurry?** While **any** biosculpter cycle runs (vanilla ones too, like age reversal or regeneration), the pod
-shows two buttons: **Cum rush: 1 hour** skips an hour of the cycle, and **Cum rush: finish** ends it right away. Both
-cost 100 cum per hour skipped (partial hours pro rata), paid from the pod's cum tank. Without a rush the cycle simply
-takes its full time. The buttons only show while your colony's primary ideoligion has the Genetic Mastery meme.
+shows a **Cum rush** button. Each rush costs 100 cum from the pod's cum tank and makes the rest of the cycle **25%
+faster**, up to 8 rushes (+200%, three times as fast). The bonus stacks with the pod's own speed bonuses
+(accelerated biosculpting, biotuning, cleanliness) and lasts until the cycle ends. Without a rush the cycle simply takes
+its full time. The button only shows while your colony's primary ideoligion has the Genetic Mastery meme. A rushed
+cycle makes the pod glow milky white, like the gene cycles and Cumpilation's fluid increase.
+
+### Growth vat: smarter vat kids
+Children raised in a vanilla growth vat learn few skills and earn **no growth points**, so they get the fewest trait
+and passion choices at their birthdays. Every growth vat now has a small **cum tank** (up to 1000, default target
+400) and a **Cum rush** button while a child is inside.
+
+The vat builds a simulated world from the DNA in the cum, and the child lives and learns in it. The simulation
+burns through the DNA as it runs, which is why it takes volume. Each rush costs 100 cum and adds **25% learning**, up to 8
+rushes (+200%):
+- **Skills:** vat learning fills 25% faster per rush, so the child gets skill experience more often.
+- **Growth points:** per rush, 25% of what a child growing up outside with a full learning need would earn. Four
+  rushes match a well-raised child; eight give twice as much.
+
+Growth speed doesn't change. The bonus stays until the child leaves the vat, and only counts while the vat is
+powered and working. Same meme rule as the pod.
+
+**DNA-simulated backstories:** a child who gets **4 or more rushes before turning 13** grows up as a **DNA-simulated
+child** and **DNA-simulated adult** instead of vanilla's empty "vatgrown child" and "colonist". Each gives +4 Social
+and, with RJW Sexperience, +4 Sex: **+8 in both** in total. Nothing else: everything other than people and sex they
+have to learn the hard way, after an early life in a tube. The backstories are set at 13, when vanilla gives vat-grown
+colonists theirs, so the child has to have spent most of their childhood in the vat (vanilla's rule: over about 20 days of
+aging there).
 
 ### 5. Remove a gene
 Select the pawn, right-click the pod and choose **Start gene removal cycle…**, then pick one of their xenogenes.
@@ -122,6 +147,15 @@ A pawn with very much fluid reaches multiplier 100 after about 7 fluid increase 
 time, one with accelerated biosculpting): about **80 cum per orgasm**, or **160** once evergrowth has grown the penis
 to maximum size. Evergrowth alone gets there in about 40 days. Pod cycles keep going past that; evergrowth doesn't.
 
+**Checking the numbers:** open the info card of a penis (health tab, the **i** next to it). Genetic Mastery adds
+**Fluid multiplier (part)**, the part's own multiplier that all the boosts above stack on, and **Fluid multiplier
+(total)**, which also counts size, body size and age. A removed penis shows its part multiplier too.
+
+**Transplants:** the part multiplier belongs to the penis, so every boost moves with it to a new owner, including
+the fluid gene bonus. The donor's replacement penis doesn't get that bonus, and if the gene is removed later the
+division hits the replacement. Cumpilation's *fluid reset* cycle sets every part back to its base multiplier and
+doesn't reapply gene bonuses: remove the gene, reset, then implant the gene again.
+
 ## Mod settings
 Options → Mod settings → **Genetic Mastery**. Every slider shows its default.
 
@@ -132,10 +166,11 @@ Options → Mod settings → **Genetic Mastery**. Every slider shows its default
 | Fabrication: work amount | 4000 |
 | Gene cycles and cum rush need the meme | on |
 | Gene cycle length | 8 hours |
-| Cum rush: cum per hour skipped | 100 (0 = free) |
+| Cum rush: cum per rush (+25% each) | 100 (0 = free) |
+| Cum rush: most rushes per cycle or vat child | 8 (+200%) |
 | Implant: cum per complexity point | 10 (0 = free) |
 | Removal: cost as a share of the fabrication cost | 100% (0% = free) |
-| Cum tank size | 5000 |
+| Cum tank size: biosculpter pod / growth vat | 5000 / 1000 |
 
 ## FAQ
 **My gene assembler has no Bills tab.** It was built before the mod was enabled. Rebuild it.
@@ -149,7 +184,8 @@ option on the pod, or the **Eject genepack** button.
 **Why does the pod show a cum tank even for colonists who don't follow the meme?** The tank belongs to the pod.
 It sits unused unless someone runs a gene cycle.
 
-**Can I use it on an existing save?** Yes. Existing biosculpter pods get the tank and cycles. Gene assemblers need
+**Can I use it on an existing save?** Yes. Existing biosculpter pods get the tank and cycles, growth vats the tank
+and cum rush. Gene assemblers need
 rebuilding.
 
 ## Credits and license

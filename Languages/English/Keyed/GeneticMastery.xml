@@ -30,13 +30,22 @@
   <GM_NoXenogenes>has no xenogenes</GM_NoXenogenes>
   <GM_GeneRemoved>{PAWN_labelShort} lost the xenogene {1}.</GM_GeneRemoved>
   <GM_ChosenGeneToRemove>Removing {0} from {PAWN_labelShort}.</GM_ChosenGeneToRemove>
-  <GM_RushHourLabel>Cum rush: 1 hour</GM_RushHourLabel>
-  <GM_RushHourDesc>Flood the pod with cum from its tank to skip 1 hour of the cycle.\n\nCost: {0} cum (the tank has {1}).</GM_RushHourDesc>
-  <GM_RushAllLabel>Cum rush: finish</GM_RushAllLabel>
-  <GM_RushAllDesc>Flood the pod with cum from its tank to finish the cycle right now.\n\nCost: {0} cum (the tank has {1}).</GM_RushAllDesc>
+  <!-- Cum rush (pod and growth vat). Desc args: {0} cost, {1} cum in the tank, {2} current bonus %, {3} max bonus % -->
+  <GM_RushPodLabel>Cum rush: +{0}% speed</GM_RushPodLabel>
+  <GM_RushPodDesc>Flood the pod with cum from its tank to speed up the running cycle. Each rush adds 25% cycle speed, on top of the pod's usual speed bonuses, until the cycle ends.\n\nCurrent bonus: +{2}% (up to +{3}%).\nCost: {0} cum (the tank has {1}).</GM_RushPodDesc>
+  <GM_RushPodInspect>Cum rush: +{0}% cycle speed</GM_RushPodInspect>
+  <GM_RushVatLabel>Cum rush: +{0}% learning</GM_RushVatLabel>
+  <GM_RushVatDesc>Feed the vat's DNA simulator with cum from its tank. The vat builds a simulated world from the DNA in the cum, and the child inside lives and learns in it. The simulation burns through the DNA as it runs, so it takes volume.\n\nEach rush adds 25% learning: vat learning gives skill experience faster, and the child earns growth points (more trait and passion choices at birthdays), which a vat normally doesn't give at all. Four rushes match a child raised outside with a full learning need, and a child who gets them before 13 becomes a DNA-simulated child and adult at 13 (+8 Social, and +8 Sex with RJW Sexperience). Growth speed doesn't change. The bonus lasts until the child leaves the vat.\n\nCurrent bonus: +{2}% (up to +{3}%).\nCost: {0} cum (the tank has {1}).</GM_RushVatDesc>
+  <GM_RushVatInspect>DNA simulation: +{0}% learning</GM_RushVatInspect>
+  <GM_RushMaxed>already at the maximum bonus (+{0}%)</GM_RushMaxed>
+  <!-- Sex part info card -->
+  <GM_StatPartFluidMultiplier>Fluid multiplier (part)</GM_StatPartFluidMultiplier>
+  <GM_StatPartFluidMultiplierDesc>This part's own fluid multiplier. It belongs to the part, so it moves with it when the part is transplanted.\n\nRolled at random (about x0.75 to x1.25) when the part is made, then multiplied by fluid increase biosculpter cycles, fluid genes (much fluid, very much fluid, evergrowth) and lecithin. Cumpilation's fluid reset cycle sets it back to the part type's base value.</GM_StatPartFluidMultiplierDesc>
+  <GM_StatTotalFluidMultiplier>Fluid multiplier (total)</GM_StatTotalFluidMultiplier>
+  <GM_StatTotalFluidMultiplierDesc>The multiplier actually used for this part's fluid amount: the part's own multiplier, times the part type's base value, the part's size, and the owner's body size and age (lower past 50).</GM_StatTotalFluidMultiplierDesc>
   <!-- Mod settings -->
   <GM_SettingsFabrication>Gene fabrication (gene assembler)</GM_SettingsFabrication>
-  <GM_SettingsCycles>Biosculpter gene cycles</GM_SettingsCycles>
+  <GM_SettingsCycles>Biosculpter pod and growth vat</GM_SettingsCycles>
   <GM_SettingDefault>(default {0})</GM_SettingDefault>
   <GM_SettingsReset>Reset to defaults</GM_SettingsReset>
   <GM_SettingCumPerPoint>Cum per point: {0}</GM_SettingCumPerPoint>
@@ -50,13 +59,17 @@
   <GM_SettingRequireMeme>Gene cycles and cum rush need the Genetic Mastery meme</GM_SettingRequireMeme>
   <GM_SettingRequireMemeDesc>When on, only pawns whose ideoligion has the Genetic Mastery meme can use the gene implant and gene removal cycles, and cum rush is only offered while the colony's primary ideoligion has the meme.</GM_SettingRequireMemeDesc>
   <GM_SettingCycleHours>Cycle length: {0}</GM_SettingCycleHours>
-  <GM_SettingCycleHoursDesc>Base length of both gene cycles. The pod's own speed rules (Biosculpting: Accelerated, biotuning, cleanliness) still apply. A cum rush can cut it short.</GM_SettingCycleHoursDesc>
-  <GM_SettingRushCumPerHour>Cum rush: {0} cum per hour</GM_SettingRushCumPerHour>
-  <GM_SettingRushCumPerHourDesc>While any biosculpter cycle runs, cum from the pod's tank can rush it, skipping cycle time. This is the price per hour skipped. 0 makes it free.</GM_SettingRushCumPerHourDesc>
+  <GM_SettingCycleHoursDesc>Base length of both gene cycles. The pod's own speed rules (Biosculpting: Accelerated, biotuning, cleanliness) still apply. A cum rush can speed it up.</GM_SettingCycleHoursDesc>
+  <GM_SettingRushCumPerStep>Cum rush: {0} cum per rush</GM_SettingRushCumPerStep>
+  <GM_SettingRushCumPerStepDesc>Each cum rush pays this much from the tank and adds 25%: cycle speed in a biosculpter pod, learning in a growth vat. 0 makes it free.</GM_SettingRushCumPerStepDesc>
+  <GM_SettingRushMaxSteps>Cum rush: at most {0} rushes</GM_SettingRushMaxSteps>
+  <GM_SettingRushMaxStepsDesc>How many cum rushes one pod cycle or one child in a growth vat can take. 8 rushes = +200%.</GM_SettingRushMaxStepsDesc>
   <GM_SettingImplantCumPerPoint>Implant cum per complexity point: {0}</GM_SettingImplantCumPerPoint>
   <GM_SettingImplantCumPerPointDesc>A gene implant costs this much cum per point of the pawn's total complexity after the implant. 0 makes implants free.</GM_SettingImplantCumPerPointDesc>
   <GM_SettingRemovalCostFactor>Removal cost: {0} of the fabrication cost</GM_SettingRemovalCostFactor>
   <GM_SettingRemovalCostFactorDesc>Removing a xenogene costs this share of what fabricating that gene costs. 0% makes removal free.</GM_SettingRemovalCostFactorDesc>
   <GM_SettingTankCapacity>Cum tank size: {0}</GM_SettingTankCapacity>
   <GM_SettingTankCapacityDesc>How much cum each biosculpter pod's tank holds. This caps the most expensive implant: with 10 cum per point, 5000 allows up to complexity 500.</GM_SettingTankCapacityDesc>
+  <GM_SettingVatTankCapacity>Growth vat cum tank size: {0}</GM_SettingVatTankCapacity>
+  <GM_SettingVatTankCapacityDesc>How much cum each growth vat's tank holds. Its cum only feeds cum rushes.</GM_SettingVatTankCapacityDesc>
 </LanguageData>
