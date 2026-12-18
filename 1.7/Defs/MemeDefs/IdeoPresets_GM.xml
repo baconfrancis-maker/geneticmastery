@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- A preset on the ideoligion screen, next to the vanilla ones. Fixes only the meme: precepts are generated as
+       usual (the meme's own requirements included) and the player can still edit everything. Strong, as the meme's
+       impact is 2. Suggested by the Mad Scientist scenario's story, but not forced by it. -->
+  <IdeoPresetDef>
+    <defName>GM_GeneticMasters</defName>
+    <label>genetic masters</label>
+    <description>Humanity must evolve itself to perfection. The genome is something to be perfected, one gene at a time.\n\nUnlocks the biosculpter's gene implant and removal cycles and the cum rush.</description>
+    <categoryDef>Strong</categoryDef>
+    <memes>
+      <li>GM_GeneticMastery</li>
+    </memes>
+  </IdeoPresetDef>
+
+</Defs>

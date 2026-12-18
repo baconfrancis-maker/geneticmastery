@@ -9,6 +9,7 @@ pod**. Cum becomes a real resource, and pawns who live on it can be bred for it.
 - [What it adds](#what-it-adds)
 - [Requirements](#requirements)
 - [How to play](#how-to-play)
+- [Scenario: The Mad Scientist](#scenario-the-mad-scientist)
 - [Getting enough cum](#getting-enough-cum)
 - [Mod settings](#mod-settings)
 - [FAQ](#faq)
@@ -28,6 +29,8 @@ Modders and the curious: see [docs/TECHNICAL.md](docs/TECHNICAL.md) for how it w
 | **Cum tank** | Every biosculpter pod and growth vat gets a tank that haulers keep filled with cum. |
 | **Cum rush** | Pay cum to speed up any biosculpter cycle, or to boost learning in a growth vat. |
 | **Cum nutrition** | Cum is tasty food, two cum digestion genes and two matching artificial stomachs. |
+| **The Mad Scientist** | A Mechanitor-style scenario with everything this mod needs researched from the start. |
+| **Ideoligion preset** | *Genetic masters*: a preset built on the Genetic Mastery meme. |
 | **RJW Quirks support** | With RJW Quirks active, the cum digestion genes grant the Cumslut quirk. |
 
 No new buildings: everything uses the vanilla gene assembler, biosculpter pod and growth vat, and vanilla graphics.
@@ -46,7 +49,8 @@ Load it after the mods above. It **replaces Nutritious Cum**: don't use both.
 ## How to play
 
 ### 1. Adopt the meme
-When you create or reform your ideoligion, pick the **Genetic Mastery** meme. It can't be combined with
+When you create or reform your ideoligion, pick the **Genetic Mastery** meme, or start from the **genetic masters**
+preset (under Preset ideoligions, Strong), which has it already. It can't be combined with
 Transhumanist or Flesh Purity, and it requires one of these precepts:
 - accelerated biosculpting
 - demanded age reversal
@@ -119,6 +123,23 @@ Native genes (endogenes) can't be removed. It costs as much cum as fabricating t
 - The **cum digestion stomach** (bionic) and **cumslut stomach** (prosthetic) give the same effects to pawns without
   the genes.
 - With RJW Quirks, both genes grant the **Cumslut** quirk.
+
+## Scenario: The Mad Scientist
+A variant of Biotech's *The Mechanitor* start. You were tried as an enemy of the people for your "inhumane" work, and
+escaped to a new world with two mechanoids.
+
+- **One mechanitor** with the vanilla *mad scientist* childhood. That childhood comes with the **Psychopath** trait.
+  The Mechanitor start's forced Recluse trait is removed. The adulthood is random, from the scientist backstories.
+- **Mechanoids:** a lifter and an agrihand.
+- **Research:** the Mechanitor start's (Microelectronics, Basic Mechtech, Batteries), plus **Biosculpting,
+  Xenogermination, Gene Processor and Growth Vats**. Archogenetics is left to research.
+- **Items:** the Mechanitor start's (900 steel, 100 plasteel, 55 components, 1000 silver, ...) plus **1000 cum**.
+- **The world dislikes you:** every faction except permanent enemies starts at **−50 goodwill**. That is still neutral,
+  so traders and quests come, but it takes little to turn a faction hostile. Gifts and quests win them back. Pirates
+  are unchanged.
+
+The genetic masters ideoligion preset suits the story, but any ideoligion works. The starting-goodwill rule is also
+available in the scenario editor for your own scenarios.
 
 ## Getting enough cum
 Cum comes from Cumpilation's gatherers: each orgasm into one makes about 1 cum per 25 fluid. An average human makes

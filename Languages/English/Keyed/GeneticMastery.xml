@@ -72,4 +72,7 @@
   <GM_SettingTankCapacityDesc>How much cum each biosculpter pod's tank holds. This caps the most expensive implant: with 10 cum per point, 5000 allows up to complexity 500.</GM_SettingTankCapacityDesc>
   <GM_SettingVatTankCapacity>Growth vat cum tank size: {0}</GM_SettingVatTankCapacity>
   <GM_SettingVatTankCapacityDesc>How much cum each growth vat's tank holds. Its cum only feeds cum rushes.</GM_SettingVatTankCapacityDesc>
+
+  <!-- Scenario parts -->
+  <GM_ScenPart_StartingGoodwill>Other factions start with at most {0} goodwill toward you (pirates and other permanent enemies are unchanged).</GM_ScenPart_StartingGoodwill>
 </LanguageData>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- The Mad Scientist scenario's starting pawn: Biotech's mechanitor (mechlink, gear, Intellectual required),
+       but always with the vanilla "mad scientist" childhood, and without the mechanitor's forced Recluse trait.
+       The adulthood is still rolled from the Scientist backstories. -->
+  <PawnKindDef ParentName="MechanitorBase">
+    <defName>GM_MadScientist</defName>
+    <label>mad scientist</label>
+    <fixedChildBackstories>
+      <li>MadScientist47</li>
+    </fixedChildBackstories>
+    <forcedTraits Inherit="False" />
+  </PawnKindDef>
+
+</Defs>

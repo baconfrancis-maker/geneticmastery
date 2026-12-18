@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- A variant of Biotech's Mechanitor start: same loadout, but with an agrihand in place of the constructoid
+       and every research the mod's machines need (biosculpter pod, gene assembler and processor, growth vat). -->
+  <ScenarioDef ParentName="ScenarioBase">
+    <defName>GM_MadScientist</defName>
+    <label>The Mad Scientist</label>
+    <description>A tribunal named you an enemy of the people. They called your work inhumane. But a god should not pay attention to mere mortals. You escaped prison with two loyal mechanoids and the knowledge they could never take from you, and now you've reached a sparsely-populated rimworld where no court can reach you. Here, the work continues.\n\nThe other factions of this world have heard of you, and do not like what they heard.\n\nNote: Since your starting character will lack some skills, this is a difficult scenario. The 'genetic masters' ideoligion preset suits this story.</description>
+    <scenario>
+      <summary>One escaped mechanitor, two servant mechanoids, and the research to reshape life itself.</summary>
+      <parts>
+
+        <!-- Game start dialog -->
+        <li Class="ScenPart_GameStartDialog">
+          <def>GameStartDialog</def>
+          <text>The trial was a formality. They read your work back to you like a list of crimes: the vats, the gene splicing, the subjects. Inhumane, they called it. The tribunal named you an enemy of the people and sentenced you to rot.\n\nBut a god should not pay attention to mere mortals.\n\nYour mechanoids came for you on the third night. Now you've reached a sparsely-populated rimworld, beyond the reach of any court. You still remember everything. Here, the work continues.</text>
+          <closeSound>GameStartSting</closeSound>
+        </li>
+
+        <!-- Config pages: one mechanitor with the "mad scientist" childhood (see PawnKinds_GM.xml) -->
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs">
+          <def>ConfigurePawnsKindDefs</def>
+          <pawnChoiceCount>8</pawnChoiceCount>
+          <leftBehindPawnKind>Mechanitor</leftBehindPawnKind>
+          <kindCounts>
+            <li>
+              <kindDef>GM_MadScientist</kindDef>
+              <count>1</count>
+              <requiredAtStart>true</requiredAtStart>
+            </li>
+          </kindCounts>
+        </li>
+
+        <!-- Player starting stuff spawn method -->
+        <li Class="ScenPart_PlayerPawnsArriveMethod">
+          <def>PlayerPawnsArriveMethod</def>
+          <visible>false</visible>
+          <method>DropPods</method>
+        </li>
+
+        <!-- Starting research: the vanilla Mechanitor set -->
+        <li Class="ScenPart_StartingResearch">
+          <def>StartingResearch</def>
+          <project>MicroelectronicsBasics</project>
+        </li>
+        <li Class="ScenPart_StartingResearch">
+          <def>StartingResearch</def>
+          <project>BasicMechtech</project>
+        </li>
+        <li Class="ScenPart_StartingResearch">
+          <def>StartingResearch</def>
+          <project>Batteries</project>
+        </li>
+
+        <!-- Starting research: everything Genetic Mastery's machines need -->
+        <li Class="ScenPart_StartingResearch">
+          <def>StartingResearch</def>
+          <project>Electricity</project>
+        </li>
+        <li Class="ScenPart_StartingResearch">
+          <def>StartingResearch</def>
+          <project>Biosculpting</project>
+        </li>
+        <li Class="ScenPart_StartingResearch">
+          <def>StartingResearch</def>
+          <project>Xenogermination</project>
+        </li>
+        <li Class="ScenPart_StartingResearch">
+          <def>StartingResearch</def>
+          <project>GeneProcessor</project>
+        </li>
+        <li Class="ScenPart_StartingResearch">
+          <def>StartingResearch</def>
+          <project>GrowthVats</project>
+        </li>
+
+        <!-- Starting mechs -->
+        <li Class="ScenPart_StartingMech">
+          <def>StartingMech</def>
+          <mechKind>Mech_Lifter</mechKind>
+          <overseenByPlayerPawnChance>1</overseenByPlayerPawnChance>
+        </li>
+        <li Class="ScenPart_StartingMech">
+          <def>StartingMech</def>
+          <mechKind>Mech_Agrihand</mechKind>
+          <overseenByPlayerPawnChance>1</overseenByPlayerPawnChance>
+        </li>
+
+        <!-- Player starting things: same as the vanilla Mechanitor start -->
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>Silver</thingDef>
+          <count>1000</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>MealSurvivalPack</thingDef>
+          <count>40</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>MedicineIndustrial</thingDef>
+          <count>10</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>ComponentIndustrial</thingDef>
+          <count>55</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>Steel</thingDef>
+          <count>900</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>Plasteel</thingDef>
+          <count>100</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>SubcoreBasic</thingDef>
+          <count>5</count>
+        </li>
+
+        <!-- Our addition: enough cum to start fabricating and implanting genes -->
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>Cumpilation_Cum</thingDef>
+          <count>1000</count>
+        </li>
+
+        <!-- Our addition: the world despises you. Neutral, but one bad move from hostile; goodwill can be earned back. -->
+        <li Class="GeneticMastery.ScenPart_StartingGoodwill">
+          <def>GM_StartingGoodwill</def>
+          <goodwill>-50</goodwill>
+        </li>
+
+        <li Class="ScenPart_DisableMapGen">
+          <def>DisableExostriderRemains</def>
+        </li>
+
+      </parts>
+    </scenario>
+  </ScenarioDef>
+
+</Defs>

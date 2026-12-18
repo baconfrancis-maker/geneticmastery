@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Lowers every faction's starting goodwill with the player to a set value (GeneticMastery.ScenPart_StartingGoodwill).
+       Usable in any scenario from the scenario editor. -->
+  <ScenPartDef>
+    <defName>GM_StartingGoodwill</defName>
+    <label>starting goodwill</label>
+    <scenPartClass>GeneticMastery.ScenPart_StartingGoodwill</scenPartClass>
+    <category>Rule</category>
+    <selectionWeight>0.3</selectionWeight>
+    <summaryPriority>380</summaryPriority>
+    <maxUses>1</maxUses>
+  </ScenPartDef>
+
+</Defs>
