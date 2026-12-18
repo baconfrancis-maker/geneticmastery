@@ -155,7 +155,6 @@ removed and back when installed), so it travels on transplant, but RJW only show
 "Fluid multiplier (part)" and "(total)" (`FluidMultiplier`: part x type base x size x body size x age) to the
 `RJW_GenitalStats` category, and the part value to the removed item's Implant stats.
 
-## Cum production in other mods (for balancing)
 ### The Mad Scientist scenario (`ScenarioDefs/`, `ScenPart_StartingGoodwill.cs`)
 - `GM_MadScientist` (`Scenarios_GM.xml`) copies Biotech's `Mechanitor` scenario. The starting pawn kind
   `GM_MadScientist` (`PawnKindDefs/PawnKinds_GM.xml`) inherits `MechanitorBase`, fixes the childhood with
@@ -166,9 +165,13 @@ removed and back when installed), so it travels on transplant, but RJW only show
   like `Faction.ChangeGoodwill_Debug`. Skips `permanentEnemy` factions: `CanChangeGoodwillFor` refuses them anyway, and
   initial relations take the lower of both sides, so a player-side setting can't make pirates friendly.
   Afterwards vanilla's `CheckReachNaturalGoodwill` drifts goodwill below natural - 50 up by 10 every 3,000,000 ticks.
+- Day-1 test subject: vanilla `ScenPart_CreateIncident` with RJW's `NymphVisitor` (`minDays` 1, no repeat). It calls
+  `IncidentWorker.TryExecute`, which skips `CanFireNowSub`, so RJW's `NymphWild` setting doesn't block it; if the
+  incident fails (no edge spawn point), the part gives up instead of retrying.
 - Ideoligion preset `GM_GeneticMasters` (`MemeDefs/IdeoPresets_GM.xml`): only the meme; a scenario cannot force an
   ideoligion without code (`Scenario.GetFirstConfigPage` always adds `Page_ChooseIdeoPreset`).
 
+## Cum production in other mods (for balancing)
 How the mods this one builds on turn sex into cum items (read from their 1.6 sources):
 - RJW: fluid amount = 20 x part fluidMultiplier x body size x part size factor (x2 at max size) x
   `partFluidMultiplier` (random 0.75–1.25 at birth), lower past age 50.

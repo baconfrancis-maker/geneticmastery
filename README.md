@@ -134,6 +134,7 @@ escaped to a new world with two mechanoids.
 - **Research:** the Mechanitor start's (Microelectronics, Basic Mechtech, Batteries), plus **Biosculpting,
   Xenogermination, Gene Processor and Growth Vats**. Archogenetics is left to research.
 - **Items:** the Mechanitor start's (900 steel, 100 plasteel, 55 components, 1000 silver, ...) plus **1000 cum**.
+- **A first test subject:** after one day, RJW's *wild nymph* walks in, manhunting. Down her and capture her.
 - **The world dislikes you:** every faction except permanent enemies starts at **−50 goodwill**. That is still neutral,
   so traders and quests come, but it takes little to turn a faction hostile. Gifts and quests win them back. Pirates
   are unchanged.

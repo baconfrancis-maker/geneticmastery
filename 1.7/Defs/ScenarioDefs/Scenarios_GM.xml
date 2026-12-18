@@ -131,6 +131,15 @@
           <count>1000</count>
         </li>
 
+        <!-- Our addition: a first test subject. RJW's wild nymph walks in, manhunting, after exactly one day.
+             Fires once. The vanilla part calls the incident directly, so RJW's "wild nymphs" setting doesn't stop it. -->
+        <li Class="ScenPart_CreateIncident">
+          <def>CreateIncident</def>
+          <incident>NymphVisitor</incident>
+          <minDays>1</minDays>
+          <repeat>false</repeat>
+        </li>
+
         <!-- Our addition: the world despises you. Neutral, but one bad move from hostile; goodwill can be earned back. -->
         <li Class="GeneticMastery.ScenPart_StartingGoodwill">
           <def>GM_StartingGoodwill</def>
