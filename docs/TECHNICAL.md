@@ -55,6 +55,7 @@ Quirks: `baconfrancis.geneticmastery.quirks` (`GeneticMastery.Quirks/HarmonyPatc
 | `rjw.HediffComp_SexPart.SpecialDisplayStats` | postfix | fluid multiplier rows in a sex part's info card |
 | `Hediff.SpecialDisplayStats` (only for `rjw.Hediff_ArtificialSexPart`) | postfix | artificial parts are vanilla `Hediff_AddedPart`, which never asks its comps for rows: adds the part rows (RJW's and ours) the way `HediffWithCompDesc` does for natural parts |
 | `rjw.CompThingBodyPart.SpecialDisplayStats` | postfix | part fluid multiplier on a removed part |
+| `PawnBioAndNameGenerator.GiveAppropriateBioAndNameTo` | postfix | vanilla bug: a 25% pre-made (solid) character skips a pawn kind's fixed backstories; put them back, re-roll the other slot (`FixedBackstories.cs`) |
 | `Pawn_GeneTracker.Notify_GenesChanged` (private, by name) | postfix | quirks from genes |
 | `PawnGenerator.GeneratePawn(PawnGenerationRequest)` | postfix | quirks from genes |
 | `Game.FinalizeInit` | postfix | quirks sweep on load |
@@ -160,6 +161,7 @@ removed and back when installed), so it travels on transplant, but RJW only show
 - `GM_MadScientist` (`Scenarios_GM.xml`) copies Biotech's `Mechanitor` scenario. The starting pawn kind
   `GM_MadScientist` (`PawnKindDefs/PawnKinds_GM.xml`) inherits `MechanitorBase`, fixes the childhood with
   `fixedChildBackstories` (`MadScientist47`, which forces Psychopath) and clears the inherited forced Recluse.
+  Vanilla would hand out a pre-made character instead 25% of the time; `FixedBackstories.cs` corrects that.
 - `StartingResearch` finishes prerequisites itself; `Electricity` is listed anyway for clarity.
 - `ScenPart_StartingGoodwill` (`GM_StartingGoodwill`, editor-usable, max 1): in `PostGameStart`, lowers every
   goodwill faction's relation with the player to at most `goodwill` (both sides, `CheckKindThresholds`, no letters),
