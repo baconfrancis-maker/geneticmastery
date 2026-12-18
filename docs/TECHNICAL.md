@@ -160,7 +160,8 @@ removed and back when installed), so it travels on transplant, but RJW only show
 ### The Mad Scientist scenario (`ScenarioDefs/`, `ScenPart_StartingGoodwill.cs`)
 - `GM_MadScientist` (`Scenarios_GM.xml`) copies Biotech's `Mechanitor` scenario. The starting pawn kind
   `GM_MadScientist` (`PawnKindDefs/PawnKinds_GM.xml`) inherits `MechanitorBase`, fixes the childhood with
-  `fixedChildBackstories` (`MadScientist47`, which forces Psychopath) and clears the inherited forced Recluse.
+  `fixedChildBackstories` (`MadScientist47`, which forces Psychopath) and the adulthood with `fixedAdultBackstories`
+  (`MadScientist22`), and clears the inherited forced Recluse.
   Vanilla would hand out a pre-made character instead 25% of the time; `FixedBackstories.cs` corrects that.
 - `StartingResearch` finishes prerequisites itself; `Electricity` is listed anyway for clarity.
 - `ScenPart_StartingGoodwill` (`GM_StartingGoodwill`, editor-usable, max 1): in `PostGameStart`, lowers every

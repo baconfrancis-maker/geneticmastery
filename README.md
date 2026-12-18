@@ -128,8 +128,9 @@ Native genes (endogenes) can't be removed. It costs as much cum as fabricating t
 A variant of Biotech's *The Mechanitor* start. You were tried as an enemy of the people for your "inhumane" work, and
 escaped to a new world with two mechanoids.
 
-- **One mechanitor** with the vanilla *mad scientist* childhood. That childhood comes with the **Psychopath** trait.
-  The Mechanitor start's forced Recluse trait is removed. The adulthood is random, from the scientist backstories.
+- **One mechanitor** with the vanilla *mad scientist* childhood and adulthood. The childhood comes with the
+  **Psychopath** trait. The adulthood gives Intellectual, Shooting, Medical and Crafting, but disables hauling and
+  mining: let the lifter haul. The Mechanitor start's forced Recluse trait is removed.
 - **Mechanoids:** a lifter and an agrihand.
 - **Research:** the Mechanitor start's (Microelectronics, Basic Mechtech, Batteries), plus **Biosculpting,
   Xenogermination, Gene Processor and Growth Vats**. Archogenetics is left to research.
