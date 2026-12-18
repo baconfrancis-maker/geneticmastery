@@ -23,9 +23,10 @@ Genetic Mastery adds an ideoligion that treats the genome as something to be per
 - Needs Xenogermination research; archite genes need Archogenetics.
 
 <b><color=#8fd3e0>Biosculpter gene cycles</color></b>
-Two 8-hour cycles, only for followers of Genetic Mastery:
+Three cycles, only for followers of Genetic Mastery:
 - <b>Gene implant:</b> adds a genepack's genes as xenogenes, next to the ones the pawn already has. The genepack is used up, and it costs 10 cum per point of the pawn's total complexity afterwards, so heavily modified pawns pay more. The vanilla metabolism limit still applies.
 - <b>Gene removal:</b> removes one chosen xenogene for as much cum as fabricating it.
+- <b>Xenogerm implant:</b> a 2-day cycle that implants a xenogerm like the surgery does, with no surgeon and no xenogermination coma. Right-click the xenogerm.
 Right-click the pod with a pawn and pick a genepack or gene: the pawn fetches the genepack, even from a gene bank, and climbs in. The cum comes from a cum tank on the pod that haulers keep filled.
 In a hurry? A <b>cum rush</b> skips time on any biosculpter cycle, vanilla ones too, for 100 cum per hour from the tank. Needs a colony that follows Genetic Mastery.
 

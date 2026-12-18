@@ -26,6 +26,7 @@ Modders and the curious: see [docs/TECHNICAL.md](docs/TECHNICAL.md) for how it w
 | **Gene fabrication** | The vanilla gene assembler gets a Bills tab: turn cum into a genepack holding **any single gene**. |
 | **Gene implant cycle** | An 8-hour biosculpter cycle that **adds** a genepack's genes to a pawn, keeping the genes they already have. |
 | **Gene removal cycle** | An 8-hour biosculpter cycle that removes one xenogene. |
+| **Xenogerm implant cycle** | Implant a xenogerm in the biosculpter pod: no surgeon, no coma. |
 | **Cum tank** | Every biosculpter pod and growth vat gets a tank that haulers keep filled with cum. |
 | **Cum rush** | Pay cum to speed up any biosculpter cycle, or to boost learning in a growth vat. |
 | **Cum nutrition** | Cum is tasty food, two cum digestion genes and two matching artificial stomachs. |
@@ -112,6 +113,20 @@ Growth speed is unchanged. The bonus lasts while the pawn stays in the vat.
 **Backstories:** with 4+ rushes, a pawn who grows up in the vat gets the *DNA-simulated* childhood and adulthood
 backstories: +8 Social in total, and +8 Sex with RJW Sexperience.
 
+### Xenogerm implant (no surgeon needed)
+A vanilla xenogerm normally needs a surgery by another pawn, followed by a 1–3 day xenogermination coma. In the pod,
+a pawn can do it alone:
+1. Make sure a biosculpter pod has nutrition loaded and is empty.
+2. Select the pawn, right-click the xenogerm and choose **Implant … in a biosculpter pod**. (Or right-click the pod
+   and choose **Start xenogerm implant cycle with a xenogerm…**)
+3. Confirm. Like the surgery, it **replaces** the pawn's xenotype and all their xenogenes, including ones added with
+   gene implants. The confirmation lists what is lost and the new metabolism.
+4. The pawn carries the xenogerm to the nearest free pod and climbs in. The cycle takes **2 days**, there's no coma
+   afterwards, and it costs nothing beyond the xenogerm.
+
+The pod's speed rules apply: accelerated biosculpting halves it to 1 day, and biotuning, a clean room and cum rushes
+shorten it further.
+
 ### 5. Remove a gene
 Select the pawn, right-click the pod and choose **Start gene removal cycle…**, then pick one of their xenogenes.
 Native genes (endogenes) can't be removed. It costs as much cum as fabricating that gene, from the tank.
@@ -178,6 +193,7 @@ Options → Mod settings → **Genetic Mastery**. Every slider shows its default
 | Fabrication: work amount | 4000 |
 | Gene cycles and cum rush need the meme | on |
 | Gene cycle length | 8 hours |
+| Xenogerm implant length | 2 days |
 | Cum rush: cum per rush (+25% each) | 100 (0 = free) |
 | Cum rush: most rushes per cycle or vat child | 8 (+200%) |
 | Implant: cum per complexity point | 10 (0 = free) |

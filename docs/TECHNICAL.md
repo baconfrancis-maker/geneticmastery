@@ -101,6 +101,16 @@ Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Ge
   into the comp's own `ThingOwner`, then queues the vanilla enter job (`EnterBiosculpterJob` + `PrepareCycleJob`).
   On completion the genepack's new genes are added as xenogenes and the genepack is destroyed. An interrupted cycle
   leaves the genepack in the pod, with an eject gizmo.
+- Both item cycles share `CompBiosculpterPod_ItemCycle` (held item in a `ThingOwner`, saved under a fixed key per
+  cycle: `gmGenepack`, `gmXenogerm`; eject gizmo; drop on destroy/uninstall). `JobDriver_ImplantGenepack` loads
+  whatever it carries into the pod's item cycle whose `Accepts` takes it.
+- `CompBiosculpterPod_ImplantXenogermCycle` (key `gm_implantXenogerm`, props `CompProperties_BiosculpterPod_XenogermCycle`
+  so `ApplyToDefs` gives it `xenogermCycleDays`, default 2 = vanilla's average `XenogerminationComa`). Ordered from
+  the xenogerm's right-click menu by `FloatMenuOptionProvider_XenogermInPod` (vanilla finds providers by subclass;
+  nearest pod whose `OrderReason` is null) or from the pod's own menu. Shows vanilla's overwrite/metabolism warning
+  (`ImplantXenogermWarning*` keys), cancels any vanilla implant bill holding the xenogerm, then job `GM_ImplantXenogerm`.
+  On completion: `GeneUtility.ImplantXenogermItem` (xenotype + xenogenes replaced, `XenogermReplicating` added), no
+  coma, xenogerm destroyed. No cum cost (`CumCostFor` null); meme rule as the other cycles.
 - `CompBiosculpterPod_RemoveGeneCycle` (key `gm_removeXenogene`). Its menu lists the pawn's xenogenes; choosing one
   stores pawn + gene and issues the vanilla enter job.
 - **Cum tank:** a `CompProperties_Refuelable` (fuel `Cumpilation_Cum`, no burn, ejectable, no out-of-fuel overlay).
@@ -139,7 +149,7 @@ Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Ge
     `[StaticConstructorOnStartup]` adds +4 `Sex` to both when RJW Sexperience's SkillDef `Sex` exists.
 
 ### Mod settings (`Settings.cs`)
-`GMSettings`, saved by `GeneticMasteryMod`. Costs and the meme toggle are read live. Work amount, cycle length and
+`GMSettings`, saved by `GeneticMasteryMod`. Costs and the meme toggle are read live. Work amount, cycle lengths and
 tank sizes (pod and growth vat) live in defs: `ApplyToDefs` writes them at startup (`[StaticConstructorOnStartup]`) and whenever the
 settings window closes (`WriteSettings`).
 

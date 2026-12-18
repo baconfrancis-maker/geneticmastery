@@ -29,6 +29,17 @@
         <durationDays>0.3333333</durationDays>
         <operatingColor>(0.96,0.95,0.88)</operatingColor>
       </li>
+      <!-- Xenogerm implant: vanilla's xenogerm implantation without a surgeon or coma. Base length = vanilla's average
+           xenogermination coma (2 days, setting xenogermCycleDays); pod speed rules and cum rush apply. No cum cost. -->
+      <li Class="GeneticMastery.CompProperties_BiosculpterPod_XenogermCycle">
+        <compClass>GeneticMastery.CompBiosculpterPod_ImplantXenogermCycle</compClass>
+        <key>gm_implantXenogerm</key>
+        <label>xenogerm implant</label>
+        <description>Implant a xenogerm into the occupant, as the implant xenogerm surgery does: it replaces their xenotype and all their xenogenes. No surgeon is needed, and there is no xenogermination coma: the time is spent in the pod instead. Right-click a xenogerm with a pawn selected and choose to implant it in a biosculpter pod: the pawn carries it here and climbs in. A cum rush can speed the cycle up. Only for followers of Genetic Mastery.</description>
+        <iconPath>Things/Item/Special/Xenogerm</iconPath>
+        <durationDays>2</durationDays>
+        <operatingColor>(0.96,0.95,0.88)</operatingColor>
+      </li>
       <!-- Cum rush: a button that speeds up any running cycle with cum. -->
       <li>
         <compClass>GeneticMastery.CompCumRush</compClass>

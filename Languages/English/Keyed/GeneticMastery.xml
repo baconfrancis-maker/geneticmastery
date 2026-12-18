@@ -18,7 +18,16 @@
   <GM_NoGenepacksAvailable>No reachable genepacks on the ground or in gene banks</GM_NoGenepacksAvailable>
   <GM_ImplantGenepackReport>implanting {0}.</GM_ImplantGenepackReport>
   <GM_TankTooLow>needs {0} cum, the cum tank has {1}</GM_TankTooLow>
-  <GM_CouldNotEnterPod>{PAWN_labelShort} could not enter the biosculpter pod. The genepack was left inside it.</GM_CouldNotEnterPod>
+  <GM_CouldNotEnterPod>{PAWN_labelShort} could not enter the biosculpter pod. The {1} was left inside it.</GM_CouldNotEnterPod>
+  <GM_NoXenogermLoaded>right-click a xenogerm with the pawn selected and choose to implant it in a biosculpter pod</GM_NoXenogermLoaded>
+  <GM_ImplantXenogermOption>Start {0} cycle with a xenogerm...</GM_ImplantXenogermOption>
+  <GM_ImplantXenogermInPod>Implant {0} in a biosculpter pod</GM_ImplantXenogermInPod>
+  <GM_NoXenogermsAvailable>No reachable xenogerms</GM_NoXenogermsAvailable>
+  <GM_NoBiosculpterPod>no biosculpter pod</GM_NoBiosculpterPod>
+  <GM_PodHoldsItem>the pod still holds {0}</GM_PodHoldsItem>
+  <GM_ImplantXenogermConfirm>{PAWN_nameDef} will carry {XENOGERM} to the biosculpter pod and spend about {DURATION} inside (a cum rush can shorten it). There is no xenogermination coma afterwards.</GM_ImplantXenogermConfirm>
+  <GM_XenogermImplanted>{PAWN_labelShort} came out of the biosculpter pod with {1}.</GM_XenogermImplanted>
+  <GM_EjectXenogerm>Eject xenogerm</GM_EjectXenogerm>
   <GM_GenesImplanted>{PAWN_labelShort} gained the xenogenes: {1}.</GM_GenesImplanted>
   <GM_LoadedGenepack>Loaded: {0}</GM_LoadedGenepack>
   <GM_EjectGenepack>Eject genepack</GM_EjectGenepack>
@@ -59,6 +68,8 @@
   <GM_SettingRequireMeme>Gene cycles and cum rush need the Genetic Mastery meme</GM_SettingRequireMeme>
   <GM_SettingRequireMemeDesc>When on, only pawns whose ideoligion has the Genetic Mastery meme can use the gene implant and gene removal cycles, and cum rush is only offered while the colony's primary ideoligion has the meme.</GM_SettingRequireMemeDesc>
   <GM_SettingCycleHours>Cycle length: {0}</GM_SettingCycleHours>
+  <GM_SettingXenogermCycleDays>Xenogerm implant length: {0}</GM_SettingXenogermCycleDays>
+  <GM_SettingXenogermCycleDaysDesc>Base length of the xenogerm implant cycle (vanilla's average xenogermination coma is 2 days). The pod's own speed rules and cum rushes still apply.</GM_SettingXenogermCycleDaysDesc>
   <GM_SettingCycleHoursDesc>Base length of both gene cycles. The pod's own speed rules (Biosculpting: Accelerated, biotuning, cleanliness) still apply. A cum rush can speed it up.</GM_SettingCycleHoursDesc>
   <GM_SettingRushCumPerStep>Cum rush: {0} cum per rush</GM_SettingRushCumPerStep>
   <GM_SettingRushCumPerStepDesc>Each cum rush pays this much from the tank and adds 25%: cycle speed in a biosculpter pod, learning in a growth vat. 0 makes it free.</GM_SettingRushCumPerStepDesc>

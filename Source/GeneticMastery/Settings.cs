@@ -16,6 +16,7 @@ namespace GeneticMastery
 		// Biosculpter gene cycles
 		public const bool DefaultRequireMeme = true;
 		public const float DefaultCycleHours = 8f;
+		public const float DefaultXenogermCycleDays = 2f;
 		public const int DefaultRushCumPerStep = 100;
 		public const int DefaultRushMaxSteps = 8;
 		public const int DefaultImplantCumPerPoint = 10;
@@ -30,6 +31,7 @@ namespace GeneticMastery
 		public int fabricationWork = DefaultFabricationWork;
 		public bool requireMeme = DefaultRequireMeme;
 		public float cycleHours = DefaultCycleHours;
+		public float xenogermCycleDays = DefaultXenogermCycleDays;
 		public int rushCumPerStep = DefaultRushCumPerStep;
 		public int rushMaxSteps = DefaultRushMaxSteps;
 		public int implantCumPerPoint = DefaultImplantCumPerPoint;
@@ -45,6 +47,7 @@ namespace GeneticMastery
 			fabricationWork = DefaultFabricationWork;
 			requireMeme = DefaultRequireMeme;
 			cycleHours = DefaultCycleHours;
+			xenogermCycleDays = DefaultXenogermCycleDays;
 			rushCumPerStep = DefaultRushCumPerStep;
 			rushMaxSteps = DefaultRushMaxSteps;
 			implantCumPerPoint = DefaultImplantCumPerPoint;
@@ -62,6 +65,7 @@ namespace GeneticMastery
 			Scribe_Values.Look(ref fabricationWork, "fabricationWork", DefaultFabricationWork);
 			Scribe_Values.Look(ref requireMeme, "requireMeme", DefaultRequireMeme);
 			Scribe_Values.Look(ref cycleHours, "cycleHours", DefaultCycleHours);
+			Scribe_Values.Look(ref xenogermCycleDays, "xenogermCycleDays", DefaultXenogermCycleDays);
 			Scribe_Values.Look(ref rushCumPerStep, "rushCumPerStep", DefaultRushCumPerStep);
 			Scribe_Values.Look(ref rushMaxSteps, "rushMaxSteps", DefaultRushMaxSteps);
 			Scribe_Values.Look(ref implantCumPerPoint, "implantCumPerPoint", DefaultImplantCumPerPoint);
@@ -97,7 +101,11 @@ namespace GeneticMastery
 			}
 			foreach (CompProperties props in def.comps)
 			{
-				if (props is CompProperties_BiosculpterPod_GeneCycle cycle)
+				if (props is CompProperties_BiosculpterPod_XenogermCycle xenogermCycle)
+				{
+					xenogermCycle.durationDays = xenogermCycleDays;
+				}
+				else if (props is CompProperties_BiosculpterPod_GeneCycle cycle)
 				{
 					cycle.durationDays = cycleHours / GenDate.HoursPerDay;
 				}
@@ -131,7 +139,7 @@ namespace GeneticMastery
 		public override void DoSettingsWindowContents(Rect inRect)
 		{
 			GMSettings s = Settings;
-			var view = new Rect(0f, 0f, inRect.width - 20f, 720f);
+			var view = new Rect(0f, 0f, inRect.width - 20f, 770f);
 			Widgets.BeginScrollView(inRect, ref scroll, view, true);
 			var list = new Listing_Standard();
 			list.Begin(view);
@@ -147,6 +155,8 @@ namespace GeneticMastery
 			Heading(list, "GM_SettingsCycles");
 			list.CheckboxLabeled("GM_SettingRequireMeme".Translate(), ref s.requireMeme, "GM_SettingRequireMemeDesc".Translate(), 0f, 1f);
 			s.cycleHours = FloatSlider(list, "GM_SettingCycleHours", s.cycleHours, 0.25f, 24f, 0.25f, GMSettings.DefaultCycleHours, "{0} h");
+			s.xenogermCycleDays = FloatSlider(list, "GM_SettingXenogermCycleDays", s.xenogermCycleDays, 0.25f, 5f, 0.25f,
+				GMSettings.DefaultXenogermCycleDays, "{0} d");
 			s.rushCumPerStep = IntSlider(list, "GM_SettingRushCumPerStep", s.rushCumPerStep, 0, 1000, 10, GMSettings.DefaultRushCumPerStep);
 			s.rushMaxSteps = IntSlider(list, "GM_SettingRushMaxSteps", s.rushMaxSteps, 1, 20, 1, GMSettings.DefaultRushMaxSteps);
 			s.implantCumPerPoint = IntSlider(list, "GM_SettingImplantCumPerPoint", s.implantCumPerPoint, 0, 500, 5, GMSettings.DefaultImplantCumPerPoint);

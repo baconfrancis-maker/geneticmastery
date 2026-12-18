@@ -108,28 +108,36 @@ namespace GeneticMastery
 	}
 
 	/// <summary>
-	/// Adds the genes of a genepack to the occupant as xenogenes, next to the ones they have. The genepack is used up,
-	/// and the tank pays 10 cum x the pawn's total complexity after the implant. The pawn fetches the genepack (from
-	/// the ground or a gene bank), loads it and climbs in.
+	/// A gene cycle that works on an item the pawn brings along (a genepack or a xenogerm): the pawn fetches it
+	/// (<see cref="JobDriver_ImplantGenepack"/>), loads it into the pod and climbs in. The item waits in the pod until the
+	/// cycle ends; it can be ejected while the pod is free, and drops out if the pod is destroyed or uninstalled.
 	/// </summary>
-	public class CompBiosculpterPod_ImplantGenepackCycle : CompBiosculpterPod_GeneCycle, IThingHolder
+	public abstract class CompBiosculpterPod_ItemCycle : CompBiosculpterPod_GeneCycle, IThingHolder
 	{
-		private static int ImplantCumPerPoint => GeneticMasteryMod.Settings.implantCumPerPoint;
+		protected ThingOwner<Thing> holder;
 
-		private ThingOwner<Thing> holder;
-
-		public CompBiosculpterPod_ImplantGenepackCycle()
+		protected CompBiosculpterPod_ItemCycle()
 		{
 			holder = new ThingOwner<Thing>(this, true, LookMode.Deep, true);
 		}
 
-		public Genepack? Loaded => holder.Count > 0 ? holder[0] as Genepack : null;
+		protected Thing? LoadedThing => holder.Count > 0 ? holder[0] : null;
+
+		/// <summary>Whether this cycle takes this item.</summary>
+		public abstract bool Accepts(Thing thing);
+
+		/// <summary>Save key of the held item. Fixed per cycle: changing it loses items in existing saves.</summary>
+		protected abstract string HolderSaveKey { get; }
+
+		/// <summary>Translation keys of the eject button's label and description ({0} = the item).</summary>
+		protected abstract string EjectLabelKey { get; }
+		protected abstract string EjectDescKey { get; }
 
 		public ThingOwner GetDirectlyHeldThings() => holder;
 		public void GetChildHolders(List<IThingHolder> outChildren) =>
 			ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
 
-		public void Load(Genepack genepack) => holder.TryAddOrTransfer(genepack, false);
+		public void Load(Thing item) => holder.TryAddOrTransfer(item, false);
 
 		private void Eject()
 		{
@@ -138,6 +146,79 @@ namespace GeneticMastery
 				holder.TryDropAll(parent.InteractionCell, parent.Map, ThingPlaceMode.Near, null, null, true);
 			}
 		}
+
+		public override string Description(Pawn tunedFor)
+		{
+			string text = base.Description(tunedFor);
+			Thing? item = LoadedThing;
+			if (item != null)
+			{
+				text += "\n\n" + "GM_LoadedGenepack".Translate(item.LabelCap);
+			}
+			return text;
+		}
+
+		public override IEnumerable<Gizmo> CompGetGizmosExtra()
+		{
+			Thing? item = LoadedThing;
+			if (item == null || parent.Faction != Faction.OfPlayer || Pod.State == BiosculpterPodState.Occupied)
+			{
+				yield break;
+			}
+			yield return new Command_Action
+			{
+				defaultLabel = EjectLabelKey.Translate(),
+				defaultDesc = EjectDescKey.Translate(item.LabelCap),
+				icon = item.def.uiIcon,
+				action = Eject,
+			};
+		}
+
+		public override void PostDestroy(DestroyMode mode, Map previousMap)
+		{
+			base.PostDestroy(mode, previousMap);
+			if (previousMap != null && holder.Count > 0)
+			{
+				holder.TryDropAll(parent.Position, previousMap, ThingPlaceMode.Near, null, null, true);
+			}
+		}
+
+		public override void PostDeSpawn(Map map, DestroyMode mode)
+		{
+			base.PostDeSpawn(map, mode);
+			// Uninstalled (minified): drop the item rather than carry it along hidden.
+			if (mode != DestroyMode.Vanish && map != null && holder.Count > 0)
+			{
+				holder.TryDropAll(parent.Position, map, ThingPlaceMode.Near, null, null, true);
+			}
+		}
+
+		public override void PostExposeData()
+		{
+			base.PostExposeData();
+			Scribe_Deep.Look(ref holder, HolderSaveKey, this);
+			if (Scribe.mode == LoadSaveMode.PostLoadInit && holder == null)
+			{
+				holder = new ThingOwner<Thing>(this, true, LookMode.Deep, true);
+			}
+		}
+	}
+
+	/// <summary>
+	/// Adds the genes of a genepack to the occupant as xenogenes, next to the ones they have. The genepack is used up,
+	/// and the tank pays 10 cum x the pawn's total complexity after the implant. The pawn fetches the genepack (from
+	/// the ground or a gene bank), loads it and climbs in.
+	/// </summary>
+	public class CompBiosculpterPod_ImplantGenepackCycle : CompBiosculpterPod_ItemCycle
+	{
+		private static int ImplantCumPerPoint => GeneticMasteryMod.Settings.implantCumPerPoint;
+
+		public Genepack? Loaded => LoadedThing as Genepack;
+
+		public override bool Accepts(Thing thing) => thing is Genepack;
+		protected override string HolderSaveKey => "gmGenepack";
+		protected override string EjectLabelKey => "GM_EjectGenepack";
+		protected override string EjectDescKey => "GM_EjectGenepackDesc";
 
 		private static List<GeneDef> NewGenes(Pawn pawn, Genepack pack) =>
 			pack.GeneSet.GenesListForReading.Where(g => !pawn.genes.HasXenogene(g)).ToList();
@@ -267,61 +348,191 @@ namespace GeneticMastery
 			Messages.Message("GM_GenesImplanted".Translate(occupant.Named("PAWN"),
 				string.Join(", ", genes.Select(g => g.label))), occupant, MessageTypeDefOf.PositiveEvent);
 		}
+	}
 
-		public override string Description(Pawn tunedFor)
-		{
-			string text = base.Description(tunedFor);
-			Genepack? pack = Loaded;
-			if (pack != null)
-			{
-				text += "\n\n" + "GM_LoadedGenepack".Translate(pack.LabelCap);
-			}
-			return text;
-		}
+	/// <summary>Properties of the xenogerm cycle: its own length setting (days), not the gene cycles' hours.</summary>
+	public class CompProperties_BiosculpterPod_XenogermCycle : CompProperties_BiosculpterPod_GeneCycle
+	{
+	}
 
-		public override IEnumerable<Gizmo> CompGetGizmosExtra()
+	/// <summary>
+	/// Implants a xenogerm the way vanilla surgery does (<see cref="GeneUtility.ImplantXenogermItem"/>: the xenotype and
+	/// all xenogenes are replaced, genes regrowing), but in the pod, with nobody else needed and no xenogermination coma:
+	/// the pawn spends the time in the pod instead. Base length = vanilla's average coma (2 days, a setting); the pod's
+	/// speed rules and cum rush apply. No cum or medicine cost: the xenogerm already cost its genepacks.
+	/// Ordered from the xenogerm's right-click menu (<see cref="FloatMenuOptionProvider_XenogermInPod"/>) or the pod's.
+	/// </summary>
+	public class CompBiosculpterPod_ImplantXenogermCycle : CompBiosculpterPod_ItemCycle
+	{
+		public Xenogerm? Loaded => LoadedThing as Xenogerm;
+
+		public override bool Accepts(Thing thing) => thing is Xenogerm;
+		protected override string HolderSaveKey => "gmXenogerm";
+		protected override string EjectLabelKey => "GM_EjectXenogerm";
+		protected override string EjectDescKey => "GM_EjectGenepackDesc";
+
+		public override int? CumCostFor(Pawn pawn) => null;
+
+		public override string? CannotUseReason() => Loaded != null ? null : "GM_NoXenogermLoaded".Translate();
+
+		public override string? CannotUseReason(Pawn biosculptee) => PawnReason(biosculptee);
+
+		/// <summary>Why this pawn can't be sent here with a new xenogerm now, or null.</summary>
+		public string? OrderReason(Pawn pawn) =>
+			PawnReason(pawn) ?? PodReason(pawn) ?? (LoadedThing != null ? "GM_PodHoldsItem".Translate(LoadedThing.LabelCap) : null);
+
+		/// <summary>How long this pawn's cycle takes in this pod, in ticks, with the pod's speed rules (before rushes).</summary>
+		public int CycleTicksFor(Pawn pawn) =>
+			Mathf.RoundToInt(Props.durationDays * GenDate.TicksPerDay / Pod.GetCycleSpeedFactorForPawn(pawn));
+
+		public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)
 		{
-			Genepack? pack = Loaded;
-			if (pack == null || parent.Faction != Faction.OfPlayer || Pod.State == BiosculpterPodState.Occupied)
+			if (Loaded != null || !selPawn.IsColonistPlayerControlled)
 			{
 				yield break;
 			}
-			yield return new Command_Action
+			string? reason = PawnReason(selPawn) ?? PodReason(selPawn);
+			if (reason != null)
 			{
-				defaultLabel = "GM_EjectGenepack".Translate(),
-				defaultDesc = "GM_EjectGenepackDesc".Translate(pack.LabelCap),
-				icon = pack.def.uiIcon,
-				action = Eject,
-			};
+				yield return DisabledOption(reason);
+				yield break;
+			}
+			yield return new FloatMenuOption("GM_ImplantXenogermOption".Translate(Props.LabelCap), () => ChooseXenogerm(selPawn));
 		}
 
-		public override void PostDestroy(DestroyMode mode, Map previousMap)
+		private void ChooseXenogerm(Pawn pawn)
 		{
-			base.PostDestroy(mode, previousMap);
-			if (previousMap != null && holder.Count > 0)
+			var options = new List<FloatMenuOption>();
+			foreach (Thing thing in parent.Map.listerThings.ThingsOfDef(ThingDefOf.Xenogerm))
 			{
-				holder.TryDropAll(parent.Position, previousMap, ThingPlaceMode.Near, null, null, true);
+				if (thing is Xenogerm germ && !germ.IsForbidden(pawn)
+					&& pawn.CanReserveAndReach(germ, PathEndMode.ClosestTouch, Danger.Deadly))
+				{
+					options.Add(new FloatMenuOption(germ.LabelCap, () => ConfirmAndOrder(pawn, germ), germ, Color.white));
+				}
+			}
+			if (options.Count == 0)
+			{
+				options.Add(new FloatMenuOption("GM_NoXenogermsAvailable".Translate(), null) { Disabled = true });
+			}
+			Find.WindowStack.Add(new FloatMenu(options));
+		}
+
+		/// <summary>Vanilla's implant warning (xenogenes overwritten, new metabolism), then the order.</summary>
+		public void ConfirmAndOrder(Pawn pawn, Xenogerm germ)
+		{
+			TaggedString text = "GM_ImplantXenogermConfirm".Translate(pawn.Named("PAWN"), germ.LabelCap.Named("XENOGERM"),
+				CycleTicksFor(pawn).ToStringTicksToPeriod().Named("DURATION"));
+			if (pawn.genes.Xenogenes.Any())
+			{
+				text += "\n\n" + "ImplantXenogermWarningOverwriteXenogenes".Translate(pawn.Named("PAWN"),
+					pawn.genes.XenotypeLabelCap.Named("XENOTYPE"),
+					pawn.genes.Xenogenes.Select(g => g.LabelCap).ToLineList("  - ").Named("XENOGENES"));
+			}
+			int met = GeneUtility.MetabolismAfterImplanting(pawn, germ.GeneSet);
+			text += "\n\n" + "ImplantXenogermWarningNewMetabolism".Translate(pawn.Named("PAWN"), met.Named("MET"),
+				GeneTuning.MetabolismToFoodConsumptionFactorCurve.Evaluate(met).ToStringPercent().Named("CONSUMPTION"));
+			text += "\n\n" + "WouldYouLikeToContinue".Translate();
+			Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(text, () => OrderImplant(pawn, germ), true));
+		}
+
+		private void OrderImplant(Pawn pawn, Xenogerm germ)
+		{
+			CancelSurgeryBills(germ);
+			Job job = JobMaker.MakeJob(GMDefOf.GM_ImplantXenogerm, germ, parent);
+			job.count = 1;
+			pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc, false);
+		}
+
+		/// <summary>A vanilla implant surgery planned with this xenogerm would find it gone: cancel it.</summary>
+		private static void CancelSurgeryBills(Xenogerm germ)
+		{
+			if (germ.MapHeld == null)
+			{
+				return;
+			}
+			foreach (Pawn p in germ.MapHeld.mapPawns.AllPawnsSpawned)
+			{
+				Bill? bill = p.BillStack?.Bills.FirstOrDefault(b => b.xenogerm == germ);
+				if (bill != null)
+				{
+					p.BillStack!.Delete(bill);
+				}
 			}
 		}
 
-		public override void PostDeSpawn(Map map, DestroyMode mode)
+		public override void CycleCompleted(Pawn occupant)
 		{
-			base.PostDeSpawn(map, mode);
-			// Uninstalled (minified): drop the genepack rather than carry it along hidden.
-			if (mode != DestroyMode.Vanish && map != null && holder.Count > 0)
+			Xenogerm? germ = Loaded;
+			if (germ == null || occupant.genes == null)
 			{
-				holder.TryDropAll(parent.Position, map, ThingPlaceMode.Near, null, null, true);
+				return;
 			}
+			GeneUtility.ImplantXenogermItem(occupant, germ);
+			string label = germ.LabelCap;
+			holder.ClearAndDestroyContents();
+			Messages.Message("GM_XenogermImplanted".Translate(occupant.Named("PAWN"), label), occupant,
+				MessageTypeDefOf.PositiveEvent);
 		}
+	}
 
-		public override void PostExposeData()
+	/// <summary>
+	/// Right-click a xenogerm with a colonist selected: "Implant in a biosculpter pod". Picks the nearest pod that can
+	/// take the pawn now; vanilla's own surgery option stays next to it.
+	/// </summary>
+	public class FloatMenuOptionProvider_XenogermInPod : FloatMenuOptionProvider
+	{
+		protected override bool Drafted => true;
+		protected override bool Undrafted => true;
+		protected override bool Multiselect => false;
+		protected override bool RequiresManipulation => true;
+
+		protected override bool AppliesInt(FloatMenuContext context) =>
+			ModsConfig.BiotechActive && context.FirstSelectedPawn.IsColonistPlayerControlled && context.FirstSelectedPawn.genes != null;
+
+		protected override FloatMenuOption? GetSingleOptionFor(Thing clickedThing, FloatMenuContext context)
 		{
-			base.PostExposeData();
-			Scribe_Deep.Look(ref holder, "gmGenepack", this);
-			if (Scribe.mode == LoadSaveMode.PostLoadInit && holder == null)
+			if (!(clickedThing is Xenogerm germ))
 			{
-				holder = new ThingOwner<Thing>(this, true, LookMode.Deep, true);
+				return null;
 			}
+			Pawn pawn = context.FirstSelectedPawn;
+			string label = "GM_ImplantXenogermInPod".Translate(germ.LabelShort);
+			if (!pawn.CanReserveAndReach(germ, PathEndMode.ClosestTouch, Danger.Deadly))
+			{
+				return new FloatMenuOption(label + ": " + "NoPath".Translate().CapitalizeFirst(), null);
+			}
+			string? firstReason = null;
+			CompBiosculpterPod_ImplantXenogermCycle? best = null;
+			float bestDist = float.MaxValue;
+			foreach (Building pod in pawn.Map.listerBuildings.AllBuildingsColonistOfDef(GMDefOf.BiosculpterPod))
+			{
+				CompBiosculpterPod_ImplantXenogermCycle? cycle = pod.GetComp<CompBiosculpterPod_ImplantXenogermCycle>();
+				if (cycle == null)
+				{
+					continue;
+				}
+				string? reason = cycle.OrderReason(pawn)
+					?? (pawn.CanReach(pod, PathEndMode.InteractionCell, Danger.Deadly) ? null : (string)"NoPath".Translate());
+				if (reason != null)
+				{
+					firstReason ??= reason;
+					continue;
+				}
+				float dist = pod.Position.DistanceToSquared(germ.Position);
+				if (dist < bestDist)
+				{
+					bestDist = dist;
+					best = cycle;
+				}
+			}
+			if (best == null)
+			{
+				return new FloatMenuOption(label + ": " + (firstReason ?? "GM_NoBiosculpterPod".Translate()), null);
+			}
+			CompBiosculpterPod_ImplantXenogermCycle chosen = best;
+			return FloatMenuUtility.DecoratePrioritizedTask(
+				new FloatMenuOption(label, () => chosen.ConfirmAndOrder(pawn, germ), germ, Color.white), pawn, germ);
 		}
 	}
 
@@ -486,8 +697,12 @@ namespace GeneticMastery
 		}
 	}
 
-	// ===== The pawn fetches a genepack and loads it into the pod; the vanilla enter job does the rest =====
+	// ===== The pawn fetches an item (genepack, xenogerm) and loads it into the pod; the vanilla enter job does the rest =====
 
+	/// <summary>
+	/// Fetch the item in A (from the ground, or from the gene bank in C), carry it to the pod in B, load it into the
+	/// pod's item cycle that accepts it, and enter that cycle. Used by GM_ImplantGenepack and GM_ImplantXenogerm.
+	/// </summary>
 	public class JobDriver_ImplantGenepack : JobDriver
 	{
 		private const TargetIndex PackInd = TargetIndex.A;
@@ -496,8 +711,17 @@ namespace GeneticMastery
 
 		private Thing Pod => job.GetTarget(PodInd).Thing;
 		private CompBiosculpterPod? PodComp => (Pod as ThingWithComps)?.GetComp<CompBiosculpterPod>();
-		private CompBiosculpterPod_ImplantGenepackCycle? Cycle =>
-			(Pod as ThingWithComps)?.GetComp<CompBiosculpterPod_ImplantGenepackCycle>();
+
+		/// <summary>The pod's item cycle that takes the fetched item.</summary>
+		private CompBiosculpterPod_ItemCycle? Cycle
+		{
+			get
+			{
+				Thing? item = job.GetTarget(PackInd).Thing;
+				return item == null ? null
+					: (Pod as ThingWithComps)?.GetComps<CompBiosculpterPod_ItemCycle>().FirstOrDefault(c => c.Accepts(item));
+			}
+		}
 
 		public override bool TryMakePreToilReservations(bool errorOnFailed)
 		{
@@ -548,17 +772,19 @@ namespace GeneticMastery
 			Toil enter = ToilMaker.MakeToil("LoadGenepackAndEnter");
 			enter.initAction = () =>
 			{
-				CompBiosculpterPod_ImplantGenepackCycle? cycle = Cycle;
-				if (cycle == null || !(pawn.carryTracker.CarriedThing is Genepack pack))
+				CompBiosculpterPod_ItemCycle? cycle = Cycle;
+				Thing? carried = pawn.carryTracker.CarriedThing;
+				if (cycle == null || carried == null || !cycle.Accepts(carried))
 				{
 					EndJobWith(JobCondition.Incompletable);
 					return;
 				}
-				cycle.Load(pack);
-				// If the pawn can't go in now, the genepack stays in the pod for the vanilla cycle option or eject.
+				string label = carried.LabelShort;
+				cycle.Load(carried);
+				// If the pawn can't go in now, the item stays in the pod for the vanilla cycle option or eject.
 				if (!cycle.TryOrderVanillaEnter(pawn, true))
 				{
-					Messages.Message("GM_CouldNotEnterPod".Translate(pawn.Named("PAWN")), Pod, MessageTypeDefOf.RejectInput, false);
+					Messages.Message("GM_CouldNotEnterPod".Translate(pawn.Named("PAWN"), label), Pod, MessageTypeDefOf.RejectInput, false);
 				}
 			};
 			enter.defaultCompleteMode = ToilCompleteMode.Instant;

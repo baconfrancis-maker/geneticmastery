@@ -9,4 +9,12 @@
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
 
+  <!-- The same, with a xenogerm (from the ground) for the xenogerm implant cycle. -->
+  <JobDef>
+    <defName>GM_ImplantXenogerm</defName>
+    <driverClass>GeneticMastery.JobDriver_ImplantGenepack</driverClass>
+    <reportString>fetching TargetA for xenogerm implant.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
 </Defs>
