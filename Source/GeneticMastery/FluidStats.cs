@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using rjw;
@@ -55,6 +56,50 @@ namespace GeneticMastery
 		private static void Postfix(HediffComp_SexPart __instance, ref IEnumerable<StatDrawEntry> __result)
 		{
 			__result = FluidStats.ForHediff(__result, __instance);
+		}
+	}
+
+	/// <summary>
+	/// RJW's artificial parts (bionic, hydraulic, archotech...) are vanilla Hediff_AddedPart, which never asks its comps
+	/// for info card rows: only RJW's HediffWithCompDesc (natural parts) does. So their card shows neither RJW's part rows
+	/// nor ours. Ask the comps here, the way HediffWithCompDesc does. Skipped if RJW ever gives the class its own override.
+	/// </summary>
+	[HarmonyPatch]
+	internal static class Patch_ArtificialSexPart_SpecialDisplayStats
+	{
+		private static MethodBase TargetMethod() =>
+			AccessTools.Method(typeof(Hediff_ArtificialSexPart), nameof(Hediff.SpecialDisplayStats), new[] { typeof(StatRequest) });
+
+		private static bool Prepare() => TargetMethod()?.DeclaringType?.Assembly != typeof(Hediff_ArtificialSexPart).Assembly;
+
+		private static void Postfix(Hediff __instance, StatRequest req, ref IEnumerable<StatDrawEntry> __result)
+		{
+			if (__instance is Hediff_ArtificialSexPart part)
+			{
+				__result = WithCompRows(__result, part, req);
+			}
+		}
+
+		private static IEnumerable<StatDrawEntry> WithCompRows(IEnumerable<StatDrawEntry> rows, HediffWithComps hediff, StatRequest req)
+		{
+			foreach (StatDrawEntry row in rows)
+			{
+				yield return row;
+			}
+			if (hediff.comps == null)
+			{
+				yield break;
+			}
+			foreach (HediffComp comp in hediff.comps)
+			{
+				if (comp is HediffCompDesc desc)
+				{
+					foreach (StatDrawEntry row in desc.SpecialDisplayStats(req))
+					{
+						yield return row;
+					}
+				}
+			}
 		}
 	}
 

@@ -53,6 +53,7 @@ Quirks: `baconfrancis.geneticmastery.quirks` (`GeneticMastery.Quirks/HarmonyPatc
 | `LifeStageWorker_HumanlikeAdult.Notify_LifeStageStarted` | postfix | DNA-simulated backstories at 13 |
 | `CompBiosculpterPod.ColorizeEffecter` (private, by name) | prefix | a rushed cycle glows milky white |
 | `rjw.HediffComp_SexPart.SpecialDisplayStats` | postfix | fluid multiplier rows in a sex part's info card |
+| `Hediff.SpecialDisplayStats` (only for `rjw.Hediff_ArtificialSexPart`) | postfix | artificial parts are vanilla `Hediff_AddedPart`, which never asks its comps for rows: adds the part rows (RJW's and ours) the way `HediffWithCompDesc` does for natural parts |
 | `rjw.CompThingBodyPart.SpecialDisplayStats` | postfix | part fluid multiplier on a removed part |
 | `Pawn_GeneTracker.Notify_GenesChanged` (private, by name) | postfix | quirks from genes |
 | `PawnGenerator.GeneratePawn(PawnGenerationRequest)` | postfix | quirks from genes |
