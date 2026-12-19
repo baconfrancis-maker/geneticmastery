@@ -735,6 +735,45 @@ namespace GeneticMastery
 		}
 	}
 
+	/// <summary>
+	/// Hides the pod's "Begin ... cycle" buttons for our cycles: they are started by right-clicking (the pod, a xenogerm or
+	/// a pawn), which the pod's description explains. Vanilla builds the buttons without a link to their cycle, so they
+	/// are matched by label.
+	/// </summary>
+	[HarmonyPatch(typeof(CompBiosculpterPod), nameof(CompBiosculpterPod.CompGetGizmosExtra))]
+	internal static class Patch_CompBiosculpterPod_HideGeneCycleGizmos
+	{
+		private static IEnumerable<Gizmo> Postfix(IEnumerable<Gizmo> gizmos, CompBiosculpterPod __instance)
+		{
+			List<string> ours = __instance.parent.AllComps.OfType<CompBiosculpterPod_GeneCycle>()
+				.Select(c => "BiosculpterPodCycleCommand".Translate(c.Props.label).ToString())
+				.ToList();
+			foreach (Gizmo gizmo in gizmos)
+			{
+				if (gizmo is Command_Action command && command.defaultLabel != null
+					&& ours.Any(label => command.defaultLabel.StartsWith(label)))
+				{
+					continue;
+				}
+				yield return gizmo;
+			}
+		}
+	}
+
+	/// <summary>Adds our features (gene cycles, cum tank, cum rush, how to start them) to the pod's description.</summary>
+	[StaticConstructorOnStartup]
+	internal static class BiosculpterPodDescription
+	{
+		static BiosculpterPodDescription()
+		{
+			ThingDef? pod = DefDatabase<ThingDef>.GetNamedSilentFail("BiosculpterPod");
+			if (pod != null)
+			{
+				pod.description = (pod.description ?? "") + "\n\n" + "GM_BiosculpterPodDesc".Translate();
+			}
+		}
+	}
+
 	/// <summary>The tank pays when the pawn actually enters the pod (priced before, paid only on success).</summary>
 	[HarmonyPatch(typeof(CompBiosculpterPod), nameof(CompBiosculpterPod.TryAcceptPawn),
 		new[] { typeof(Pawn), typeof(CompBiosculpterPod_Cycle) })]

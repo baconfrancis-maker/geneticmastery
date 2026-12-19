@@ -8,6 +8,7 @@
   <GM_FabricationCostShort>{0} cum</GM_FabricationCostShort>
   <GM_FabricationArchiteCost>{0} archite capsules</GM_FabricationArchiteCost>
   <!-- Biosculpter pod gene cycles -->
+  <GM_BiosculpterPodDesc>Genetic Mastery adds:\n - Gene implant: add the genes of a genepack to the occupant as xenogenes. Select a pawn, right-click the pod and pick a genepack.\n - Gene removal: remove one of the occupant's xenogenes. Select a pawn, right-click the pod and pick the gene.\n - Xenogerm implant: implant a xenogerm without a surgeon or xenogermination coma. Select a pawn, right-click a xenogerm and choose the pod.\n - Cum tank: gene implant and removal take cum from it. Haulers fill it.\n - Cum rush: while any cycle runs, pay cum from the tank to speed it up.\n\nTo put a prisoner, slave or downed pawn in, select a colonist and right-click that pawn instead. Only followers of Genetic Mastery can use these.</GM_BiosculpterPodDesc>
   <GM_CycleNeedsMeme>only for followers of an ideoligion with the {MEME} meme</GM_CycleNeedsMeme>
   <GM_CycleNoGenes>this pawn can't have genes</GM_CycleNoGenes>
   <GM_PodNotReady>the pod isn't ready</GM_PodNotReady>
