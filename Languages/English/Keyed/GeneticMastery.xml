@@ -5,6 +5,7 @@
   <GM_Change>change</GM_Change>
   <GM_PickGenePrompt>Click a gene to select it (double-click to accept).</GM_PickGenePrompt>
   <GM_FabricationCost>Cost: {0} cum</GM_FabricationCost>
+  <GM_FabricationCostShort>{0} cum</GM_FabricationCostShort>
   <GM_FabricationArchiteCost>{0} archite capsules</GM_FabricationArchiteCost>
   <!-- Biosculpter pod gene cycles -->
   <GM_CycleNeedsMeme>only for followers of an ideoligion with the {MEME} meme</GM_CycleNeedsMeme>

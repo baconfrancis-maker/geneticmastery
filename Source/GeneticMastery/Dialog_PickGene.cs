@@ -3,6 +3,7 @@ using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace GeneticMastery
 {
@@ -12,10 +13,13 @@ namespace GeneticMastery
 	/// </summary>
 	public class Dialog_PickGene : Window
 	{
-		private const float HeaderHeight = 28f;
+		private const float HeaderHeight = 24f;
 		private const float Gap = 4f;
 		private const float BottomBarHeight = 44f;
-		private static readonly Vector2 CardSize = GeneCreationDialogBase.GeneSize;
+		private const float CostLineHeight = 18f;
+		private static readonly Vector2 GeneSize = GeneCreationDialogBase.GeneSize;
+		// Same card as the vanilla xenotype editor (a biostats column, then the gene), plus a line for the fabrication cost.
+		private static readonly Vector2 CardSize = new Vector2(34f + GeneSize.x + 8f, GeneSize.y + 8f + CostLineHeight);
 
 		private readonly Bill_FabricateGene bill;
 		private readonly List<(GeneCategoryDef category, List<GeneDef> genes)> groups;
@@ -78,20 +82,35 @@ namespace GeneticMastery
 				bool isCollapsed = collapsed.Contains(category) && !search.filter.Active;
 				Rect header = new Rect(0f, y, viewRect.width, HeaderHeight);
 				Widgets.DrawLightHighlight(header);
-				Widgets.Label(new Rect(header.x + 6f, header.y + 3f, header.width, header.height),
-					$"{(isCollapsed ? "+" : "-")}  {category.LabelCap} ({matching.Count})");
-				if (Widgets.ButtonInvisible(header))
+				Widgets.DrawHighlightIfMouseover(header);
+				GUI.DrawTexture(new Rect(header.x + 2f, header.y + (header.height - 18f) / 2f, 18f, 18f),
+					isCollapsed ? TexButton.Reveal : TexButton.Collapse);
+				Text.Anchor = TextAnchor.MiddleLeft;
+				Widgets.Label(new Rect(header.x + 24f, header.y, header.width - 24f, header.height),
+					$"{category.LabelCap} ({matching.Count})");
+				Text.Anchor = TextAnchor.UpperLeft;
+				if (!search.filter.Active && Widgets.ButtonInvisible(header))
 				{
 					if (!collapsed.Remove(category))
 					{
 						collapsed.Add(category);
+						SoundDefOf.TabClose.PlayOneShotOnCamera();
+					}
+					else
+					{
+						SoundDefOf.TabOpen.PlayOneShotOnCamera();
 					}
 				}
-				y += HeaderHeight + Gap;
+				y += HeaderHeight;
 				if (isCollapsed)
 				{
+					y += Gap;
 					continue;
 				}
+				GUI.color = Color.grey;
+				Widgets.DrawLineHorizontal(0f, y, viewRect.width);
+				GUI.color = Color.white;
+				y += 6f;
 
 				int rows = (matching.Count + perRow - 1) / perRow;
 				for (int i = 0; i < matching.Count; i++)
@@ -111,14 +130,25 @@ namespace GeneticMastery
 
 		private void DrawCard(Rect card, GeneDef gene)
 		{
-			GeneUIUtility.DrawGeneDef(gene, card, GeneType.Xenogene, () => GeneFabrication.CostText(gene), true, false, false);
-			if (selected == gene)
-			{
-				GUI.color = ColoredText.TipSectionTitleColor;
-				Widgets.DrawBox(card, 2);
-				GUI.color = Color.white;
-			}
-			Widgets.DrawHighlightIfMouseover(card);
+			bool isSelected = selected == gene;
+			Widgets.DrawOptionBackground(card, isSelected);
+
+			// Complexity, metabolism and archites, exactly as the xenotype editor shows them.
+			float x = card.x + 4f;
+			GeneUIUtility.DrawBiostats(gene.biostatCpx, gene.biostatMet, gene.biostatArc, ref x, card.y, 4f);
+			GeneUIUtility.DrawGeneDef(gene, new Rect(x, card.y + 4f, GeneSize.x, GeneSize.y), GeneType.Xenogene,
+				() => GeneFabrication.CostText(gene), false, false, false);
+
+			// What fabricating it costs.
+			Rect costRect = new Rect(card.x, card.y + GeneSize.y + 6f, card.width, CostLineHeight);
+			Text.Font = GameFont.Tiny;
+			Text.Anchor = TextAnchor.MiddleCenter;
+			GUI.color = isSelected ? ColoredText.TipSectionTitleColor : ColoredText.SubtleGrayColor;
+			Widgets.Label(costRect, "GM_FabricationCostShort".Translate(GeneFabrication.CumCost(gene)));
+			GUI.color = Color.white;
+			Text.Anchor = TextAnchor.UpperLeft;
+			Text.Font = GameFont.Small;
+
 			if (Widgets.ButtonInvisible(card))
 			{
 				selected = gene;
