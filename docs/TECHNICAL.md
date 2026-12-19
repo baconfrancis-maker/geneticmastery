@@ -57,8 +57,11 @@ The table lists patches on the game and RJW. Patches on other mods' code are lis
 | `FoodUtility.NutritionForEater` | postfix | cum / non-cum nutrition factors |
 | `BillUtility.MakeNewBill` | postfix | swap in `Bill_FabricateGene`, open the gene picker |
 | `CompBiosculpterPod.CannotUseNowCycleReason` | postfix | our cycles' "can't start" reasons |
-| `CompBiosculpterPod.CannotUseNowPawnCycleReason(Pawn, Pawn, Cycle, bool)` | postfix | meme, metabolism, tank, chosen pawn |
+| `CompBiosculpterPod.CannotUseNowPawnCycleReason(Pawn, Pawn, Cycle, bool)` | postfix | meme (of the hauler), metabolism, tank, chosen pawn |
 | `CompBiosculpterPod.TryAcceptPawn(Pawn, Cycle)` | prefix + postfix | price before, pay from the cum tank on success |
+| `CompBiosculpterPod.TryAcceptPawn(Pawn, Cycle)` | postfix | forced-biosculpting memory for prisoners, slaves, wild pawns (`ForcedBiosculpt.cs`) |
+| `CompBiosculpterPod.CompFloatMenuOptions` | pass-through postfix | drops vanilla's "Cannot start ... cycle" lines for our cycles while nothing is chosen (our own entries cover them) |
+| `FloatMenuOptionProvider_CarryToBiosculpterPod.AppliesInt` (protected, by name) | prefix | off: replaced by `FloatMenuOptionProvider_Biosculpt` |
 | `CompBiosculpterPod.CycleSpeedFactor` (getter) | postfix | cum rush: x(1 + 0.25 x rushes) |
 | `LifeStageWorker_HumanlikeAdult.Notify_LifeStageStarted` | postfix | DNA-simulated backstories at 13 |
 | `CompBiosculpterPod.ColorizeEffecter` (private, by name) | prefix | a rushed cycle glows milky white |
@@ -106,9 +109,10 @@ Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Ge
 ### Biosculpter gene cycles (`GeneCycles.cs`)
 `1.7/Patches/BiosculpterPod_GM_GeneCycles.xml` adds to the vanilla `BiosculpterPod`:
 - `CompBiosculpterPod_ImplantGenepackCycle` (key `gm_implantGenepack`). Its `CompFloatMenuOptions` offers
-  "start gene implant cycle with a genepack…", listing spawned genepacks and those inside `CompGenepackContainer`s.
+  "Gene implant (genepack)…", listing spawned genepacks and those inside `CompGenepackContainer`s.
   `JobDriver_ImplantGenepack` (job `GM_ImplantGenepack`) fetches it (taking it out of the bank if needed), loads it
-  into the comp's own `ThingOwner`, then queues the vanilla enter job (`EnterBiosculpterJob` + `PrepareCycleJob`).
+  into the comp's own `ThingOwner`, then gives the vanilla enter job (`TryOrderVanillaEnter`: `EnterBiosculpterJob`,
+  or `MakeCarryToBiosculpterJob` for someone else, + `PrepareCycleJob`, which takes it as an ordered job).
   On completion the genepack's new genes are added as xenogenes and the genepack is destroyed. An interrupted cycle
   leaves the genepack in the pod, with an eject gizmo.
 - Both item cycles share `CompBiosculpterPod_ItemCycle` (held item in a `ThingOwner`, saved under a fixed key per
@@ -123,6 +127,15 @@ Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Ge
   coma, xenogerm destroyed. No cum cost (`CumCostFor` null); meme rule as the other cycles.
 - `CompBiosculpterPod_RemoveGeneCycle` (key `gm_removeXenogene`). Its menu lists the pawn's xenogenes; choosing one
   stores pawn + gene and issues the vanilla enter job.
+- **Putting others in (`ForcedBiosculpt.cs`):** `FloatMenuOptionProvider_Biosculpt` on a prisoner (not breaking out),
+  slave, downed colonist or downed wild man. Pod = `CompBiosculpterPod.FindPodFor` (biotuned first, then any free),
+  as vanilla. Per cycle: `CompBiosculpterPod_GeneCycle.ForcedOption(hauler, biosculptee)` (our pickers), or the
+  plain entry that gives vanilla's `CarryToBiosculpterPod` job via `PrepareCycleJob(hauler, biosculptee, ...)`;
+  blocked cycles stay listed, greyed out with the reason. The item cycles' fetch job carries the biosculptee as the
+  only entry of `job.targetQueueA` (`JobDriver_ImplantGenepack.SetBiosculptee`). Reasons are all
+  `(hauler, biosculptee)`: the meme is checked on the hauler, genes/metabolism/cost on the biosculptee. Memory
+  `GM_ForcedIntoBiosculpter` (`1.7/Defs/ThoughtDefs/Thoughts_GM.xml`). Onahole Extension keeps a carried pawn's bed
+  bond (its `JobDriver_BeOnahole` ignores the interrupt while the pawn is despawned).
 - **Cum tank:** a `CompProperties_Refuelable` (fuel `Cumpilation_Cum`, no burn, ejectable, no out-of-fuel overlay).
   Nothing in vanilla reads it. `CompBiosculpterPod_GeneCycle.Tank` finds it by fuel filter, so another refuelable
   added by a different mod is left alone. Costs are checked against the tank in the reasons and paid in the

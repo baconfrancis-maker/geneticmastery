@@ -3,7 +3,7 @@
 
   <!-- Gene cycles for the vanilla biosculpter pod (docs/DESIGN.md section 3). 8 hours = 1/3 day;
        the pod's own speed rules (Biosculpting: Accelerated, biotuning, cleanliness) still apply.
-       Only pawns whose ideoligion has the Genetic Mastery meme may use them (checked in code).
+       Only pawns whose ideoligion has the Genetic Mastery meme may use them, or put others in (checked in code).
        Their cum comes from the cum tank below, paid when the pawn enters the pod. While any cycle runs (vanilla ones
        too), the cum rush button (CompCumRush) pays cum from the tank to speed the cycle up.
        Both cycles glow milky white (operatingColor): the occupant looks like they are bathing in cum.
@@ -15,7 +15,7 @@
         <compClass>GeneticMastery.CompBiosculpterPod_ImplantGenepackCycle</compClass>
         <key>gm_implantGenepack</key>
         <label>gene implant</label>
-        <description>Add the genes of a genepack to the occupant as xenogenes, keeping the ones they already have. The genepack is used up. Takes 10 cum per point of the pawn's total complexity after the implant from the pod's cum tank. Right-click the pod with a pawn selected and pick a genepack: the pawn fetches it, from the ground or a gene bank, and climbs in. A cum rush can speed the cycle up. Only for followers of Genetic Mastery.</description>
+        <description>Add the genes of a genepack to the occupant as xenogenes, keeping the ones they already have. The genepack is used up. Takes 10 cum per point of the pawn's total complexity after the implant from the pod's cum tank. Right-click the pod with a pawn selected and pick a genepack: the pawn fetches it, from the ground or a gene bank, and climbs in. A cum rush can speed the cycle up. Only for followers of Genetic Mastery. To put a prisoner, slave or downed pawn in, right-click them instead and pick Biosculpt.</description>
         <iconPath>Things/Item/Special/Xenogerm</iconPath>
         <durationDays>0.3333333</durationDays>
         <operatingColor>(0.96,0.95,0.88)</operatingColor>
@@ -24,7 +24,7 @@
         <compClass>GeneticMastery.CompBiosculpterPod_RemoveGeneCycle</compClass>
         <key>gm_removeXenogene</key>
         <label>gene removal</label>
-        <description>Remove one of the occupant's xenogenes. Takes as much cum as fabricating that gene from the pod's cum tank. Right-click the pod with a pawn selected and pick the gene: the pawn climbs in. A cum rush can speed the cycle up. Only for followers of Genetic Mastery.</description>
+        <description>Remove one of the occupant's xenogenes. Takes as much cum as fabricating that gene from the pod's cum tank. Right-click the pod with a pawn selected and pick the gene: the pawn climbs in. A cum rush can speed the cycle up. Only for followers of Genetic Mastery. To put a prisoner, slave or downed pawn in, right-click them instead and pick Biosculpt.</description>
         <iconPath>Things/Building/Misc/GeneExtractor/GeneExtractor_south</iconPath>
         <durationDays>0.3333333</durationDays>
         <operatingColor>(0.96,0.95,0.88)</operatingColor>
@@ -35,7 +35,7 @@
         <compClass>GeneticMastery.CompBiosculpterPod_ImplantXenogermCycle</compClass>
         <key>gm_implantXenogerm</key>
         <label>xenogerm implant</label>
-        <description>Implant a xenogerm into the occupant, as the implant xenogerm surgery does: it replaces their xenotype and all their xenogenes. No surgeon is needed, and there is no xenogermination coma: the time is spent in the pod instead. Right-click a xenogerm with a pawn selected and choose to implant it in a biosculpter pod: the pawn carries it here and climbs in. A cum rush can speed the cycle up. Only for followers of Genetic Mastery.</description>
+        <description>Implant a xenogerm into the occupant, as the implant xenogerm surgery does: it replaces their xenotype and all their xenogenes. No surgeon is needed, and there is no xenogermination coma: the time is spent in the pod instead. Right-click a xenogerm with a pawn selected and choose to implant it in a biosculpter pod: the pawn carries it here and climbs in. A cum rush can speed the cycle up. Only for followers of Genetic Mastery. To put a prisoner, slave or downed pawn in, right-click them instead and pick Biosculpt.</description>
         <iconPath>Things/Item/Special/Xenogerm</iconPath>
         <durationDays>2</durationDays>
         <operatingColor>(0.96,0.95,0.88)</operatingColor>

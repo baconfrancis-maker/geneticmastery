@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A prisoner, slave or wild pawn put in a biosculpter pod (ForcedBiosculpt.cs). Given on entering, for any cycle. -->
+  <ThoughtDef>
+    <defName>GM_ForcedIntoBiosculpter</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>forced into a biosculpter pod</label>
+        <description>They shoved me into a biosculpter pod against my will. Who knows what they did to me in there.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

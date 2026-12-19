@@ -10,35 +10,40 @@
   <GM_CycleNeedsMeme>only for followers of an ideoligion with the {MEME} meme</GM_CycleNeedsMeme>
   <GM_CycleNoGenes>this pawn can't have genes</GM_CycleNoGenes>
   <GM_PodNotReady>the pod isn't ready</GM_PodNotReady>
-  <GM_NoGenepackLoaded>use "start cycle with a genepack" in the pod's right-click menu</GM_NoGenepackLoaded>
+  <GM_NoGenepackLoaded>use "Gene implant (genepack)" in the pod's right-click menu</GM_NoGenepackLoaded>
   <GM_AlreadyHasGenes>already has every gene in it</GM_AlreadyHasGenes>
   <GM_MetabolismTooLow>metabolism would drop to {0} (the limit is {1})</GM_MetabolismTooLow>
-  <GM_ImplantGenepackOption>Start {0} cycle with a genepack...</GM_ImplantGenepackOption>
+  <GM_GenepackCycleMenuLabel>{0} (genepack)</GM_GenepackCycleMenuLabel>
+  <GM_CycleChooseOption>{0}...</GM_CycleChooseOption>
   <GM_InGeneBank>in gene bank</GM_InGeneBank>
   <GM_NoGenepacksAvailable>No reachable genepacks on the ground or in gene banks</GM_NoGenepacksAvailable>
   <GM_ImplantGenepackReport>implanting {0}.</GM_ImplantGenepackReport>
   <GM_TankTooLow>needs {0} cum, the cum tank has {1}</GM_TankTooLow>
   <GM_CouldNotEnterPod>{PAWN_labelShort} could not enter the biosculpter pod. The {1} was left inside it.</GM_CouldNotEnterPod>
-  <GM_NoXenogermLoaded>right-click a xenogerm with the pawn selected and choose to implant it in a biosculpter pod</GM_NoXenogermLoaded>
-  <GM_ImplantXenogermOption>Start {0} cycle with a xenogerm...</GM_ImplantXenogermOption>
+  <GM_NoXenogermLoaded>use "Xenogerm implant" in the pod's right-click menu, or right-click a xenogerm</GM_NoXenogermLoaded>
   <GM_ImplantXenogermInPod>Implant {0} in a biosculpter pod</GM_ImplantXenogermInPod>
   <GM_NoXenogermsAvailable>No reachable xenogerms</GM_NoXenogermsAvailable>
   <GM_NoBiosculpterPod>no biosculpter pod</GM_NoBiosculpterPod>
   <GM_PodHoldsItem>the pod still holds {0}</GM_PodHoldsItem>
   <GM_ImplantXenogermConfirm>{PAWN_nameDef} will carry {XENOGERM} to the biosculpter pod and spend about {DURATION} inside (a cum rush can shorten it). There is no xenogermination coma afterwards.</GM_ImplantXenogermConfirm>
+  <GM_ImplantXenogermConfirmForced>{HAULER_nameDef} will carry {XENOGERM} to the biosculpter pod, then put {PAWN_nameDef} inside for about {DURATION} (a cum rush can shorten it). There is no xenogermination coma afterwards.</GM_ImplantXenogermConfirmForced>
   <GM_XenogermImplanted>{PAWN_labelShort} came out of the biosculpter pod with {1}.</GM_XenogermImplanted>
   <GM_EjectXenogerm>Eject xenogerm</GM_EjectXenogerm>
   <GM_GenesImplanted>{PAWN_labelShort} gained the xenogenes: {1}.</GM_GenesImplanted>
   <GM_LoadedGenepack>Loaded: {0}</GM_LoadedGenepack>
   <GM_EjectGenepack>Eject genepack</GM_EjectGenepack>
   <GM_EjectGenepackDesc>Take {0} out of the pod.</GM_EjectGenepackDesc>
-  <GM_RemoveGeneOption>Start {0} cycle...</GM_RemoveGeneOption>
-  <GM_NoGeneChosen>use "start gene removal cycle" in the pod's right-click menu to pick the gene</GM_NoGeneChosen>
+  <GM_NoGeneChosen>use "Gene removal" in the pod's right-click menu to pick the gene</GM_NoGeneChosen>
   <GM_GeneRemovalOtherPawn>the chosen gene belongs to {PAWN_labelShort}</GM_GeneRemovalOtherPawn>
   <GM_NoSuchXenogene>no longer has the xenogene {0}</GM_NoSuchXenogene>
   <GM_NoXenogenes>has no xenogenes</GM_NoXenogenes>
   <GM_GeneRemoved>{PAWN_labelShort} lost the xenogene {1}.</GM_GeneRemoved>
   <GM_ChosenGeneToRemove>Removing {0} from {PAWN_labelShort}.</GM_ChosenGeneToRemove>
+  <!-- Right-click a prisoner, slave or downed pawn: put them in a biosculpter pod. {0} = cycle, {1} = reason -->
+  <GM_BiosculptOption>Biosculpt: {0}</GM_BiosculptOption>
+  <GM_BiosculptChooseOption>Biosculpt: {0}...</GM_BiosculptChooseOption>
+  <GM_BiosculptOptionDisabled>Biosculpt: {0} ({1})</GM_BiosculptOptionDisabled>
+  <GM_BiosculptBlocked>Biosculpt ({0})</GM_BiosculptBlocked>
   <!-- Cum rush (pod and growth vat). Desc args: {0} cost, {1} cum in the tank, {2} current bonus %, {3} max bonus % -->
   <GM_RushPodLabel>Cum rush: +{0}% speed</GM_RushPodLabel>
   <GM_RushPodDesc>Flood the pod with cum from its tank to speed up the running cycle. Each rush adds 25% cycle speed, on top of the pod's usual speed bonuses, until the cycle ends.\n\nCurrent bonus: +{2}% (up to +{3}%).\nCost: {0} cum (the tank has {1}).</GM_RushPodDesc>

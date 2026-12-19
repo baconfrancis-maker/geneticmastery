@@ -61,7 +61,8 @@ Transhumanist or Flesh Purity, and it requires one of these precepts:
 Accelerated biosculpting is a good pick, because it speeds up every pod cycle.
 
 The meme also unlocks transhumanist floors, the sleep accelerator and the neural supercharger, and gives a techist
-style. Only followers of the meme can use the gene cycles (you can turn this off in the settings).
+style. Only followers of the meme can use the gene cycles (you can turn this off in the settings). When a pawn puts
+someone else in the pod, the one doing it must follow the meme.
 
 ### 2. Fabricate a gene
 1. Research **Xenogermination**. For archite genes you also need **Archogenetics**.
@@ -82,7 +83,7 @@ to stop it, or eject the cum to get it back.
 
 ### 4. Implant a gene
 1. Make sure the pod has nutrition loaded and is empty.
-2. Select the pawn, right-click the pod and choose **Start gene implant cycle with a genepack…**
+2. Select the pawn, right-click the pod and choose **Gene implant (genepack)…**
 3. Pick a genepack. Genepacks on the ground and in gene banks are listed with their cost for this pawn. Ones that
    would add nothing, break the metabolism limit or cost more than the tank holds are greyed out with the reason.
 4. The pawn fetches the genepack (taking it out of the gene bank if needed), loads it and climbs in. Eight hours later
@@ -118,7 +119,7 @@ A vanilla xenogerm normally needs a surgery by another pawn, followed by a 1–3
 a pawn can do it alone:
 1. Make sure a biosculpter pod has nutrition loaded and is empty.
 2. Select the pawn, right-click the xenogerm and choose **Implant … in a biosculpter pod**. (Or right-click the pod
-   and choose **Start xenogerm implant cycle with a xenogerm…**)
+   and choose **Xenogerm implant…**)
 3. Confirm. Like the surgery, it **replaces** the pawn's xenotype and all their xenogenes, including ones added with
    gene implants. The confirmation lists what is lost and the new metabolism.
 4. The pawn carries the xenogerm to the nearest free pod and climbs in. The cycle takes **2 days**, there's no coma
@@ -128,8 +129,17 @@ The pod's speed rules apply: accelerated biosculpting halves it to 1 day, and bi
 shorten it further.
 
 ### 5. Remove a gene
-Select the pawn, right-click the pod and choose **Start gene removal cycle…**, then pick one of their xenogenes.
+Select the pawn, right-click the pod and choose **Gene removal…**, then pick one of their xenogenes.
 Native genes (endogenes) can't be removed. It costs as much cum as fabricating that gene, from the tank.
+
+### Prisoners, slaves and downed pawns
+Select a pawn, right-click a **prisoner**, **slave**, **downed colonist** or **downed wild pawn** and pick
+**Biosculpt: …**. Every pod cycle is listed (ones that can't start are greyed out with the reason). The selected pawn
+carries them to the pod tuned to them, or else the nearest free pod. For the gene cycles you pick the genepack,
+xenogerm or gene first; the selected pawn fetches it, then carries the pawn in.
+- The pawn doing the carrying must follow the Genetic Mastery meme for the gene cycles; the one going in doesn't.
+- Prisoners, slaves and wild pawns put in a pod get a bad memory: *forced into a biosculpter pod* (−5 mood, 6 days).
+- Colonists who aren't downed walk in themselves, from the pod's menu.
 
 ### Cum as food
 - Pawns treat cum as tasty raw food.

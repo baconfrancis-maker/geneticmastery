@@ -15,8 +15,9 @@ namespace GeneticMastery
 
 	/// <summary>
 	/// Shared rules for the gene cycles (docs/DESIGN.md section 3): only pawns whose ideoligion has the
-	/// Genetic Mastery meme may use them, and they only touch xenogenes. Both are started by right-clicking
-	/// the pod with a pawn selected and picking a genepack or a gene. Their cum comes from the pod's cum tank
+	/// Genetic Mastery meme may use them (or put someone else in), and they only touch xenogenes. They are started
+	/// by right-clicking the pod with a pawn selected, or a prisoner/slave/downed pawn (FloatMenuOptionProvider_Biosculpt),
+	/// and picking a genepack, xenogerm or gene. Their cum comes from the pod's cum tank
 	/// (a vanilla CompRefuelable that haulers fill) and is taken when the pawn enters the pod.
 	/// </summary>
 	public abstract class CompBiosculpterPod_GeneCycle : CompBiosculpterPod_Cycle
@@ -35,36 +36,34 @@ namespace GeneticMastery
 		/// <summary>Takes the cost from the tank. Called when the pawn enters the pod.</summary>
 		public void PayFromTank(int cost) => CumTank.Pay(parent, cost);
 
-		/// <summary>Sends the pawn into this cycle with the vanilla enter job.</summary>
-		public bool TryOrderVanillaEnter(Pawn pawn, bool queueFirst)
+		/// <summary>
+		/// Sends the biosculptee into this cycle with vanilla's jobs: they walk in themselves (hauler == biosculptee),
+		/// or the hauler carries them in. PrepareCycleJob gives the job as an ordered job, which also ends a running job
+		/// (such as the fetch job that calls this once the item is loaded).
+		/// </summary>
+		public bool TryOrderVanillaEnter(Pawn hauler, Pawn biosculptee)
 		{
 			CompBiosculpterPod pod = Pod;
-			string? reason = pod.CannotUseNowPawnCycleReason(pawn, pawn, this, true);
+			string? reason = pod.CanAcceptOnceCycleChosen(biosculptee)
+				? pod.CannotUseNowPawnCycleReason(hauler, biosculptee, this, true)
+				: "GM_PodNotReady".Translate();
 			if (reason != null)
 			{
 				Messages.Message(reason, parent, MessageTypeDefOf.RejectInput, false);
 				return false;
 			}
-			Job job = pod.EnterBiosculpterJob();
-			pod.PrepareCycleJob(pawn, pawn, this, job);
-			if (queueFirst)
-			{
-				pawn.jobs.jobQueue.EnqueueFirst(job, JobTag.Misc);
-			}
-			else
-			{
-				pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc, false);
-			}
+			Job job = hauler == biosculptee ? pod.EnterBiosculpterJob() : pod.MakeCarryToBiosculpterJob(biosculptee);
+			pod.PrepareCycleJob(hauler, biosculptee, this, job);
 			return true;
 		}
 
 		/// <summary>Why the cycle can't start at all right now, or null.</summary>
 		public virtual string? CannotUseReason() => null;
 
-		/// <summary>Why this pawn can't use the cycle, or null.</summary>
-		public virtual string? CannotUseReason(Pawn biosculptee)
+		/// <summary>Why the hauler can't put this biosculptee in the cycle (the same pawn when they walk in), or null.</summary>
+		public virtual string? CannotUseReason(Pawn hauler, Pawn biosculptee)
 		{
-			string? reason = PawnReason(biosculptee);
+			string? reason = PawnReason(hauler, biosculptee);
 			if (reason != null)
 			{
 				return reason;
@@ -73,15 +72,39 @@ namespace GeneticMastery
 			return cost.HasValue ? TankReason(cost.Value) : null;
 		}
 
-		/// <summary>The meme and gene checks only.</summary>
-		protected static string? PawnReason(Pawn pawn)
+		/// <summary>
+		/// The meme and gene checks only. The meme counts for the hauler: whoever puts a pawn in (themselves, or a
+		/// prisoner they carry) must follow Genetic Mastery; the biosculptee needs genes.
+		/// </summary>
+		protected static string? PawnReason(Pawn hauler, Pawn biosculptee)
 		{
-			if (GeneticMasteryMod.Settings.requireMeme && (pawn.Ideo == null || !pawn.Ideo.HasMeme(GMDefOf.GM_GeneticMastery)))
+			if (GeneticMasteryMod.Settings.requireMeme && (hauler.Ideo == null || !hauler.Ideo.HasMeme(GMDefOf.GM_GeneticMastery)))
 			{
 				return "GM_CycleNeedsMeme".Translate(GMDefOf.GM_GeneticMastery.label.Named("MEME"));
 			}
-			return pawn.genes == null ? "GM_CycleNoGenes".Translate() : null;
+			return biosculptee.genes == null ? "GM_CycleNoGenes".Translate() : null;
 		}
+
+		protected static string? PawnReason(Pawn pawn) => PawnReason(pawn, pawn);
+
+		/// <summary>How menus name the cycle, e.g. "gene implant (genepack)".</summary>
+		protected virtual string MenuLabel => Props.label;
+
+		/// <summary>The pod's own entry that opens this cycle's picker, e.g. "Gene implant (genepack)...".</summary>
+		protected FloatMenuOption ChooserOption(System.Action open) =>
+			new FloatMenuOption("GM_CycleChooseOption".Translate(MenuLabel.CapitalizeFirst()), open);
+
+		/// <summary>
+		/// This cycle's entry in the menu of a pawn being put in by someone else (<see cref="FloatMenuOptionProvider_Biosculpt"/>),
+		/// or null for the plain "Biosculpt: cycle" entry (fine once nothing needs choosing).
+		/// </summary>
+		public virtual FloatMenuOption? ForcedOption(Pawn hauler, Pawn biosculptee) => null;
+
+		/// <summary>The forced menu's entry that opens this cycle's picker, or a greyed-out one with the reason.</summary>
+		protected FloatMenuOption ForcedChooserOption(Pawn hauler, Pawn biosculptee, string? reason, System.Action open) =>
+			reason != null
+				? FloatMenuOptionProvider_Biosculpt.DisabledOption(MenuLabel, reason, biosculptee)
+				: FloatMenuOptionProvider_Biosculpt.Option("GM_BiosculptChooseOption".Translate(MenuLabel), open, hauler, biosculptee);
 
 		/// <summary>Why the pod can't take this pawn now for any cycle (vanilla's own reasons), or null.</summary>
 		protected string? PodReason(Pawn pawn)
@@ -96,7 +119,7 @@ namespace GeneticMastery
 		}
 
 		protected FloatMenuOption DisabledOption(string reason) =>
-			new FloatMenuOption(Props.LabelCap + ": " + reason, null) { Disabled = true };
+			new FloatMenuOption(MenuLabel.CapitalizeFirst() + ": " + reason, null) { Disabled = true };
 
 		/// <summary>Total complexity of the pawn's active genes (endogenes and xenogenes).</summary>
 		protected static int Complexity(Pawn pawn) =>
@@ -253,12 +276,14 @@ namespace GeneticMastery
 		// Vanilla's own option for this cycle only works for a genepack left in the pod (an interrupted cycle).
 		public override string? CannotUseReason() => Loaded != null ? null : "GM_NoGenepackLoaded".Translate();
 
-		public override string? CannotUseReason(Pawn biosculptee)
+		public override string? CannotUseReason(Pawn hauler, Pawn biosculptee)
 		{
-			string? reason = PawnReason(biosculptee);
+			string? reason = PawnReason(hauler, biosculptee);
 			Genepack? pack = Loaded;
 			return reason ?? (pack != null ? GenepackReason(biosculptee, pack) : null);
 		}
+
+		protected override string MenuLabel => "GM_GenepackCycleMenuLabel".Translate(Props.label);
 
 		public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)
 		{
@@ -272,8 +297,13 @@ namespace GeneticMastery
 				yield return DisabledOption(reason);
 				yield break;
 			}
-			yield return new FloatMenuOption("GM_ImplantGenepackOption".Translate(Props.LabelCap), () => ChooseGenepack(selPawn));
+			yield return ChooserOption(() => ChooseGenepack(selPawn, selPawn));
 		}
+
+		// A genepack already in the pod (an interrupted cycle) needs no picker: the plain carry-in entry uses it.
+		public override FloatMenuOption? ForcedOption(Pawn hauler, Pawn biosculptee) =>
+			Loaded != null ? null
+				: ForcedChooserOption(hauler, biosculptee, PawnReason(hauler, biosculptee), () => ChooseGenepack(hauler, biosculptee));
 
 		/// <summary>Genepacks the pawn could fetch: on the ground, or in a gene bank (then also the bank).</summary>
 		private IEnumerable<(Genepack pack, Thing? bank)> AvailableGenepacks(Pawn pawn)
@@ -301,14 +331,15 @@ namespace GeneticMastery
 			}
 		}
 
-		private void ChooseGenepack(Pawn pawn)
+		/// <summary>Genepacks the hauler can fetch, priced and checked for the biosculptee.</summary>
+		private void ChooseGenepack(Pawn hauler, Pawn biosculptee)
 		{
 			var options = new List<FloatMenuOption>();
-			foreach ((Genepack pack, Thing? bank) in AvailableGenepacks(pawn))
+			foreach ((Genepack pack, Thing? bank) in AvailableGenepacks(hauler))
 			{
 				string label = pack.LabelCap + (bank != null ? " (" + "GM_InGeneBank".Translate() + ")" : "")
-					+ " - " + "GM_FabricationCost".Translate(ImplantCost(pawn, pack));
-				string? reason = GenepackReason(pawn, pack);
+					+ " - " + "GM_FabricationCost".Translate(ImplantCost(biosculptee, pack));
+				string? reason = GenepackReason(biosculptee, pack);
 				if (reason != null)
 				{
 					options.Add(new FloatMenuOption(label + ": " + reason, null, pack, Color.white) { Disabled = true });
@@ -316,7 +347,7 @@ namespace GeneticMastery
 				}
 				Genepack p = pack;
 				Thing? b = bank;
-				options.Add(new FloatMenuOption(label, () => OrderImplant(pawn, p, b), pack, Color.white));
+				options.Add(new FloatMenuOption(label, () => OrderImplant(hauler, biosculptee, p, b), pack, Color.white));
 			}
 			if (options.Count == 0)
 			{
@@ -325,11 +356,12 @@ namespace GeneticMastery
 			Find.WindowStack.Add(new FloatMenu(options));
 		}
 
-		private void OrderImplant(Pawn pawn, Genepack pack, Thing? bank)
+		private void OrderImplant(Pawn hauler, Pawn biosculptee, Genepack pack, Thing? bank)
 		{
 			Job job = JobMaker.MakeJob(GMDefOf.GM_ImplantGenepack, pack, parent, bank);
 			job.count = 1;
-			pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc, false);
+			JobDriver_ImplantGenepack.SetBiosculptee(job, hauler, biosculptee);
+			hauler.jobs.TryTakeOrderedJob(job, JobTag.Misc, false);
 		}
 
 		public override void CycleCompleted(Pawn occupant)
@@ -375,7 +407,7 @@ namespace GeneticMastery
 
 		public override string? CannotUseReason() => Loaded != null ? null : "GM_NoXenogermLoaded".Translate();
 
-		public override string? CannotUseReason(Pawn biosculptee) => PawnReason(biosculptee);
+		public override string? CannotUseReason(Pawn hauler, Pawn biosculptee) => PawnReason(hauler, biosculptee);
 
 		/// <summary>Why this pawn can't be sent here with a new xenogerm now, or null.</summary>
 		public string? OrderReason(Pawn pawn) =>
@@ -397,18 +429,24 @@ namespace GeneticMastery
 				yield return DisabledOption(reason);
 				yield break;
 			}
-			yield return new FloatMenuOption("GM_ImplantXenogermOption".Translate(Props.LabelCap), () => ChooseXenogerm(selPawn));
+			yield return ChooserOption(() => ChooseXenogerm(selPawn, selPawn));
 		}
 
-		private void ChooseXenogerm(Pawn pawn)
+		// A xenogerm already in the pod (an interrupted cycle) needs no picker: the plain carry-in entry uses it.
+		public override FloatMenuOption? ForcedOption(Pawn hauler, Pawn biosculptee) =>
+			Loaded != null ? null
+				: ForcedChooserOption(hauler, biosculptee, PawnReason(hauler, biosculptee), () => ChooseXenogerm(hauler, biosculptee));
+
+		/// <summary>Xenogerms the hauler can fetch for the biosculptee.</summary>
+		private void ChooseXenogerm(Pawn hauler, Pawn biosculptee)
 		{
 			var options = new List<FloatMenuOption>();
 			foreach (Thing thing in parent.Map.listerThings.ThingsOfDef(ThingDefOf.Xenogerm))
 			{
-				if (thing is Xenogerm germ && !germ.IsForbidden(pawn)
-					&& pawn.CanReserveAndReach(germ, PathEndMode.ClosestTouch, Danger.Deadly))
+				if (thing is Xenogerm germ && !germ.IsForbidden(hauler)
+					&& hauler.CanReserveAndReach(germ, PathEndMode.ClosestTouch, Danger.Deadly))
 				{
-					options.Add(new FloatMenuOption(germ.LabelCap, () => ConfirmAndOrder(pawn, germ), germ, Color.white));
+					options.Add(new FloatMenuOption(germ.LabelCap, () => ConfirmAndOrder(hauler, biosculptee, germ), germ, Color.white));
 				}
 			}
 			if (options.Count == 0)
@@ -419,10 +457,16 @@ namespace GeneticMastery
 		}
 
 		/// <summary>Vanilla's implant warning (xenogenes overwritten, new metabolism), then the order.</summary>
-		public void ConfirmAndOrder(Pawn pawn, Xenogerm germ)
+		public void ConfirmAndOrder(Pawn pawn, Xenogerm germ) => ConfirmAndOrder(pawn, pawn, germ);
+
+		/// <summary>The same for a biosculptee the hauler carries in (or the hauler themselves).</summary>
+		public void ConfirmAndOrder(Pawn hauler, Pawn pawn, Xenogerm germ)
 		{
-			TaggedString text = "GM_ImplantXenogermConfirm".Translate(pawn.Named("PAWN"), germ.LabelCap.Named("XENOGERM"),
-				CycleTicksFor(pawn).ToStringTicksToPeriod().Named("DURATION"));
+			string duration = CycleTicksFor(pawn).ToStringTicksToPeriod();
+			TaggedString text = hauler == pawn
+				? "GM_ImplantXenogermConfirm".Translate(pawn.Named("PAWN"), germ.LabelCap.Named("XENOGERM"), duration.Named("DURATION"))
+				: "GM_ImplantXenogermConfirmForced".Translate(hauler.Named("HAULER"), pawn.Named("PAWN"),
+					germ.LabelCap.Named("XENOGERM"), duration.Named("DURATION"));
 			if (pawn.genes.Xenogenes.Any())
 			{
 				text += "\n\n" + "ImplantXenogermWarningOverwriteXenogenes".Translate(pawn.Named("PAWN"),
@@ -433,15 +477,16 @@ namespace GeneticMastery
 			text += "\n\n" + "ImplantXenogermWarningNewMetabolism".Translate(pawn.Named("PAWN"), met.Named("MET"),
 				GeneTuning.MetabolismToFoodConsumptionFactorCurve.Evaluate(met).ToStringPercent().Named("CONSUMPTION"));
 			text += "\n\n" + "WouldYouLikeToContinue".Translate();
-			Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(text, () => OrderImplant(pawn, germ), true));
+			Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(text, () => OrderImplant(hauler, pawn, germ), true));
 		}
 
-		private void OrderImplant(Pawn pawn, Xenogerm germ)
+		private void OrderImplant(Pawn hauler, Pawn biosculptee, Xenogerm germ)
 		{
 			CancelSurgeryBills(germ);
 			Job job = JobMaker.MakeJob(GMDefOf.GM_ImplantXenogerm, germ, parent);
 			job.count = 1;
-			pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc, false);
+			JobDriver_ImplantGenepack.SetBiosculptee(job, hauler, biosculptee);
+			hauler.jobs.TryTakeOrderedJob(job, JobTag.Misc, false);
 		}
 
 		/// <summary>A vanilla implant surgery planned with this xenogerm would find it gone: cancel it.</summary>
@@ -547,9 +592,9 @@ namespace GeneticMastery
 		public override string? CannotUseReason() =>
 			target == null || gene == null ? "GM_NoGeneChosen".Translate() : null;
 
-		public override string? CannotUseReason(Pawn biosculptee)
+		public override string? CannotUseReason(Pawn hauler, Pawn biosculptee)
 		{
-			string? reason = base.CannotUseReason(biosculptee);
+			string? reason = base.CannotUseReason(hauler, biosculptee);
 			if (reason != null || target == null || gene == null)
 			{
 				return reason;
@@ -581,13 +626,25 @@ namespace GeneticMastery
 				yield return DisabledOption(reason);
 				yield break;
 			}
-			yield return new FloatMenuOption("GM_RemoveGeneOption".Translate(Props.LabelCap), () => ChooseGene(selPawn));
+			yield return ChooserOption(() => ChooseGene(selPawn, selPawn));
 		}
 
-		private void ChooseGene(Pawn pawn)
+		// Always picks the gene anew: a gene chosen earlier belongs to whoever chose it.
+		public override FloatMenuOption? ForcedOption(Pawn hauler, Pawn biosculptee)
+		{
+			string? reason = PawnReason(hauler, biosculptee);
+			if (reason == null && biosculptee.genes.Xenogenes.Count == 0)
+			{
+				reason = "GM_NoXenogenes".Translate();
+			}
+			return ForcedChooserOption(hauler, biosculptee, reason, () => ChooseGene(hauler, biosculptee));
+		}
+
+		/// <summary>The biosculptee's xenogenes, priced.</summary>
+		private void ChooseGene(Pawn hauler, Pawn biosculptee)
 		{
 			var options = new List<FloatMenuOption>();
-			foreach (Gene g in pawn.genes.Xenogenes)
+			foreach (Gene g in biosculptee.genes.Xenogenes)
 			{
 				GeneDef def = g.def;
 				int cost = GeneFabrication.RemovalCost(def);
@@ -598,17 +655,17 @@ namespace GeneticMastery
 					options.Add(new FloatMenuOption(label + ": " + reason, null, def.Icon, def.IconColor) { Disabled = true });
 					continue;
 				}
-				options.Add(new FloatMenuOption(label, () => OrderRemoval(pawn, def), def.Icon, def.IconColor));
+				options.Add(new FloatMenuOption(label, () => OrderRemoval(hauler, biosculptee, def), def.Icon, def.IconColor));
 			}
 			Find.WindowStack.Add(new FloatMenu(options));
 		}
 
-		/// <summary>Sets the gene, then sends the pawn in with the vanilla enter job.</summary>
-		private void OrderRemoval(Pawn pawn, GeneDef def)
+		/// <summary>Sets the gene, then sends the biosculptee in (walking, or carried by the hauler).</summary>
+		private void OrderRemoval(Pawn hauler, Pawn biosculptee, GeneDef def)
 		{
-			target = pawn;
+			target = biosculptee;
 			gene = def;
-			if (!TryOrderVanillaEnter(pawn, false))
+			if (!TryOrderVanillaEnter(hauler, biosculptee))
 			{
 				target = null;
 				gene = null;
@@ -669,11 +726,11 @@ namespace GeneticMastery
 		new[] { typeof(Pawn), typeof(Pawn), typeof(CompBiosculpterPod_Cycle), typeof(bool) })]
 	internal static class Patch_CompBiosculpterPod_CannotUseNowPawnCycleReason
 	{
-		private static void Postfix(Pawn biosculptee, CompBiosculpterPod_Cycle cycle, ref string __result)
+		private static void Postfix(Pawn hauler, Pawn biosculptee, CompBiosculpterPod_Cycle cycle, ref string __result)
 		{
 			if (__result == null && biosculptee != null && cycle is CompBiosculpterPod_GeneCycle gc)
 			{
-				__result = gc.CannotUseReason() ?? gc.CannotUseReason(biosculptee)!;
+				__result = gc.CannotUseReason() ?? gc.CannotUseReason(hauler ?? biosculptee, biosculptee)!;
 			}
 		}
 	}
@@ -702,12 +759,37 @@ namespace GeneticMastery
 	/// <summary>
 	/// Fetch the item in A (from the ground, or from the gene bank in C), carry it to the pod in B, load it into the
 	/// pod's item cycle that accepts it, and enter that cycle. Used by GM_ImplantGenepack and GM_ImplantXenogerm.
+	/// When someone else is to go in (a prisoner, slave or downed pawn), they are the only entry of targetQueueA and
+	/// the pawn carries them in afterwards with vanilla's carry job.
 	/// </summary>
 	public class JobDriver_ImplantGenepack : JobDriver
 	{
 		private const TargetIndex PackInd = TargetIndex.A;
 		private const TargetIndex PodInd = TargetIndex.B;
 		private const TargetIndex BankInd = TargetIndex.C;
+
+		/// <summary>Marks the pawn who goes in, when it isn't the hauler.</summary>
+		public static void SetBiosculptee(Job job, Pawn hauler, Pawn biosculptee)
+		{
+			if (biosculptee != hauler)
+			{
+				job.targetQueueA = new List<LocalTargetInfo> { biosculptee };
+			}
+		}
+
+		/// <summary>Who goes in: the pawn itself, or the one it carries in (null once that one is gone).</summary>
+		private Pawn? Biosculptee
+		{
+			get
+			{
+				if (job.targetQueueA.NullOrEmpty())
+				{
+					return pawn;
+				}
+				Pawn? other = job.targetQueueA[0].Pawn;
+				return other == null || other.Destroyed || other.Dead ? null : other;
+			}
+		}
 
 		private Thing Pod => job.GetTarget(PodInd).Thing;
 		private CompBiosculpterPod? PodComp => (Pod as ThingWithComps)?.GetComp<CompBiosculpterPod>();
@@ -781,10 +863,12 @@ namespace GeneticMastery
 				}
 				string label = carried.LabelShort;
 				cycle.Load(carried);
-				// If the pawn can't go in now, the item stays in the pod for the vanilla cycle option or eject.
-				if (!cycle.TryOrderVanillaEnter(pawn, true))
+				// If nobody can go in now, the item stays in the pod for the vanilla cycle option or eject.
+				Pawn? biosculptee = Biosculptee;
+				if (biosculptee == null || !cycle.TryOrderVanillaEnter(pawn, biosculptee))
 				{
-					Messages.Message("GM_CouldNotEnterPod".Translate(pawn.Named("PAWN"), label), Pod, MessageTypeDefOf.RejectInput, false);
+					Pawn who = biosculptee ?? job.targetQueueA[0].Pawn ?? pawn;
+					Messages.Message("GM_CouldNotEnterPod".Translate(who.Named("PAWN"), label), Pod, MessageTypeDefOf.RejectInput, false);
 				}
 			};
 			enter.defaultCompleteMode = ToilCompleteMode.Instant;
