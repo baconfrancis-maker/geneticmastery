@@ -47,6 +47,9 @@ namespace GeneticMastery
 		public bool cbLivingCumbucket = true;
 		public bool cbMutualMasturbation = true;
 		public bool cbSpill = true;
+		public bool cbFilthCap = true;
+		public const int DefaultMaxCumFilth = 300;
+		public int maxCumFilth = DefaultMaxCumFilth;
 		public const float DefaultSpillEfficiency = 0.75f;
 		public const float DefaultOverflowAllowance = 0.25f;
 		public float spillEfficiency = DefaultSpillEfficiency;
@@ -67,7 +70,8 @@ namespace GeneticMastery
 			removalCostFactor = DefaultRemovalCostFactor;
 			tankCapacity = DefaultTankCapacity;
 			vatTankCapacity = DefaultVatTankCapacity;
-			cbBucketSplit = cbOverflowCapture = cbOnaholeBed = cbLivingCumbucket = cbMutualMasturbation = cbSpill = true;
+			cbBucketSplit = cbOverflowCapture = cbOnaholeBed = cbLivingCumbucket = cbMutualMasturbation = cbSpill = cbFilthCap = true;
+			maxCumFilth = DefaultMaxCumFilth;
 			spillEfficiency = DefaultSpillEfficiency;
 			overflowAllowance = DefaultOverflowAllowance;
 		}
@@ -94,6 +98,8 @@ namespace GeneticMastery
 			Scribe_Values.Look(ref cbLivingCumbucket, "cbLivingCumbucket", true);
 			Scribe_Values.Look(ref cbMutualMasturbation, "cbMutualMasturbation", true);
 			Scribe_Values.Look(ref cbSpill, "cbSpill", true);
+			Scribe_Values.Look(ref cbFilthCap, "cbFilthCap", true);
+			Scribe_Values.Look(ref maxCumFilth, "maxCumFilth", DefaultMaxCumFilth);
 			Scribe_Values.Look(ref spillEfficiency, "spillEfficiency", DefaultSpillEfficiency);
 			Scribe_Values.Look(ref overflowAllowance, "overflowAllowance", DefaultOverflowAllowance);
 		}
@@ -163,7 +169,7 @@ namespace GeneticMastery
 		public override void DoSettingsWindowContents(Rect inRect)
 		{
 			GMSettings s = Settings;
-			var view = new Rect(0f, 0f, inRect.width - 20f, 1160f);
+			var view = new Rect(0f, 0f, inRect.width - 20f, 1260f);
 			Widgets.BeginScrollView(inRect, ref scroll, view, true);
 			var list = new Listing_Standard();
 			list.Begin(view);
@@ -197,6 +203,8 @@ namespace GeneticMastery
 				GMSettings.DefaultSpillEfficiency, "{0:P0}");
 			s.overflowAllowance = FloatSlider(list, "GM_SettingOverflowAllowance", s.overflowAllowance, 0f, 2f, 0.05f,
 				GMSettings.DefaultOverflowAllowance, "{0:0.00}");
+			Check(list, "GM_SettingCbFilthCap", ref s.cbFilthCap);
+			s.maxCumFilth = IntSlider(list, "GM_SettingMaxCumFilth", s.maxCumFilth, 50, 3000, 50, GMSettings.DefaultMaxCumFilth);
 			Check(list, "GM_SettingCbBucketSplit", ref s.cbBucketSplit);
 			Check(list, "GM_SettingCbOverflow", ref s.cbOverflowCapture);
 			Check(list, "GM_SettingCbMutualMasturbation", ref s.cbMutualMasturbation);

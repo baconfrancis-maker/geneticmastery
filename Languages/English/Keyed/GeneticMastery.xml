@@ -102,6 +102,10 @@
   <GM_SettingSpillEfficiencyDesc>How much of a spill an onahole bed or cum bucket catches. The rest is lost.</GM_SettingSpillEfficiencyDesc>
   <GM_SettingOverflowAllowance>Cumflation over full before spilling: {0}</GM_SettingOverflowAllowance>
   <GM_SettingOverflowAllowanceDesc>How far over full (1.0) a load can cumflate a pawn before the rest spills. A pawn over full stops to spray the excess out (Cumpilation's overflow), about 4 sprays per 0.25. 0 = no overflow from sex at all.</GM_SettingOverflowAllowanceDesc>
+  <GM_SettingCbFilthCap>Cap cum filth on each map</GM_SettingCbFilthCap>
+  <GM_SettingCbFilthCapDesc>RJW, Cumpilation and spills all put cum filth on the floor, and nothing limits how much. Thousands of filth slow down cleaning and Cumpilation's advanced cum buckets. With this on, no new cum filth appears on a map that already has the maximum; existing filth still thickens and can be cleaned or collected as usual. Other filth is not affected.</GM_SettingCbFilthCapDesc>
+  <GM_SettingMaxCumFilth>Max cum filth per map: {0}</GM_SettingMaxCumFilth>
+  <GM_SettingMaxCumFilthDesc>How many cum filth (of all sex fluids together) a map can have before new cum filth stops appearing.</GM_SettingMaxCumFilthDesc>
   <GM_SettingCbBucketSplit>Cum buckets share one orgasm (Cumpilation)</GM_SettingCbBucketSplit>
   <GM_SettingCbBucketSplitDesc>Cumpilation gives every cum bucket in range the whole orgasm and rounds up per bucket, so more buckets make more cum. With this on, the cum is made once and shared between the buckets.</GM_SettingCbBucketSplitDesc>
   <GM_SettingCbOverflow>Overflowing cumflation is collected (Cumpilation)</GM_SettingCbOverflow>

@@ -25,6 +25,7 @@ namespace GeneticMastery
 		public const string CategoryBucketSplit = "GM.CumBalance.BucketSplit";
 		public const string CategoryOverflow = "GM.CumBalance.Overflow";
 		public const string CategoryMutualMasturbation = "GM.CumBalance.MutualMasturbation";
+		public const string CategoryFilthCap = "GM.CumBalance.FilthCap";
 
 		/// <summary>
 		/// A container other than a Cumpilation bucket that can take fluid (the onahole bed's collector).
@@ -59,16 +60,65 @@ namespace GeneticMastery
 			return Math.Max(fluidAmount, 0f);
 		}
 
-		/// <summary>Cumpilation's buckets near the pawn, in its room, that take this fluid.</summary>
+		/// <summary>
+		/// Cumpilation's buckets near the pawn, in its room, that take this fluid. Same rule as Cumpilation's
+		/// GatheringUtility.FindGatherersInRangeInRoom (room cell within its check distance of the pawn, first
+		/// building on it, pawn within that building's range), but it only scans the cells around the pawn out to
+		/// the largest bucket range, instead of every cell of the room (outdoors: the whole outdoor map).
+		/// </summary>
 		public static List<Building> GatherersFor(Pawn pawn, SexFluidDef fluid)
 		{
-			if (pawn?.Map == null || !pawn.Spawned || pawn.GetRoom() == null)
+			var result = new List<Building>();
+			Map map = pawn?.Map!;
+			Room? room = pawn?.GetRoom();
+			if (map == null || room == null || !pawn!.Spawned)
 			{
-				return new List<Building>();
+				return result;
 			}
-			return GatheringUtility.FindGatherersInRangeInRoom(pawn, (int)Cumpilation.Settings.MaxGatheringCheckDistance)
-				.Where(b => GatheringUtility.IsFluidSinkFor(b, fluid))
-				.ToList();
+			float radius = Math.Min(Cumpilation.Settings.MaxGatheringCheckDistance, MaxGathererRange);
+			if (radius <= 0f)
+			{
+				return result;
+			}
+			IntVec3 at = pawn.PositionHeld;
+			foreach (IntVec3 cell in GenRadial.RadialCellsAround(at, radius, true))
+			{
+				if (!cell.InBounds(map) || cell.GetRoom(map) != room)
+				{
+					continue;
+				}
+				Building building = cell.GetFirstBuilding(map);
+				FluidGatheringBuilding? ext = building?.def.GetModExtension<FluidGatheringBuilding>();
+				if (ext != null && building!.PositionHeld.InHorDistOf(at, ext.range)
+					&& GatheringUtility.IsFluidSinkFor(building, fluid) && !result.Contains(building))
+				{
+					result.Add(building);
+				}
+			}
+			return result;
+		}
+
+		private static float maxGathererRange = -1f;
+
+		/// <summary>The largest catch range of any fluid gathering building, from the defs (cached).</summary>
+		private static float MaxGathererRange
+		{
+			get
+			{
+				if (maxGathererRange < 0f)
+				{
+					maxGathererRange = 0f;
+					foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
+					{
+						FluidGatheringBuilding? ext = def.GetModExtension<FluidGatheringBuilding>();
+						if (ext != null)
+						{
+							maxGathererRange = Math.Max(maxGathererRange, ext.range);
+						}
+					}
+				}
+				return maxGathererRange;
+			}
 		}
 
 		/// <summary>
@@ -160,7 +210,7 @@ namespace GeneticMastery
 		/// <summary>Applies each cum balance category on its own, so one broken target only loses that fix.</summary>
 		internal static void PatchAll(Harmony harmony)
 		{
-			foreach (string category in new[] { CategoryBucketSplit, CategoryOverflow, CategoryMutualMasturbation, CumSpill.Category })
+			foreach (string category in new[] { CategoryBucketSplit, CategoryOverflow, CategoryMutualMasturbation, CumSpill.Category, CategoryFilthCap })
 			{
 				TryPatchCategory(harmony, typeof(CumBalance).Assembly, category);
 			}
@@ -310,6 +360,78 @@ namespace GeneticMastery
 			{
 				__result = true;
 			}
+		}
+	}
+
+	/// <summary>
+	/// FIX 7, PATCH ON VANILLA (FilthMaker.TryMakeFilth, the private overload every public one ends in): a cap on
+	/// cum filth per map. RJW (every orgasm), Cumpilation (leaking, overflow) and our spill all make floor filth and
+	/// nothing limits the total; lots of it slows cleaning and Cumpilation's advanced buckets, which go through
+	/// every thing in their room every 250 ticks. At the cap, new cum filth just doesn't appear; filth already on a cell still thickens.
+	/// Only filth of a sex fluid (SexFluidDef.filth, FluidGatheringDef.filth); other filth is untouched.
+	/// </summary>
+	[HarmonyPatchCategory(CumBalance.CategoryFilthCap)]
+	[HarmonyPatch]
+	internal static class Patch_FilthMaker_TryMakeFilth_CumCap
+	{
+		private static HashSet<ThingDef>? cumFilth;
+
+		private static System.Reflection.MethodBase TargetMethod()
+			=> AccessTools.Method(typeof(FilthMaker), "TryMakeFilth", new[]
+			{
+				typeof(IntVec3), typeof(Map), typeof(ThingDef), typeof(IEnumerable<string>), typeof(bool),
+				typeof(Filth).MakeByRefType(), typeof(FilthSourceFlags),
+			});
+
+		private static HashSet<ThingDef> CumFilth
+		{
+			get
+			{
+				if (cumFilth == null)
+				{
+					cumFilth = new HashSet<ThingDef>();
+					foreach (SexFluidDef fluid in DefDatabase<SexFluidDef>.AllDefs)
+					{
+						if (fluid.filth != null)
+						{
+							cumFilth.Add(fluid.filth);
+						}
+					}
+					foreach (FluidGatheringDef gathering in DefDatabase<FluidGatheringDef>.AllDefs)
+					{
+						if (gathering.filth != null)
+						{
+							cumFilth.Add(gathering.filth);
+						}
+					}
+				}
+				return cumFilth;
+			}
+		}
+
+		private static bool Prefix(IntVec3 c, Map map, ThingDef filthDef, ref bool __result)
+		{
+			GMSettings s = CumBalance.Settings;
+			if (!s.cbFilthCap || map == null || filthDef == null || !CumFilth.Contains(filthDef) || !c.InBounds(map))
+			{
+				return true;
+			}
+			// Thickening filth already on the cell adds no new thing: always allowed.
+			if (c.GetFirstThing(map, filthDef) != null)
+			{
+				return true;
+			}
+			int count = 0;
+			foreach (ThingDef def in CumFilth)
+			{
+				count += map.listerThings.ThingsOfDef(def).Count;
+			}
+			if (count < s.maxCumFilth)
+			{
+				return true;
+			}
+			__result = false;
+			return false;
 		}
 	}
 }

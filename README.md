@@ -218,6 +218,7 @@ Options → Mod settings → **Genetic Mastery**. Every slider shows its default
 | Cum tank size: biosculpter pod / growth vat | 5000 / 1000 |
 | Cum balance fixes (below) | all on |
 | Spill caught / cumflation over full before spilling | 75% / 0.25 |
+| Max cum filth per map | 300 |
 
 ### Cum balance
 Genetic Mastery runs on cum, so it fixes flaws in other mods that made one way of collecting it pay many times more
@@ -228,6 +229,8 @@ once that mod fixes it:
   full); the rest spills, and 75% of it is caught by their onahole bed or a cum bucket in range. Before, everything
   over those limits was lost, so huge loads gave less inside than on the tits. Over-full receivers also only stop
   to spray for a moment now.
+- **Cum filth cap** (performance): no new cum filth appears on a map that already has 300 (adjustable), so heavy
+  producers cannot bury the floor and slow the game. Filth already there still thickens and can be collected.
 - **Cum buckets share one orgasm** (Cumpilation): every bucket in range used to get the whole orgasm, so more
   buckets meant more cum. Now it is made once and shared.
 - **Overflowing cumflation is collected** (Cumpilation): the excess a pawn sprays out over full cumflation was

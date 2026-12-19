@@ -176,4 +176,4 @@ Decided 2026-12-08:
   cumflation fills to 1.0 + 0.25 (a short overflow, which the author wanted to keep briefly), stuffing to 1.0; the
   rest spills at **75%** into the receiver's onahole bed, else buckets in range, else the floor. **No cap** on what
   buckets catch. Slow movement while cumflated stays (a gene counters it). Buckets show their catch and cleaning
-  ranges. Still open: deflate multipliers, the living cumbucket's 50 cum per severity, this mod's own costs.
+  ranges. Performance (2026-12-20): a cap on cum filth per map (300, a setting; earlier versions could lag from too much filth), and the bucket search scans around the pawn instead of the whole room. Still open: deflate multipliers, the living cumbucket's 50 cum per severity, this mod's own costs.

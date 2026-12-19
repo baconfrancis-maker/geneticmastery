@@ -232,6 +232,7 @@ integration's `HarmonyInit`), its `cb*` setting and its `GM_SettingCb*` keys, an
 | 3 | (no patch) | `OnaholeSink` in `CumBalance.ExtraSinks` | sink | (the bed only ever got RJW's filth amount, about fluid / 20) | takes fluid units, stores `fluid / FluidPerBedUnit` via `Building_OnaholeBed.TryStoreCum`; bed = pawn's, else partner's, else adjacent | (ours) |
 | 4a | `GM.CumBalance.LivingCumbucket` | `CumpilationPatcher.Patch_ProcessingCumbucket.PostFix` (RJW Genes' Cumpilation add-on, internal class, by name) | prefix, replaces | severity drops by `stacks / 50`, integer division, so 0 below 50 cum: it never empties; reservoir piles get the whole remainder each | same output (severity x 1.5, max 75 below severity 10) and rate (`stacks / 50f`), piles of at most a stack | rjw-genes divides by `50f` |
 | 4b | `GM.CumBalance.LivingCumbucket` | `CumpilationPatcher.Patch_LivingCumbucket_StackHediff.PostFix` (RJW Genes' Cumpilation add-on) | prefix, replaces | runs on each orgasm (it postfixes `SatisfyPersonal`) and fills a bucket from its partner on either pawn's orgasm | only the partner of the pawn who came, with that pawn's fluid, via upstream's `StackUpLivingCumbucket` | rjw-genes fills only from the pawn who came |
+| 7 | `GM.CumBalance.FilthCap` | `Verse.FilthMaker.TryMakeFilth(IntVec3, Map, ThingDef, IEnumerable<string>, bool, ref Filth, FilthSourceFlags)` (vanilla, private; every public overload ends here) | prefix | nothing limits cum filth: RJW (each orgasm), Cumpilation (leaks, overflow) and our spill keep adding it, and lots of filth slows cleaning and the advanced buckets' room scans | if `cbFilthCap` and the def is a sex fluid's filth (`SexFluidDef.filth`, `FluidGatheringDef.filth`) and the map already holds `maxCumFilth` (300) of them in total (`listerThings.ThingsOfDef`, O(1)), no new filth: returns false; thickening filth already on the cell is always allowed | (ours: a performance cap, keep it) |
 
 Notes:
 - Fix 6, spill: order in one orgasm: swallowing (inside RJW's `TransferFluids` body), then Cumpilation's cumflation
@@ -244,6 +245,10 @@ Notes:
 - Fix 1 with an onahole: cum that flies around goes to buckets if any are in range, else to the onahole bed (full
   fluid). Cum that goes inside someone (cumflation, stuffing) never goes to the bed; only RJW's spill filth does,
   as before. So each orgasm's fluid is caught by one thing.
+- `CumBalance.GatherersFor` (used by fixes 1, 2 and 6) keeps Cumpilation's rule from
+  `GatheringUtility.FindGatherersInRangeInRoom` (room cells within `MaxGatheringCheckDistance`, first building, pawn
+  within its `range`) but scans only the radial cells around the pawn out to the largest bucket range, instead of
+  every cell of the room (outdoors, the whole outdoor map: tens of thousands of cells per orgasm).
 - Fix 4a keeps upstream's 50 cum per severity. Filling is 100 fluid per severity per body size, so the gene pays
   12.5x Cumpilation's 25 fluid per cum. That is upstream's design and left for tuning.
 
