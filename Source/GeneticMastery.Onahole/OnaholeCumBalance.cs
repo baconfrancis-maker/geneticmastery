@@ -4,6 +4,7 @@ using HarmonyLib;
 using rjw;
 using RimWorld;
 using RJW_Onahole;
+using RJW_Onahole.Comps;
 using RJW_Onahole.Data;
 using RJW_Onahole.Extensions;
 using Verse;
@@ -43,7 +44,29 @@ namespace GeneticMastery.Onahole
 			{
 				return fluidAmount;
 			}
-			return bed.TryStoreCum(fluidAmount / fluidPerUnit, fluid.filth) * fluidPerUnit;
+			// The collector converts only what is stored before its capacity runs out: a load bigger than the
+			// headroom is stored, converted, and the overflow stored again but left unconverted (and anything past
+			// that refused). Store again while it keeps taking fluid, then convert what is left once more.
+			float units = fluidAmount / fluidPerUnit;
+			for (int i = 0; i < 20 && units > 0.0001f; i++)
+			{
+				float remainder = bed.TryStoreCum(units, fluid.filth);
+				bool progress = remainder < units - 0.0001f;
+				units = remainder;
+				if (!progress)
+				{
+					break;
+				}
+			}
+			if (bed.FluidConsumer() is CompCumCollector collector && collector.IsEnabled)
+			{
+				FluidSetting setting = collector.GetFluidSetting(fluid);
+				if (setting?.Disposition == FluidDisposition.AutoConvert)
+				{
+					collector.TryConvertFilth(setting);
+				}
+			}
+			return units * fluidPerUnit;
 		}
 
 		/// <summary>The pawn's own bed, else the partner's (the bound onahole), else one the pawn is in or next to.</summary>
