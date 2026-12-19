@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Patch on Cumpilation's cum buckets: show their catch range (and the advanced bucket's cleaning range) in
+     two colours when selected and while placing (CatchRange.cs). The advanced bucket's own specialDisplayRadius
+     ring (its cleaning range, plain white) is removed; CatchRange draws it in its own colour. -->
+<Patch>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Cumpilation_CumBucket" or defName="Cumpilation_Advanced_Cum_Bucket"]/comps</xpath>
+		<value>
+			<li Class="GeneticMastery.CompProperties_GMCatchRange" />
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Cumpilation_CumBucket"]/placeWorkers</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="Cumpilation_CumBucket"]</xpath>
+			<value><placeWorkers /></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Cumpilation_Advanced_Cum_Bucket"]/placeWorkers</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="Cumpilation_Advanced_Cum_Bucket"]</xpath>
+			<value><placeWorkers /></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Cumpilation_CumBucket" or defName="Cumpilation_Advanced_Cum_Bucket"]/placeWorkers</xpath>
+		<value>
+			<li>GeneticMastery.PlaceWorker_GMCatchRange</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Cumpilation_Advanced_Cum_Bucket"]/specialDisplayRadius</xpath>
+		<match Class="PatchOperationRemove">
+			<xpath>Defs/ThingDef[defName="Cumpilation_Advanced_Cum_Bucket"]/specialDisplayRadius</xpath>
+		</match>
+	</Operation>
+</Patch>

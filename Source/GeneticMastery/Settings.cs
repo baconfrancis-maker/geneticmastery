@@ -39,6 +39,19 @@ namespace GeneticMastery
 		public int tankCapacity = DefaultTankCapacity;
 		public int vatTankCapacity = DefaultVatTankCapacity;
 
+		// Cum balance: fixes to other mods (CumBalance.cs). On by default; each can be turned off, e.g. once
+		// upstream fixes it, without touching the others.
+		public bool cbBucketSplit = true;
+		public bool cbOverflowCapture = true;
+		public bool cbOnaholeBed = true;
+		public bool cbLivingCumbucket = true;
+		public bool cbMutualMasturbation = true;
+		public bool cbSpill = true;
+		public const float DefaultSpillEfficiency = 0.75f;
+		public const float DefaultOverflowAllowance = 0.25f;
+		public float spillEfficiency = DefaultSpillEfficiency;
+		public float overflowAllowance = DefaultOverflowAllowance;
+
 		public void Reset()
 		{
 			cumPerPoint = DefaultCumPerPoint;
@@ -54,6 +67,9 @@ namespace GeneticMastery
 			removalCostFactor = DefaultRemovalCostFactor;
 			tankCapacity = DefaultTankCapacity;
 			vatTankCapacity = DefaultVatTankCapacity;
+			cbBucketSplit = cbOverflowCapture = cbOnaholeBed = cbLivingCumbucket = cbMutualMasturbation = cbSpill = true;
+			spillEfficiency = DefaultSpillEfficiency;
+			overflowAllowance = DefaultOverflowAllowance;
 		}
 
 		public override void ExposeData()
@@ -72,6 +88,14 @@ namespace GeneticMastery
 			Scribe_Values.Look(ref removalCostFactor, "removalCostFactor", DefaultRemovalCostFactor);
 			Scribe_Values.Look(ref tankCapacity, "tankCapacity", DefaultTankCapacity);
 			Scribe_Values.Look(ref vatTankCapacity, "vatTankCapacity", DefaultVatTankCapacity);
+			Scribe_Values.Look(ref cbBucketSplit, "cbBucketSplit", true);
+			Scribe_Values.Look(ref cbOverflowCapture, "cbOverflowCapture", true);
+			Scribe_Values.Look(ref cbOnaholeBed, "cbOnaholeBed", true);
+			Scribe_Values.Look(ref cbLivingCumbucket, "cbLivingCumbucket", true);
+			Scribe_Values.Look(ref cbMutualMasturbation, "cbMutualMasturbation", true);
+			Scribe_Values.Look(ref cbSpill, "cbSpill", true);
+			Scribe_Values.Look(ref spillEfficiency, "spillEfficiency", DefaultSpillEfficiency);
+			Scribe_Values.Look(ref overflowAllowance, "overflowAllowance", DefaultOverflowAllowance);
 		}
 
 		/// <summary>
@@ -139,7 +163,7 @@ namespace GeneticMastery
 		public override void DoSettingsWindowContents(Rect inRect)
 		{
 			GMSettings s = Settings;
-			var view = new Rect(0f, 0f, inRect.width - 20f, 770f);
+			var view = new Rect(0f, 0f, inRect.width - 20f, 1160f);
 			Widgets.BeginScrollView(inRect, ref scroll, view, true);
 			var list = new Listing_Standard();
 			list.Begin(view);
@@ -165,6 +189,20 @@ namespace GeneticMastery
 			s.tankCapacity = IntSlider(list, "GM_SettingTankCapacity", s.tankCapacity, 500, 20000, 500, GMSettings.DefaultTankCapacity);
 			s.vatTankCapacity = IntSlider(list, "GM_SettingVatTankCapacity", s.vatTankCapacity, 100, 10000, 100, GMSettings.DefaultVatTankCapacity);
 
+			list.Gap(12f);
+			Heading(list, "GM_SettingsCumBalance");
+			list.Label("GM_SettingsCumBalanceDesc".Translate(), -1f, (string?)null);
+			Check(list, "GM_SettingCbSpill", ref s.cbSpill);
+			s.spillEfficiency = FloatSlider(list, "GM_SettingSpillEfficiency", s.spillEfficiency, 0f, 1f, 0.05f,
+				GMSettings.DefaultSpillEfficiency, "{0:P0}");
+			s.overflowAllowance = FloatSlider(list, "GM_SettingOverflowAllowance", s.overflowAllowance, 0f, 2f, 0.05f,
+				GMSettings.DefaultOverflowAllowance, "{0:0.00}");
+			Check(list, "GM_SettingCbBucketSplit", ref s.cbBucketSplit);
+			Check(list, "GM_SettingCbOverflow", ref s.cbOverflowCapture);
+			Check(list, "GM_SettingCbMutualMasturbation", ref s.cbMutualMasturbation);
+			Check(list, "GM_SettingCbOnaholeBed", ref s.cbOnaholeBed);
+			Check(list, "GM_SettingCbLivingCumbucket", ref s.cbLivingCumbucket);
+
 			list.Gap(18f);
 			if (list.ButtonText("GM_SettingsReset".Translate(), null, 0.3f))
 			{
@@ -180,6 +218,11 @@ namespace GeneticMastery
 			list.Label(key.Translate(), -1f, (string?)null);
 			Text.Font = GameFont.Small;
 			list.GapLine(6f);
+		}
+
+		private static void Check(Listing_Standard list, string key, ref bool value)
+		{
+			list.CheckboxLabeled(key.Translate(), ref value, (key + "Desc").Translate(), 0f, 1f);
 		}
 
 		private static int IntSlider(Listing_Standard list, string key, int value, int min, int max, int step, int def)

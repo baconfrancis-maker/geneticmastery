@@ -1,0 +1,315 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Cumpilation.Common;
+using Cumpilation.Cumflation;
+using Cumpilation.Gathering;
+using Cumpilation.Leaking;
+using HarmonyLib;
+using rjw;
+using RimWorld;
+using Verse;
+
+namespace GeneticMastery
+{
+	/// <summary>
+	/// Cum balance: fixes for flaws in OTHER mods' cum collection that break this mod's cum economy.
+	/// Every patch here targets another mod. Each one has its own Harmony category (applied one by one, so a
+	/// broken target only disables that fix), a settings toggle, and a "remove when" note. The list, with the
+	/// upstream code each one replaces, is in docs/TECHNICAL.md under "Cum balance".
+	/// The onahole extension and rjw-genes fixes live in their integration assemblies (Source/GeneticMastery.Onahole,
+	/// Source/GeneticMastery.RJWGenes) and plug into the sink hook below.
+	/// </summary>
+	public static class CumBalance
+	{
+		public const string CategoryBucketSplit = "GM.CumBalance.BucketSplit";
+		public const string CategoryOverflow = "GM.CumBalance.Overflow";
+		public const string CategoryMutualMasturbation = "GM.CumBalance.MutualMasturbation";
+
+		/// <summary>
+		/// A container other than a Cumpilation bucket that can take fluid (the onahole bed's collector).
+		/// Gets the pawn the fluid comes out of, the sex partner if any, the fluid and its amount in fluid units;
+		/// returns the fluid units it did not take.
+		/// </summary>
+		public delegate float FluidSink(Pawn pawn, Pawn? partner, SexFluidDef fluid, float fluidAmount);
+
+		/// <summary>Registered by integration assemblies, asked in order.</summary>
+		public static readonly List<FluidSink> ExtraSinks = new List<FluidSink>();
+
+		internal static GMSettings Settings => GeneticMasteryMod.Settings;
+
+		/// <summary>Offers the fluid to the registered sinks; returns what none of them took.</summary>
+		public static float TryExtraSinks(Pawn pawn, Pawn? partner, SexFluidDef fluid, float fluidAmount)
+		{
+			foreach (FluidSink sink in ExtraSinks)
+			{
+				if (fluidAmount <= 0f)
+				{
+					break;
+				}
+				try
+				{
+					fluidAmount = sink(pawn, partner, fluid, fluidAmount);
+				}
+				catch (Exception e)
+				{
+					Log.ErrorOnce($"[Genetic Mastery] cum balance: a fluid sink threw: {e}", 0x47_4D_43_42);
+				}
+			}
+			return Math.Max(fluidAmount, 0f);
+		}
+
+		/// <summary>Cumpilation's buckets near the pawn, in its room, that take this fluid.</summary>
+		public static List<Building> GatherersFor(Pawn pawn, SexFluidDef fluid)
+		{
+			if (pawn?.Map == null || !pawn.Spawned || pawn.GetRoom() == null)
+			{
+				return new List<Building>();
+			}
+			return GatheringUtility.FindGatherersInRangeInRoom(pawn, (int)Cumpilation.Settings.MaxGatheringCheckDistance)
+				.Where(b => GatheringUtility.IsFluidSinkFor(b, fluid))
+				.ToList();
+		}
+
+		/// <summary>
+		/// Turns <paramref name="fluidAmount"/> into items once, at Cumpilation's own rate (its FluidGatheringDef,
+		/// else the fluid's consumable ratio), and shares them out over the buckets. Upstream made items per bucket
+		/// instead, so every extra bucket added cum.
+		/// <paramref name="randomRound"/>: round at random (fair on average, for many small amounts such as the
+		/// overflow); otherwise round like upstream (up when the def says roundUp), but only once per orgasm.
+		/// </summary>
+		public static void SpawnInGatherers(SexFluidDef fluid, float fluidAmount, IList<Building> gatherers, bool randomRound)
+		{
+			if (fluid == null || fluidAmount <= 0f || gatherers.Count == 0)
+			{
+				return;
+			}
+			FluidGatheringDef? gatheringDef = GatheringUtility.LookupFluidGatheringDef(fluid);
+			ThingDef? thingDef;
+			float units;
+			if (gatheringDef != null && gatheringDef.thingDef != null && gatheringDef.fluidRequiredForOneUnit > 0f)
+			{
+				thingDef = gatheringDef.thingDef;
+				units = fluidAmount / gatheringDef.fluidRequiredForOneUnit;
+			}
+			else if (fluid.consumable != null && fluid.consumableFluidRatio > 0f)
+			{
+				thingDef = fluid.consumable;
+				units = fluidAmount * fluid.consumableFluidRatio;
+			}
+			else
+			{
+				return;
+			}
+
+			int count;
+			if (randomRound)
+			{
+				count = GenMath.RoundRandom(units);
+			}
+			else if (gatheringDef?.roundUp == true)
+			{
+				count = (int)Math.Ceiling(units - 0.0001f);
+			}
+			else
+			{
+				count = (int)Math.Round(units, MidpointRounding.AwayFromZero);
+			}
+			if (gatheringDef != null && !gatheringDef.canProduceMoreThanOne)
+			{
+				count = Math.Min(count, 1);
+			}
+			if (count <= 0)
+			{
+				return;
+			}
+
+			// Even shares; the remainder goes to buckets starting at a random one, so no bucket is favoured.
+			int n = gatherers.Count;
+			int share = count / n, extra = count % n, start = Rand.Range(0, n);
+			for (int i = 0; i < n; i++)
+			{
+				int amount = share + ((i - start + n) % n < extra ? 1 : 0);
+				Place(thingDef, amount, gatherers[i]);
+			}
+		}
+
+		private static void Place(ThingDef thingDef, int count, Building gatherer)
+		{
+			Map map = gatherer.Map;
+			while (count > 0 && map != null)
+			{
+				Thing thing = ThingMaker.MakeThing(thingDef);
+				thing.stackCount = Math.Min(count, Math.Max(1, thingDef.stackLimit));
+				count -= thing.stackCount;
+				// Direct like upstream (into the bucket's own cell); Near when that cell is full.
+				if (!GenPlace.TryPlaceThing(thing, gatherer.PositionHeld, map, ThingPlaceMode.Direct))
+				{
+					GenPlace.TryPlaceThing(thing, gatherer.PositionHeld, map, ThingPlaceMode.Near);
+				}
+			}
+		}
+
+		/// <summary>Cumpilation's "cum flies around" test, plus mutual masturbation (fix 5) when enabled.</summary>
+		public static bool FluidFliesAround(SexProps props)
+		{
+			return FluidUtility.IsSexWithFluidFlyingAround(props)
+				|| (Settings.cbMutualMasturbation && props.sexType == xxx.rjwSextype.MutualMasturbation);
+		}
+
+		/// <summary>Applies each cum balance category on its own, so one broken target only loses that fix.</summary>
+		internal static void PatchAll(Harmony harmony)
+		{
+			foreach (string category in new[] { CategoryBucketSplit, CategoryOverflow, CategoryMutualMasturbation, CumSpill.Category })
+			{
+				TryPatchCategory(harmony, typeof(CumBalance).Assembly, category);
+			}
+		}
+
+		/// <summary>Shared with the integration assemblies.</summary>
+		public static void TryPatchCategory(Harmony harmony, System.Reflection.Assembly assembly, string category)
+		{
+			try
+			{
+				harmony.PatchCategory(assembly, category);
+			}
+			catch (Exception e)
+			{
+				// All or nothing: a category's patches work together (e.g. the spill ledger), so undo any half.
+				try
+				{
+					harmony.UnpatchCategory(assembly, category);
+				}
+				catch (Exception)
+				{
+				}
+				Log.Warning($"[Genetic Mastery] cum balance fix {category} could not be applied (the other mod changed?); "
+					+ $"it stays off. {e.GetType().Name}: {e.Message}");
+			}
+		}
+	}
+
+	/// <summary>
+	/// FIX 1, PATCH ON CUMPILATION (GatheringUtility.FillFluidGatherers): one orgasm's cum is made once and shared
+	/// out over the buckets in range. Upstream gives every bucket the full amount (its own TODO: "Right now we
+	/// multiply"), its split formula is amount / (n - 1) + 1, and it rounds up per bucket, so each bucket adds at
+	/// least one cum. Everything else is upstream's: same trigger, same buckets, same rate.
+	/// With no bucket for the fluid, the cum goes to a registered sink (the onahole bed's collector, fix 3).
+	/// Remove when Cumpilation makes items once per orgasm.
+	/// </summary>
+	[HarmonyPatchCategory(CumBalance.CategoryBucketSplit)]
+	[HarmonyPatch(typeof(GatheringUtility), nameof(GatheringUtility.FillFluidGatherers))]
+	internal static class Patch_GatheringUtility_FillFluidGatherers
+	{
+		private static bool Prefix(SexProps props)
+		{
+			if (!CumBalance.Settings.cbBucketSplit)
+			{
+				return true;
+			}
+			Pawn pawn = props?.pawn!;
+			if (pawn == null || pawn.Map == null || !pawn.Spawned || !CumBalance.FluidFliesAround(props!))
+			{
+				return false;
+			}
+			foreach (ISexPartHediff genital in FluidUtility.GetGenitalsWithFluids(pawn, true))
+			{
+				HediffComp_SexPart comp = genital.GetPartComp();
+				SexFluidDef fluid = comp.Fluid;
+				float amount = comp.FluidAmount;
+				if (fluid == null || amount <= 0f)
+				{
+					continue;
+				}
+				List<Building> gatherers = CumBalance.GatherersFor(pawn, fluid);
+				if (gatherers.Count > 0)
+				{
+					CumBalance.SpawnInGatherers(fluid, amount, gatherers, randomRound: false);
+				}
+				else if (CumBalance.Settings.cbOnaholeBed)
+				{
+					CumBalance.TryExtraSinks(pawn, props!.partner, fluid, amount);
+				}
+			}
+			return false;
+		}
+	}
+
+	/// <summary>
+	/// FIX 2, PATCH ON CUMPILATION (JobDriver_OverflowingCumflation.SpawnFilth, private): a pawn over 1.0 cumflation
+	/// sprays the excess out. Upstream drops one floor filth per 0.075 severity, about 1/15 of what leaking the same
+	/// severity gives, and nothing catches it. Here the spray is worth what leaking it would be (Cumpilation's
+	/// HediffComp_LeakCum rate, with its leak multiplier setting) and goes into the pawn's onahole bed collector,
+	/// else into buckets in range. With neither, or what they could not take, upstream sprays as before.
+	/// Remove when Cumpilation collects overflow.
+	/// </summary>
+	[HarmonyPatchCategory(CumBalance.CategoryOverflow)]
+	[HarmonyPatch(typeof(JobDriver_OverflowingCumflation), "SpawnFilth")]
+	internal static class Patch_JobDriver_OverflowingCumflation_SpawnFilth
+	{
+		/// <summary>Severity upstream removes per spray (hard-coded in its toil, next to the SpawnFilth call).</summary>
+		private const float SeverityPerSpray = 0.075f;
+
+		private static bool Prefix(JobDriver_OverflowingCumflation __instance)
+		{
+			if (!CumBalance.Settings.cbOverflowCapture)
+			{
+				return true;
+			}
+			Pawn pawn = __instance.pawn;
+			if (pawn?.Map == null)
+			{
+				return true;
+			}
+			Hediff hediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
+			List<FluidSource>? sources = hediff.TryGetComp<HediffComp_SourceStorage>()?.sources;
+			SexFluidDef? fluid = sources != null && sources.TryRandomElementByWeight(s => s.amount, out FluidSource source)
+				? source.fluid
+				: Cumpilation.DefOfs.Cum;
+			if (fluid == null)
+			{
+				return true;
+			}
+
+			float leakMult = hediff.def.CompProps<HediffCompProperties_LeakCum>()?.leakMult ?? 1f;
+			float fluidAmount = CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid) * SeverityPerSpray
+				* leakMult * Cumpilation.Leaking.Settings.LeakMult;
+			if (fluidAmount <= 0f)
+			{
+				return true;
+			}
+
+			float left = CumBalance.TryExtraSinks(pawn, null, fluid, fluidAmount);
+			if (left > 0f)
+			{
+				List<Building> gatherers = CumBalance.GatherersFor(pawn, fluid);
+				if (gatherers.Count > 0)
+				{
+					CumBalance.SpawnInGatherers(fluid, left, gatherers, randomRound: true);
+					left = 0f;
+				}
+			}
+			// Anything not caught is sprayed by upstream, as before.
+			return left > 0.01f;
+		}
+	}
+
+	/// <summary>
+	/// FIX 5, PATCH ON CUMPILATION (FluidUtility.IsSexWithFluidFlyingAround): mutual masturbation counts as cum
+	/// flying around, like handjobs and solo masturbation, so buckets catch it (and bukkake applies). Upstream's
+	/// list leaves it out, so that cum went nowhere.
+	/// Remove when Cumpilation adds it.
+	/// </summary>
+	[HarmonyPatchCategory(CumBalance.CategoryMutualMasturbation)]
+	[HarmonyPatch(typeof(FluidUtility), nameof(FluidUtility.IsSexWithFluidFlyingAround))]
+	internal static class Patch_FluidUtility_IsSexWithFluidFlyingAround
+	{
+		private static void Postfix(SexProps props, ref bool __result)
+		{
+			if (!__result && CumBalance.Settings.cbMutualMasturbation && props?.sexType == xxx.rjwSextype.MutualMasturbation)
+			{
+				__result = true;
+			}
+		}
+	}
+}

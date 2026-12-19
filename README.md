@@ -174,6 +174,13 @@ A pawn with very much fluid reaches multiplier 100 after about 7 fluid increase 
 time, one with accelerated biosculpting): about **80 cum per orgasm**, or **160** once evergrowth has grown the penis
 to maximum size. Evergrowth alone gets there in about 40 days. Pod cycles keep going past that; evergrowth doesn't.
 
+**Bucket range:** a bucket catches cum from sex within 3 cells (basic) or 4 cells (advanced) in the same room,
+both cum that lands outside and the spill of pawns too full to hold more. Select a bucket to see the area; the
+advanced bucket also shows its 10-cell cleaning range in a second colour.
+
+**More buckets don't mean more cum:** one orgasm's cum is shared between all the buckets in range (see *Cum
+balance* below).
+
 **Checking the numbers:** open the info card of a penis (health tab, the **i** next to it). Genetic Mastery adds
 **Fluid multiplier (part)**, the part's own multiplier that all the boosts above stack on, and **Fluid multiplier
 (total)**, which also counts size, body size and age. A removed penis shows its part multiplier too.
@@ -199,6 +206,29 @@ Options → Mod settings → **Genetic Mastery**. Every slider shows its default
 | Implant: cum per complexity point | 10 (0 = free) |
 | Removal: cost as a share of the fabrication cost | 100% (0% = free) |
 | Cum tank size: biosculpter pod / growth vat | 5000 / 1000 |
+| Cum balance fixes (below) | all on |
+| Spill caught / cumflation over full before spilling | 75% / 0.25 |
+
+### Cum balance
+Genetic Mastery runs on cum, so it fixes flaws in other mods that made one way of collecting it pay many times more
+than the others, or almost nothing. Each fix patches another mod and can be turned off in the settings, for example
+once that mod fixes it:
+- **Full pawns spill the rest** (RJW, Cumpilation): a load inside someone fills them only up to what they can
+  hold (swallowed as food only as far as they are hungry, cumflation up to a little over full, cumstuffing up to
+  full); the rest spills, and 75% of it is caught by their onahole bed or a cum bucket in range. Before, everything
+  over those limits was lost, so huge loads gave less inside than on the tits. Over-full receivers also only stop
+  to spray for a moment now.
+- **Cum buckets share one orgasm** (Cumpilation): every bucket in range used to get the whole orgasm, so more
+  buckets meant more cum. Now it is made once and shared.
+- **Overflowing cumflation is collected** (Cumpilation): the excess a pawn sprays out over full cumflation was
+  worth a fraction of leaking it and landed on the floor. Now it is worth the same as leaking and goes into the
+  pawn's onahole bed collector or a cum bucket in range.
+- **Mutual masturbation fills cum buckets** (Cumpilation), like handjobs already did.
+- **Onahole bed collector** (RJW Onahole Extension): it also catches the cum of whoever is having sex with the
+  bound pawn, not only of a pawn standing next to the bed, and catches the whole orgasm when it is not inside
+  anyone and no cum bucket is in range.
+- **Living cumbucket gene** (RJW Genes): it now empties as it produces (a rounding bug kept it full for weeks) and
+  only fills from the partner who came.
 
 ## FAQ
 **My gene assembler has no Bills tab.** It was built before the mod was enabled. Rebuild it.

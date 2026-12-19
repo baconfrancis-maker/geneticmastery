@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!-- Optional integration with RJW Genes (cum balance fix 4, living cumbucket). Loaded only when
+	     vegapnk.rjw.genes is active (see LoadFolders.xml). The patched code is in rjw-genes' Cumpilation
+	     add-on, which it loads whenever Cumpilation (our hard dependency) is active. -->
+	<PropertyGroup>
+		<RootNamespace>GeneticMastery.RJWGenes</RootNamespace>
+		<AssemblyName>GeneticMastery.RJWGenes</AssemblyName>
+		<OutputPath>$(ModDir)$(GameVersion)\Mods\RJWGenes\Assemblies\</OutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- rjw-genes ships no 1.7 build yet; its 1.6 (net472) dlls are what the game loads on 1.7. -->
+		<Reference Include="RJW" HintPath="$(ModsDir)rjw\1.6\Assemblies\RJW.dll" Private="false" />
+		<Reference Include="Cumpilation" HintPath="$(ModsDir)cumpilation\1.6\Assemblies\Cumpilation.dll" Private="false" />
+		<Reference Include="Rjw-Genes" HintPath="$(ModsDir)rjw-genes\1.6\Assemblies\Rjw-Genes.dll" Private="false" />
+		<Reference Include="CumpilationPatcher" HintPath="$(ModsDir)rjw-genes\1.6\Mods\Cumpilation\Assemblies\CumpilationPatcher.dll" Private="false" />
+		<ProjectReference Include="..\GeneticMastery\GeneticMastery.csproj" Private="false" />
+	</ItemGroup>
+</Project>

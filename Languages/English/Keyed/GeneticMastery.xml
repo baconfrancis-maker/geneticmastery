@@ -84,6 +84,30 @@
   <GM_SettingVatTankCapacity>Growth vat cum tank size: {0}</GM_SettingVatTankCapacity>
   <GM_SettingVatTankCapacityDesc>How much cum each growth vat's tank holds. Its cum only feeds cum rushes.</GM_SettingVatTankCapacityDesc>
 
+  <GM_CatchRangeInspect>Catches cum from sex within {0} cells, in this room.</GM_CatchRangeInspect>
+  <GM_CleanRangeInspect>Cleans up cum within {0} cells.</GM_CleanRangeInspect>
+  <GM_CatchRangeDesc>Catches the cum of sex within {0} cells in the same room: cum that lands outside (handjobs, titjobs, masturbation) and the spill of pawns too full to hold more. Select it to see the area.</GM_CatchRangeDesc>
+  <GM_CleanRangeDesc>Also slowly cleans up cum within {0} cells (the outer area).</GM_CleanRangeDesc>
+
+  <GM_SettingsCumBalance>Cum balance (fixes to other mods)</GM_SettingsCumBalance>
+  <GM_SettingsCumBalanceDesc>These patch flaws in Cumpilation, RJW Onahole Extension and RJW Genes that make some ways of collecting cum give far too much or almost nothing. Turn one off if its mod fixes it.</GM_SettingsCumBalanceDesc>
+  <GM_SettingCbSpill>Full pawns spill the rest (RJW, Cumpilation)</GM_SettingCbSpill>
+  <GM_SettingCbSpillDesc>A load inside someone fills them up to what they can hold: swallowed as food (oral, only what they have room for), cumflation up to full plus the overflow allowance, and cumstuffing up to full. The rest spills, into their onahole bed, else a cum bucket in range, else the floor. Without this, everything beyond those limits is lost.</GM_SettingCbSpillDesc>
+  <GM_SettingSpillEfficiency>Spill caught: {0}</GM_SettingSpillEfficiency>
+  <GM_SettingSpillEfficiencyDesc>How much of a spill an onahole bed or cum bucket catches. The rest is lost.</GM_SettingSpillEfficiencyDesc>
+  <GM_SettingOverflowAllowance>Cumflation over full before spilling: {0}</GM_SettingOverflowAllowance>
+  <GM_SettingOverflowAllowanceDesc>How far over full (1.0) a load can cumflate a pawn before the rest spills. A pawn over full stops to spray the excess out (Cumpilation's overflow), about 4 sprays per 0.25. 0 = no overflow from sex at all.</GM_SettingOverflowAllowanceDesc>
+  <GM_SettingCbBucketSplit>Cum buckets share one orgasm (Cumpilation)</GM_SettingCbBucketSplit>
+  <GM_SettingCbBucketSplitDesc>Cumpilation gives every cum bucket in range the whole orgasm and rounds up per bucket, so more buckets make more cum. With this on, the cum is made once and shared between the buckets.</GM_SettingCbBucketSplitDesc>
+  <GM_SettingCbOverflow>Overflowing cumflation is collected (Cumpilation)</GM_SettingCbOverflow>
+  <GM_SettingCbOverflowDesc>A pawn over full cumflation sprays the excess on the floor at a fraction of its worth. With this on, it is worth what leaking it would be and goes into the pawn's onahole bed collector or a cum bucket in range, if there is one.</GM_SettingCbOverflowDesc>
+  <GM_SettingCbMutualMasturbation>Mutual masturbation fills cum buckets (Cumpilation)</GM_SettingCbMutualMasturbation>
+  <GM_SettingCbMutualMasturbationDesc>Cumpilation catches cum from handjobs and masturbation but not from mutual masturbation. With this on, it does.</GM_SettingCbMutualMasturbationDesc>
+  <GM_SettingCbOnaholeBed>Onahole bed collector catches cum properly (RJW Onahole Extension)</GM_SettingCbOnaholeBed>
+  <GM_SettingCbOnaholeBedDesc>The collector only caught cum from a pawn bound to the bed or standing next to it, so the user's cum often landed on the floor. With this on, it also catches the cum of whoever is having sex with the bound pawn, and catches the whole orgasm when it is not inside anyone and no cum bucket is in range.</GM_SettingCbOnaholeBedDesc>
+  <GM_SettingCbLivingCumbucket>Living cumbucket empties as it produces (RJW Genes)</GM_SettingCbLivingCumbucket>
+  <GM_SettingCbLivingCumbucketDesc>The living cumbucket gene almost never empties (a rounding bug), so a single fill produces cum for weeks; it is also filled twice per encounter. With this on, it empties at the gene's own rate and only fills from the partner who came.</GM_SettingCbLivingCumbucketDesc>
+
   <!-- Scenario parts -->
   <GM_ScenPart_StartingGoodwill>Other factions start with at most {0} goodwill toward you (pirates and other permanent enemies are unchanged).</GM_ScenPart_StartingGoodwill>
 </LanguageData>

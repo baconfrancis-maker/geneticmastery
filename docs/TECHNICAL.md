@@ -9,9 +9,13 @@ About/About.xml              mod metadata (packageId baconfrancis.geneticmastery
 LoadFolders.xml              1.7 only; optional integrations load via IfModActive
 1.7/                         always loaded: Defs/, Patches/, Assemblies/ (core DLL)
 1.7/Mods/RJWQuirks/          loaded only with rjw.quirks active (quirk integration DLL + patch)
+1.7/Mods/Onahole/            loaded only with rim.job.world.onahole.ext active (cum balance fix 3)
+1.7/Mods/RJWGenes/           loaded only with vegapnk.rjw.genes active (cum balance fix 4)
 Languages/English/Keyed/     all UI text (GM_* keys)
 Source/GeneticMastery/       core C# project
 Source/GeneticMastery.Quirks/  RJW Quirks integration project
+Source/GeneticMastery.Onahole/ RJW Onahole Extension integration project (cum balance)
+Source/GeneticMastery.RJWGenes/ RJW Genes integration project (cum balance)
 Source/Directory.Build.props shared 1.7 build settings
 Tools/ApiDump/               lists real 1.7 game API from metadata (types, members, signatures, private ones too)
 Tools/IconTool/              icon helpers: background removal/crop/resize (logo), make_mod_icon.py (ModIcon.png from the logo)
@@ -22,6 +26,8 @@ docs/                        DESIGN.md (decisions), TECHNICAL.md (this file)
 ```bash
 cd Source/GeneticMastery && dotnet build -c Release          # core
 cd Source/GeneticMastery.Quirks && dotnet build -c Release   # rjw-quirks integration
+cd Source/GeneticMastery.Onahole && dotnet build -c Release  # onahole extension integration
+cd Source/GeneticMastery.RJWGenes && dotnet build -c Release # rjw-genes integration
 ```
 Each project writes its DLL straight into the matching `1.7/.../Assemblies/` folder.
 If the game is somewhere else, add `-p:RimWorldDir=D:\path\to\RimWorld\`.
@@ -39,8 +45,12 @@ Builds are deterministic and path-mapped (`PathMap`), so no local paths end up i
   `PatchOperationFindMod` matches mod *names*, not packageIds.
 
 ## Harmony
-Core: `new Harmony("baconfrancis.geneticmastery").PatchAll()` in `HarmonyInit` (`Nutrition.cs`).
+Core: `new Harmony("baconfrancis.geneticmastery")` in `HarmonyInit` (`Nutrition.cs`): `PatchAllUncategorized()`, then
+each cum balance category one by one (see [Cum balance](#cum-balance-fixes-to-other-mods)).
 Quirks: `baconfrancis.geneticmastery.quirks` (`GeneticMastery.Quirks/HarmonyPatches.cs`).
+Onahole: `baconfrancis.geneticmastery.onahole`; RJW Genes: `baconfrancis.geneticmastery.rjwgenes` (cum balance only).
+
+The table lists patches on the game and RJW. Patches on other mods' code are listed under Cum balance.
 
 | Target | Kind | Why |
 |---|---|---|
@@ -185,11 +195,61 @@ removed and back when installed), so it travels on transplant, but RJW only show
 - Ideoligion preset `GM_GeneticMasters` (`MemeDefs/IdeoPresets_GM.xml`): only the meme; a scenario cannot force an
   ideoligion without code (`Scenario.GetFirstConfigPage` always adds `Page_ChooseIdeoPreset`).
 
+### Cum balance: fixes to other mods
+Flaws in other mods' cum collection that broke this mod's economy (one collection method paying many times more
+than the others). The rule: fix outright bugs, keep the other mods' design and numbers. Every patch:
+- has its own Harmony category, applied in a try/catch (`CumBalance.TryPatchCategory`), so a changed target only
+  logs a warning and turns that fix off;
+- has a settings toggle (`GMSettings.cb*`, section "Cum balance"), read live, so it can be turned off in game;
+- says in its doc comment what upstream does and when to remove it.
+
+To remove a fix once upstream has fixed it: delete its patch class, its category from `CumBalance.PatchAll` (or the
+integration's `HarmonyInit`), its `cb*` setting and its `GM_SettingCb*` keys, and its row below.
+
+| # | Category | Target (mod) | Kind | Upstream flaw | Ours | Remove when |
+|---|---|---|---|---|---|---|
+| 1 | `GM.CumBalance.BucketSplit` | `Cumpilation.Gathering.GatheringUtility.FillFluidGatherers` (Cumpilation) | prefix, replaces | every bucket in range makes items from the whole orgasm (split formula `amount / (n-1) + 1`, rounded up per bucket), so each extra bucket adds cum | items made once per orgasm per genital at upstream's rate and rounding, shared evenly; with no bucket, offered to `CumBalance.ExtraSinks` (fix 3) | Cumpilation makes items once per orgasm |
+| 2 | `GM.CumBalance.Overflow` | `Cumpilation.Cumflation.JobDriver_OverflowingCumflation.SpawnFilth` (Cumpilation, private) | prefix | over 1.0 cumflation, each 0.075 severity sprayed is one floor filth (about 1/15 of leaking it) and nothing catches it | worth `FluidAmountRequiredToCumflatePawn x 0.075 x leakMult x LeakMult` (the leak rate), into `ExtraSinks` (onahole bed), else buckets in range (random rounding); upstream sprays what is left | Cumpilation collects overflow |
+| 5 | `GM.CumBalance.MutualMasturbation` | `Cumpilation.Common.FluidUtility.IsSexWithFluidFlyingAround` (Cumpilation) | postfix | mutual masturbation is missing from the "cum flies around" list, so buckets never catch it | true for `MutualMasturbation` (also enables bukkake for it, as for handjobs) | Cumpilation lists it |
+| 6 | `GM.CumBalance.Spill` | `rjw.SexUtility.TransferFluids` (RJW) | prefix + finalizer | (ledger) | opens a per-orgasm ledger (fluid left per giving genital, same roles as Cumpilation's postfixes: `props.pawn` gives to `props.partner`, only for its cumflation/stuffing sex types and enabled systems); the finalizer, after every postfix, spills what is left (`CumSpill.Spill`) | Cumpilation spills excess |
+| 6 | `GM.CumBalance.Spill` | `rjw.SexUtility.IngestFluids` (RJW) | prefix + finalizer | oral feeds the whole load; the food need clamps the excess away (3000 fluid = 120 cum items = 2.4 nutrition) | feeds only what the food need has room for (`(MaxLevel - CurLevel) / (NutritionForEater(cum) x consumableFluidRatio)`, so cum digestion genes count), by scaling the part's `partFluidMultiplier` for the call and restoring it in the finalizer; takes that from the ledger | RJW caps feeding |
+| 6 | `GM.CumBalance.Spill` | `Cumpilation.Cumflation.CumflationUtility.CumflatePawn` (Cumpilation) | prefix, replaces | adds the whole load (clamped at 3.0, the rest vanishes), then the overflow job sprays down to 1.0 | upstream's checks and hooks, but fills only up to 1.0 + `overflowAllowance` (0.25: about 4 sprays); takes from the ledger | Cumpilation spills excess |
+| 6 | `GM.CumBalance.Spill` | `Cumpilation.Cumflation.StuffingUtility.StuffPawn` (Cumpilation) | prefix, replaces | adds up to 1.0 and shrinks other stuffing hediffs to fit; the rest vanishes | upstream's checks and hooks, fills only the room under `GetMaximumCombinedStuffingSeverity`; takes from the ledger | Cumpilation spills excess |
+| 3 | `GM.CumBalance.OnaholePartnerBed` | `RJW_Onahole.Patches.SexUtility_Patch.CumFilthGenerator_Prefix` (RJW Onahole Extension) | prefix | orgasm filth goes into a bed only if the pawn is bound to it or stands in or next to it | if that finds nothing but the sex partner (`JobDriver_Sex.Partner`) is bound to a bed with a collector, upstream's loop into that bed | the extension checks the partner's bed |
+| 3 | (no patch) | `OnaholeSink` in `CumBalance.ExtraSinks` | sink | (the bed only ever got RJW's filth amount, about fluid / 20) | takes fluid units, stores `fluid / FluidPerBedUnit` via `Building_OnaholeBed.TryStoreCum`; bed = pawn's, else partner's, else adjacent | (ours) |
+| 4a | `GM.CumBalance.LivingCumbucket` | `CumpilationPatcher.Patch_ProcessingCumbucket.PostFix` (RJW Genes' Cumpilation add-on, internal class, by name) | prefix, replaces | severity drops by `stacks / 50`, integer division, so 0 below 50 cum: it never empties; reservoir piles get the whole remainder each | same output (severity x 1.5, max 75 below severity 10) and rate (`stacks / 50f`), piles of at most a stack | rjw-genes divides by `50f` |
+| 4b | `GM.CumBalance.LivingCumbucket` | `CumpilationPatcher.Patch_LivingCumbucket_StackHediff.PostFix` (RJW Genes' Cumpilation add-on) | prefix, replaces | runs on each orgasm (it postfixes `SatisfyPersonal`) and fills a bucket from its partner on either pawn's orgasm | only the partner of the pawn who came, with that pawn's fluid, via upstream's `StackUpLivingCumbucket` | rjw-genes fills only from the pawn who came |
+
+Notes:
+- Fix 6, spill: order in one orgasm: swallowing (inside RJW's `TransferFluids` body), then Cumpilation's cumflation
+  and stuffing postfixes, then the spill. Spill = what is left x `spillEfficiency` (0.75), into the receiver's
+  onahole bed (`ExtraSinks`, receiver first), else buckets in range of the receiver (`SpawnInGatherers`, random
+  rounding, no cap), else floor filth (Cumpilation's fluid per filth, max 45, only if RJW makes cum filth). A load
+  that fits behaves as before. Called outside an open ledger (another mod calling `CumflatePawn`), the replaced
+  methods spill their own excess at once. The four patches share one category, applied all or nothing
+  (`TryPatchCategory` unpatches a half-applied category).
+- Fix 1 with an onahole: cum that flies around goes to buckets if any are in range, else to the onahole bed (full
+  fluid). Cum that goes inside someone (cumflation, stuffing) never goes to the bed; only RJW's spill filth does,
+  as before. So each orgasm's fluid is caught by one thing.
+- Fix 4a keeps upstream's 50 cum per severity. Filling is 100 fluid per severity per body size, so the gene pays
+  12.5x Cumpilation's 25 fluid per cum. That is upstream's design and left for tuning.
+
+### Cum bucket ranges (`CatchRange.cs`, `1.7/Patches/Cumpilation_GM_CatchRange.xml`)
+Cumpilation never shows where its buckets work. The patch adds `CompProperties_GMCatchRange` and
+`PlaceWorker_GMCatchRange` to `Cumpilation_CumBucket` and `Cumpilation_Advanced_Cum_Bucket`, and removes the
+advanced bucket's `specialDisplayRadius` (its cleaning range, a plain white ring).
+- Selected: the catch range (`FluidGatheringBuilding.range`: 3 basic, 4 advanced), clipped to the bucket's room,
+  in `CatchColor` (#8fd3e0); the cleaning range (`PassiveFluidGathererCompProperties.range`, 10) in `CleanColor`.
+  Cells are recomputed about once a second of game time.
+- Placing: the same radii as plain rings (no room yet).
+- Inspect pane lines, and a sentence added to the description of every def with `FluidGatheringBuilding`.
+
 ## Cum production in other mods (for balancing)
 How the mods this one builds on turn sex into cum items (read from their 1.6 sources):
 - RJW: fluid amount = 20 x part fluidMultiplier x body size x part size factor (x2 at max size) x
   `partFluidMultiplier` (random 0.75–1.25 at birth), lower past age 50.
-- Cumpilation gatherers: one `Cumpilation_Cum` per 25 fluid per orgasm, rounded up from .5.
+- Cumpilation gatherers: one `Cumpilation_Cum` per 25 fluid per orgasm, rounded up from .5 (per bucket upstream;
+  once per orgasm with cum balance fix 1).
 - rjw-genes: *much fluid* x3 and *very much fluid* x15 on `partFluidMultiplier`, once when added. *Evergrowth*: daily,
   +0.1 size up to max and x1.05 `partFluidMultiplier`, only while it is under 100.
 - Cumpilation: *lecithin* x1.5 for ~2 days; biosculpter *fluid increase* cycle x1.3 permanently per cycle, uncapped.

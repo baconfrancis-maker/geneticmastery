@@ -9,5 +9,7 @@
 	<ItemGroup>
 		<!-- RJW is a hard dependency. It ships no 1.7 build yet; its 1.6 (net472) dll is what the game loads on 1.7. -->
 		<Reference Include="RJW" HintPath="$(ModsDir)rjw\1.6\Assemblies\RJW.dll" Private="false" />
+		<!-- Cumpilation is a hard dependency too (cum balance fixes, CumBalance.cs). Same 1.6 (net472) situation as RJW. -->
+		<Reference Include="Cumpilation" HintPath="$(ModsDir)cumpilation\1.6\Assemblies\Cumpilation.dll" Private="false" />
 	</ItemGroup>
 </Project>

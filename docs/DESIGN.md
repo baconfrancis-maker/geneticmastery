@@ -153,3 +153,16 @@ Decided 2026-12-08:
   see what their producers make (author). We only show them: rjw-genes' fluid gene quirk on transplants is theirs to
   fix, and we stay out of it (author).
 - **Research (2026-12-08):** the meme grants no research. Gene fabrication needs the normal research (author's choice).
+
+- **Cum balance (2026-12-19):** collection in other mods was badly lopsided: a titjob next to several cum buckets
+  paid each bucket the whole orgasm, vaginal sex lost most of a big producer's load to the overflow spray, anal and
+  oral pay nothing, the onahole bed collector spilled, and the living cumbucket gene never emptied. The author's
+  rule: **fix outright flaws in other mods, keep their design decisions**, keep the fixes in this mod, say which
+  mod each one patches, and be ready to remove it when upstream fixes it. Step 1, done: the five flaws (bucket
+  split, overflow capture, mutual masturbation, onahole partner bed and whole-orgasm catch, living cumbucket drain
+  and double fill), each with a settings toggle (docs/TECHNICAL.md, "Cum balance"). Step 2 (2026-12-20): **fill to
+  capacity, spill the rest**, the same rule for every way in: oral swallows only what the food need has room for,
+  cumflation fills to 1.0 + 0.25 (a short overflow, which the author wanted to keep briefly), stuffing to 1.0; the
+  rest spills at **75%** into the receiver's onahole bed, else buckets in range, else the floor. **No cap** on what
+  buckets catch. Slow movement while cumflated stays (a gene counters it). Buckets show their catch and cleaning
+  ranges. Still open: deflate multipliers, the living cumbucket's 50 cum per severity, this mod's own costs.

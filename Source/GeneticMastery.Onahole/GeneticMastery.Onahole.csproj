@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!-- Optional integration with RJW Onahole Extension (cum balance fix 3). Loaded only when
+	     rim.job.world.onahole.ext is active (see LoadFolders.xml). -->
+	<PropertyGroup>
+		<RootNamespace>GeneticMastery.Onahole</RootNamespace>
+		<AssemblyName>GeneticMastery.Onahole</AssemblyName>
+		<OutputPath>$(ModDir)$(GameVersion)\Mods\Onahole\Assemblies\</OutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="RJW" HintPath="$(ModsDir)rjw\1.6\Assemblies\RJW.dll" Private="false" />
+		<Reference Include="RJW_Onahole" HintPath="$(ModsDir)rimjobworld-onahole-extension\Versions\1.7\Assemblies\RJW_Onahole.dll" Private="false" />
+		<ProjectReference Include="..\GeneticMastery\GeneticMastery.csproj" Private="false" />
+	</ItemGroup>
+</Project>

@@ -9,7 +9,10 @@ namespace GeneticMastery
 	{
 		static HarmonyInit()
 		{
-			new Harmony("baconfrancis.geneticmastery").PatchAll(typeof(HarmonyInit).Assembly);
+			var harmony = new Harmony("baconfrancis.geneticmastery");
+			harmony.PatchAllUncategorized(typeof(HarmonyInit).Assembly);
+			// Patches on other mods (cum balance) have categories and are applied one by one.
+			CumBalance.PatchAll(harmony);
 		}
 	}
 
