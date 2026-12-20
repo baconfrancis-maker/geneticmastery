@@ -25,7 +25,7 @@ Modders and the curious: see [docs/TECHNICAL.md](docs/TECHNICAL.md) for how it w
 | **Genetic Mastery meme** | A transhumanist-style meme built around perfecting the body through genes. |
 | **Gene fabrication** | The vanilla gene assembler gets a Bills tab: turn cum into a genepack holding **any single gene**. |
 | **Gene implant cycle** | An 8-hour biosculpter cycle that **adds** a genepack's genes to a pawn, keeping the genes they already have. |
-| **Gene removal cycle** | An 8-hour biosculpter cycle that removes one xenogene. |
+| **Gene removal cycle** | An 8-hour biosculpter cycle that removes one gene, xenogene or germline. |
 | **Xenogerm implant cycle** | Implant a xenogerm in the biosculpter pod: no surgeon, no coma. |
 | **Cum tank** | Every biosculpter pod and growth vat gets a tank that haulers keep filled with cum. |
 | **Cum rush** | Pay cum to speed up any biosculpter cycle, or to boost learning in a growth vat. |
@@ -129,8 +129,8 @@ The pod's speed rules apply: accelerated biosculpting halves it to 1 day, and bi
 shorten it further.
 
 ### 5. Remove a gene
-Select the pawn, right-click the pod and choose **Gene removal…**, then pick one of their xenogenes.
-Native genes (endogenes) can't be removed. It costs as much cum as fabricating that gene, from the tank.
+Select the pawn, right-click the pod and choose **Gene removal…**, then pick one of their genes:
+xenogenes and germline (native) genes are both listed, each marked. It costs as much cum as fabricating that gene, from the tank.
 
 ### Prisoners, slaves and downed pawns
 Select a pawn, right-click a **prisoner**, **slave**, **downed colonist** or **downed wild pawn** and pick

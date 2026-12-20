@@ -37,9 +37,11 @@
   <GM_EjectGenepackDesc>Take {0} out of the pod.</GM_EjectGenepackDesc>
   <GM_NoGeneChosen>use "Gene removal" in the pod's right-click menu to pick the gene</GM_NoGeneChosen>
   <GM_GeneRemovalOtherPawn>the chosen gene belongs to {PAWN_labelShort}</GM_GeneRemovalOtherPawn>
-  <GM_NoSuchXenogene>no longer has the xenogene {0}</GM_NoSuchXenogene>
-  <GM_NoXenogenes>has no xenogenes</GM_NoXenogenes>
-  <GM_GeneRemoved>{PAWN_labelShort} lost the xenogene {1}.</GM_GeneRemoved>
+  <GM_NoSuchGene>no longer has the gene {0}</GM_NoSuchGene>
+  <GM_NoGenes>has no genes</GM_NoGenes>
+  <GM_GeneKindXenogene>xenogene</GM_GeneKindXenogene>
+  <GM_GeneKindGermline>germline</GM_GeneKindGermline>
+  <GM_GeneRemoved>{PAWN_labelShort} lost the {2} gene {1}.</GM_GeneRemoved>
   <GM_ChosenGeneToRemove>Removing {0} from {PAWN_labelShort}.</GM_ChosenGeneToRemove>
   <!-- Right-click a prisoner, slave or downed pawn: put them in a biosculpter pod. {0} = cycle, {1} = reason -->
   <GM_BiosculptOption>Biosculpt: {0}</GM_BiosculptOption>
@@ -85,7 +87,7 @@
   <GM_SettingImplantCumPerPoint>Implant cum per complexity point: {0}</GM_SettingImplantCumPerPoint>
   <GM_SettingImplantCumPerPointDesc>A gene implant costs this much cum per point of the pawn's total complexity after the implant. 0 makes implants free.</GM_SettingImplantCumPerPointDesc>
   <GM_SettingRemovalCostFactor>Removal cost: {0} of the fabrication cost</GM_SettingRemovalCostFactor>
-  <GM_SettingRemovalCostFactorDesc>Removing a xenogene costs this share of what fabricating that gene costs. 0% makes removal free.</GM_SettingRemovalCostFactorDesc>
+  <GM_SettingRemovalCostFactorDesc>Removing a gene costs this share of what fabricating that gene costs. 0% makes removal free.</GM_SettingRemovalCostFactorDesc>
   <GM_SettingTankCapacity>Cum tank size: {0}</GM_SettingTankCapacity>
   <GM_SettingTankCapacityDesc>How much cum each biosculpter pod's tank holds. This caps the most expensive implant: with 10 cum per point, 5000 allows up to complexity 500.</GM_SettingTankCapacityDesc>
   <GM_SettingVatTankCapacity>Growth vat cum tank size: {0}</GM_SettingVatTankCapacity>

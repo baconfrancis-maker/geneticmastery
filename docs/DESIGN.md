@@ -110,8 +110,9 @@ Decided 2026-12-08:
     Costs 10 cum x the pawn's total complexity after the implant (all active genes, endogenes too; metabolism not
     counted; at least 10), so heavily modified pawns pay more (author, 2026-12-09; lowered from 100 after testing,
     then to 10 on 2026-12-15).
-  - *Gene removal:* removes one chosen xenogene (never endogenes). Costs as much cum as fabricating that gene
-    (decided 2026-12-09; was a flat 100). Paid from the cum tank.
+  - *Gene removal:* removes one chosen xenogene or germline gene (germline genes allowed from 2026-12-20, at the author's
+    request; before, never endogenes). Costs as much cum as fabricating that gene (decided 2026-12-09; was a flat 100).
+    Paid from the cum tank.
   - **Two steps (2026-12-09):** fabricate the genepack, then right-click the pod with the pawn and pick a genepack
     (from the ground or a gene bank) or a xenogene. The pawn fetches what is needed and climbs in.
   - **Cum tank (2026-12-09):** both cycles take their cum from a tank on the pod (the vanilla refuel mechanic:

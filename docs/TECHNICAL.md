@@ -140,7 +140,7 @@ Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Ge
   Nothing in vanilla reads it. `CompBiosculpterPod_GeneCycle.Tank` finds it by fuel filter, so another refuelable
   added by a different mod is left alone. Costs are checked against the tank in the reasons and paid in the
   `TryAcceptPawn` postfix.
-- Rules (shared base `CompBiosculpterPod_GeneCycle`): meme (setting), xenogenes only, implant blocked if total
+- Rules (shared base `CompBiosculpterPod_GeneCycle`): meme (setting), implants add xenogenes, removal takes a xenogene or an endogene (`germline` flag, saved as `gmRemoveGermline`, since a pawn can have one def in both lists), implant blocked if total
   metabolism would go under `GeneTuning.BiostatRange.min`. Implant cost = max(per point, total complexity after
   implant x per point); removal cost = fabrication cost x removal factor.
 - Cum rush (`CumRush.cs`): `CompCumRushBase` holds the shared part: `steps` (saved as `gmCumRushSteps`), one gizmo

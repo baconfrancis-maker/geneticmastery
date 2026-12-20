@@ -15,7 +15,7 @@ namespace GeneticMastery
 
 	/// <summary>
 	/// Shared rules for the gene cycles (docs/DESIGN.md section 3): only pawns whose ideoligion has the
-	/// Genetic Mastery meme may use them (or put someone else in), and they only touch xenogenes. They are started
+	/// Genetic Mastery meme may use them (or put someone else in). Implants add xenogenes; removal takes a xenogene or a germline gene. They are started
 	/// by right-clicking the pod with a pawn selected, or a prisoner/slave/downed pawn (FloatMenuOptionProvider_Biosculpt),
 	/// and picking a genepack, xenogerm or gene. Their cum comes from the pod's cum tank
 	/// (a vanilla CompRefuelable that haulers fill) and is taken when the pawn enters the pod.
@@ -581,11 +581,22 @@ namespace GeneticMastery
 		}
 	}
 
-	/// <summary>Removes one chosen xenogene. The tank pays as much cum as fabricating that gene.</summary>
+	/// <summary>
+	/// Removes one chosen gene, a xenogene or a germline gene (endogene). The tank pays as much cum as fabricating
+	/// that gene. <see cref="germline"/> says which list the gene is taken from, since a pawn can have the same gene
+	/// in both.
+	/// </summary>
 	public class CompBiosculpterPod_RemoveGeneCycle : CompBiosculpterPod_GeneCycle
 	{
 		public Pawn? target;
 		public GeneDef? gene;
+		public bool germline;
+
+		private static List<Gene> GenesOf(Pawn pawn, bool germline) =>
+			germline ? pawn.genes.Endogenes : pawn.genes.Xenogenes;
+
+		private static bool HasAnyGene(Pawn pawn) =>
+			pawn.genes != null && (pawn.genes.Xenogenes.Count > 0 || pawn.genes.Endogenes.Count > 0);
 
 		public override int? CumCostFor(Pawn pawn) => gene != null ? GeneFabrication.RemovalCost(gene) : null;
 
@@ -603,9 +614,9 @@ namespace GeneticMastery
 			{
 				return "GM_GeneRemovalOtherPawn".Translate(target.Named("PAWN"));
 			}
-			if (!biosculptee.genes.HasXenogene(gene))
+			if (!GenesOf(biosculptee, germline).Any(g => g.def == gene))
 			{
-				return "GM_NoSuchXenogene".Translate(gene.label);
+				return "GM_NoSuchGene".Translate(gene.label);
 			}
 			return null;
 		}
@@ -617,9 +628,9 @@ namespace GeneticMastery
 				yield break;
 			}
 			string? reason = PawnReason(selPawn) ?? PodReason(selPawn);
-			if (reason == null && selPawn.genes.Xenogenes.Count == 0)
+			if (reason == null && !HasAnyGene(selPawn))
 			{
-				reason = "GM_NoXenogenes".Translate();
+				reason = "GM_NoGenes".Translate();
 			}
 			if (reason != null)
 			{
@@ -633,59 +644,68 @@ namespace GeneticMastery
 		public override FloatMenuOption? ForcedOption(Pawn hauler, Pawn biosculptee)
 		{
 			string? reason = PawnReason(hauler, biosculptee);
-			if (reason == null && biosculptee.genes.Xenogenes.Count == 0)
+			if (reason == null && !HasAnyGene(biosculptee))
 			{
-				reason = "GM_NoXenogenes".Translate();
+				reason = "GM_NoGenes".Translate();
 			}
 			return ForcedChooserOption(hauler, biosculptee, reason, () => ChooseGene(hauler, biosculptee));
 		}
 
-		/// <summary>The biosculptee's xenogenes, priced.</summary>
+		/// <summary>The biosculptee's xenogenes, then their germline genes, priced and marked.</summary>
 		private void ChooseGene(Pawn hauler, Pawn biosculptee)
 		{
 			var options = new List<FloatMenuOption>();
-			foreach (Gene g in biosculptee.genes.Xenogenes)
+			foreach (bool fromGermline in new[] { false, true })
 			{
-				GeneDef def = g.def;
-				int cost = GeneFabrication.RemovalCost(def);
-				string label = def.LabelCap + " - " + "GM_FabricationCost".Translate(cost);
-				string? reason = TankReason(cost);
-				if (reason != null)
+				string kind = (fromGermline ? "GM_GeneKindGermline" : "GM_GeneKindXenogene").Translate();
+				foreach (Gene g in GenesOf(biosculptee, fromGermline))
 				{
-					options.Add(new FloatMenuOption(label + ": " + reason, null, def.Icon, def.IconColor) { Disabled = true });
-					continue;
+					GeneDef def = g.def;
+					int cost = GeneFabrication.RemovalCost(def);
+					string label = def.LabelCap + " (" + kind + ") - " + "GM_FabricationCost".Translate(cost);
+					string? reason = TankReason(cost);
+					if (reason != null)
+					{
+						options.Add(new FloatMenuOption(label + ": " + reason, null, def.Icon, def.IconColor) { Disabled = true });
+						continue;
+					}
+					options.Add(new FloatMenuOption(label, () => OrderRemoval(hauler, biosculptee, def, fromGermline), def.Icon, def.IconColor));
 				}
-				options.Add(new FloatMenuOption(label, () => OrderRemoval(hauler, biosculptee, def), def.Icon, def.IconColor));
 			}
 			Find.WindowStack.Add(new FloatMenu(options));
 		}
 
 		/// <summary>Sets the gene, then sends the biosculptee in (walking, or carried by the hauler).</summary>
-		private void OrderRemoval(Pawn hauler, Pawn biosculptee, GeneDef def)
+		private void OrderRemoval(Pawn hauler, Pawn biosculptee, GeneDef def, bool fromGermline)
 		{
 			target = biosculptee;
 			gene = def;
+			germline = fromGermline;
 			if (!TryOrderVanillaEnter(hauler, biosculptee))
 			{
 				target = null;
 				gene = null;
+				germline = false;
 			}
 		}
 
 		public override void CycleCompleted(Pawn occupant)
 		{
 			GeneDef? def = gene;
+			bool fromGermline = germline;
 			target = null;
 			gene = null;
+			germline = false;
 			if (def == null || occupant.genes == null)
 			{
 				return;
 			}
-			Gene? found = occupant.genes.Xenogenes.FirstOrDefault(g => g.def == def);
+			Gene? found = GenesOf(occupant, fromGermline).FirstOrDefault(g => g.def == def);
 			if (found != null)
 			{
 				occupant.genes.RemoveGene(found);
-				Messages.Message("GM_GeneRemoved".Translate(occupant.Named("PAWN"), def.label),
+				string kind = (fromGermline ? "GM_GeneKindGermline" : "GM_GeneKindXenogene").Translate();
+				Messages.Message("GM_GeneRemoved".Translate(occupant.Named("PAWN"), def.label, kind),
 					occupant, MessageTypeDefOf.PositiveEvent);
 			}
 		}
@@ -705,6 +725,7 @@ namespace GeneticMastery
 			base.PostExposeData();
 			Scribe_References.Look(ref target, "gmRemoveTarget");
 			Scribe_Defs.Look(ref gene, "gmRemoveGene");
+			Scribe_Values.Look(ref germline, "gmRemoveGermline");
 		}
 	}
 

@@ -24,7 +24,7 @@
         <compClass>GeneticMastery.CompBiosculpterPod_RemoveGeneCycle</compClass>
         <key>gm_removeXenogene</key>
         <label>gene removal</label>
-        <description>Remove one of the occupant's xenogenes. Takes as much cum as fabricating that gene from the pod's cum tank. Right-click the pod with a pawn selected and pick the gene: the pawn climbs in. A cum rush can speed the cycle up. Only for followers of Genetic Mastery. To put a prisoner, slave or downed pawn in, right-click them instead and pick Biosculpt.</description>
+        <description>Remove one of the occupant's genes, a xenogene or a germline gene. Takes as much cum as fabricating that gene from the pod's cum tank. Right-click the pod with a pawn selected and pick the gene: the pawn climbs in. A cum rush can speed the cycle up. Only for followers of Genetic Mastery. To put a prisoner, slave or downed pawn in, right-click them instead and pick Biosculpt.</description>
         <iconPath>Things/Building/Misc/GeneExtractor/GeneExtractor_south</iconPath>
         <durationDays>0.3333333</durationDays>
         <operatingColor>(0.96,0.95,0.88)</operatingColor>
