@@ -781,16 +781,25 @@ namespace GeneticMastery
 		}
 	}
 
-	/// <summary>Adds our features (gene cycles, cum tank, cum rush, how to start them) to the pod's description.</summary>
+	/// <summary>
+	/// Adds our features to the descriptions of the buildings we extend: the biosculpter pod (gene cycles, cum tank,
+	/// cum rush, how to start them) and the growth vat (cum tank, cum rush).
+	/// </summary>
 	[StaticConstructorOnStartup]
-	internal static class BiosculpterPodDescription
+	internal static class BuildingDescriptions
 	{
-		static BiosculpterPodDescription()
+		static BuildingDescriptions()
 		{
-			ThingDef? pod = DefDatabase<ThingDef>.GetNamedSilentFail("BiosculpterPod");
-			if (pod != null)
+			Append("BiosculpterPod", "GM_BiosculpterPodDesc");
+			Append("GrowthVat", "GM_GrowthVatDesc");
+		}
+
+		private static void Append(string defName, string key)
+		{
+			ThingDef? def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+			if (def != null)
 			{
-				pod.description = (pod.description ?? "") + "\n\n" + "GM_BiosculpterPodDesc".Translate();
+				def.description = (def.description ?? "") + "\n\n" + key.Translate();
 			}
 		}
 	}
