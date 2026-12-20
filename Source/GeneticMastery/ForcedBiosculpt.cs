@@ -9,9 +9,9 @@ using Verse.AI;
 namespace GeneticMastery
 {
 	/// <summary>
-	/// Right-click a prisoner, a slave, a downed colonist or a downed wild pawn with a pawn selected: one short
-	/// "Biosculpt: cycle" entry per cycle of the pod tuned to them, else of the nearest free pod. The selected pawn
-	/// carries them in with vanilla's carry job. Our gene cycles open their picker first ("Biosculpt: gene
+	/// Right-click a prisoner, a slave, a downed colonist or a downed wild pawn with a pawn selected: one "Biosculpt..."
+	/// entry, which opens a second menu with one entry per cycle of the pod tuned to them, else of the nearest free pod.
+	/// The selected pawn carries them in with vanilla's carry job. Our gene cycles open their picker first ("Gene
 	/// implant (genepack)..."): the selected pawn fetches the item, loads it, then carries the pawn in.
 	/// Replaces vanilla's FloatMenuOptionProvider_CarryToBiosculpterPod (switched off below), which took only
 	/// prisoners and downed colonists, gave long labels and stopped listing at the first cycle it could not start.
@@ -61,11 +61,18 @@ namespace GeneticMastery
 				yield return new FloatMenuOption("GM_BiosculptBlocked".Translate(reason), null, revalidateClickTarget: clickedPawn);
 				yield break;
 			}
-			foreach (CompBiosculpterPod_Cycle cycle in podComp.AvailableCycles)
+			// One entry that opens the cycles as a second menu, so the pawn's right-click menu stays short. The cycles are
+			// worked out when it is clicked, so their reasons are current.
+			yield return new FloatMenuOption("GM_BiosculptMenu".Translate(), () =>
 			{
-				FloatMenuOption? option = (cycle as CompBiosculpterPod_GeneCycle)?.ForcedOption(hauler, clickedPawn);
-				yield return option ?? CarryInOption(podComp, cycle, hauler, clickedPawn);
-			}
+				var options = new List<FloatMenuOption>();
+				foreach (CompBiosculpterPod_Cycle cycle in podComp.AvailableCycles)
+				{
+					FloatMenuOption? option = (cycle as CompBiosculpterPod_GeneCycle)?.ForcedOption(hauler, clickedPawn);
+					options.Add(option ?? CarryInOption(podComp, cycle, hauler, clickedPawn));
+				}
+				Find.WindowStack.Add(new FloatMenu(options));
+			}, revalidateClickTarget: clickedPawn);
 		}
 
 		/// <summary>"Biosculpt: cycle": the hauler carries the pawn in, or the entry is greyed out with the reason.</summary>
@@ -76,7 +83,7 @@ namespace GeneticMastery
 			{
 				return DisabledOption(cycle.Props.label, reason, takee);
 			}
-			return Option("GM_BiosculptOption".Translate(cycle.Props.label), () =>
+			return Option("GM_BiosculptOption".Translate(cycle.Props.label.CapitalizeFirst()), () =>
 			{
 				if (!pod.CanAcceptOnceCycleChosen(takee))
 				{
@@ -93,7 +100,7 @@ namespace GeneticMastery
 				new FloatMenuOption(label, action, revalidateClickTarget: takee), hauler, takee);
 
 		public static FloatMenuOption DisabledOption(string cycleLabel, string reason, Pawn takee) =>
-			new FloatMenuOption("GM_BiosculptOptionDisabled".Translate(cycleLabel, reason), null, revalidateClickTarget: takee);
+			new FloatMenuOption("GM_BiosculptOptionDisabled".Translate(cycleLabel.CapitalizeFirst(), reason), null, revalidateClickTarget: takee);
 	}
 
 	/// <summary>Vanilla's carry-to-pod entries are replaced by ours (<see cref="FloatMenuOptionProvider_Biosculpt"/>).</summary>

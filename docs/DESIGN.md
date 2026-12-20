@@ -132,12 +132,13 @@ Decided 2026-12-08:
     cycle once it has been rushed make the pod glow milky white, as if the occupant were bathing in cum (author).
   - **No complexity cap** for the pod: overdoing genes is part of the fun (author, 2026-12-09). Cost balances it.
   - **Putting others in (2026-12-20, author):** right-click a prisoner, a slave (rebellious ones too), a downed
-    colonist or a downed wild pawn with a pawn selected: "Biosculpt: cycle" for every cycle; the selected pawn
+    colonist or a downed wild pawn with a pawn selected: one "Biosculpt..." entry opens a second menu with every cycle (one entry per cycle
+    made the pawn's menu too long; changed 2026-12-20, author); the selected pawn
     carries them in. Colonists who aren't downed walk in themselves, as before. The pod is the one tuned to the
     pawn, else the nearest free one (vanilla's rule). The **meme counts for the carrier**, not the occupant
     (prisoners rarely share it). Prisoners, slaves and wild pawns get a bad memory on entering ("forced into a
     biosculpter pod", -5 mood, 6 days, stacks to 3 at half effect); downed colonists don't (it's care). Our gene
-    cycles open their picker first ("Biosculpt: gene implant (genepack)..."); the carrier fetches the item, loads
+    cycles open their picker first ("Gene implant (genepack)..."); the carrier fetches the item, loads
     it and carries the pawn in. Replaces vanilla's "Carry X to biosculpter (Y cycle)" entries, which were long and
     stopped at the first cycle they couldn't start. Menu labels shortened at the same time: the pod's own menu says
     "Gene implant (genepack)...", "Xenogerm implant...", "Gene removal...", and drops vanilla's duplicate

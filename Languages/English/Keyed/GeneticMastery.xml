@@ -43,10 +43,12 @@
   <GM_GeneKindGermline>germline</GM_GeneKindGermline>
   <GM_GeneRemoved>{PAWN_labelShort} lost the {2} gene {1}.</GM_GeneRemoved>
   <GM_ChosenGeneToRemove>Removing {0} from {PAWN_labelShort}.</GM_ChosenGeneToRemove>
-  <!-- Right-click a prisoner, slave or downed pawn: put them in a biosculpter pod. {0} = cycle, {1} = reason -->
-  <GM_BiosculptOption>Biosculpt: {0}</GM_BiosculptOption>
-  <GM_BiosculptChooseOption>Biosculpt: {0}...</GM_BiosculptChooseOption>
-  <GM_BiosculptOptionDisabled>Biosculpt: {0} ({1})</GM_BiosculptOptionDisabled>
+  <!-- Right-click a prisoner, slave or downed pawn: put them in a biosculpter pod. One "Biosculpt..." entry opens a
+       second menu with the cycles. {0} = cycle (capitalized), {1} = reason -->
+  <GM_BiosculptMenu>Biosculpt...</GM_BiosculptMenu>
+  <GM_BiosculptOption>{0}</GM_BiosculptOption>
+  <GM_BiosculptChooseOption>{0}...</GM_BiosculptChooseOption>
+  <GM_BiosculptOptionDisabled>{0} ({1})</GM_BiosculptOptionDisabled>
   <GM_BiosculptBlocked>Biosculpt ({0})</GM_BiosculptBlocked>
   <!-- Cum rush (pod and growth vat). Desc args: {0} cost, {1} cum in the tank, {2} current bonus %, {3} max bonus % -->
   <GM_RushPodLabel>Cum rush: +{0}% speed</GM_RushPodLabel>

@@ -134,7 +134,7 @@ xenogenes and germline (native) genes are both listed, each marked. It costs as 
 
 ### Prisoners, slaves and downed pawns
 Select a pawn, right-click a **prisoner**, **slave**, **downed colonist** or **downed wild pawn** and pick
-**Biosculpt: …**. Every pod cycle is listed (ones that can't start are greyed out with the reason). The selected pawn
+**Biosculpt...**, then the cycle. Every pod cycle is listed (ones that can't start are greyed out with the reason). The selected pawn
 carries them to the pod tuned to them, or else the nearest free pod. For the gene cycles you pick the genepack,
 xenogerm or gene first; the selected pawn fetches it, then carries the pawn in.
 - The pawn doing the carrying must follow the Genetic Mastery meme for the gene cycles; the one going in doesn't.

@@ -104,7 +104,7 @@ namespace GeneticMastery
 		protected FloatMenuOption ForcedChooserOption(Pawn hauler, Pawn biosculptee, string? reason, System.Action open) =>
 			reason != null
 				? FloatMenuOptionProvider_Biosculpt.DisabledOption(MenuLabel, reason, biosculptee)
-				: FloatMenuOptionProvider_Biosculpt.Option("GM_BiosculptChooseOption".Translate(MenuLabel), open, hauler, biosculptee);
+				: FloatMenuOptionProvider_Biosculpt.Option("GM_BiosculptChooseOption".Translate(MenuLabel.CapitalizeFirst()), open, hauler, biosculptee);
 
 		/// <summary>Why the pod can't take this pawn now for any cycle (vanilla's own reasons), or null.</summary>
 		protected string? PodReason(Pawn pawn)
