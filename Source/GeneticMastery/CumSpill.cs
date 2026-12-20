@@ -204,40 +204,65 @@ namespace GeneticMastery
 	/// nutrition). The swallowed share leaves the ledger; the rest goes on to stuffing and spill. Done by scaling the
 	/// part's fluid multiplier for the duration of the call, so RJW's own code (nutrition, thirst, ingestion doers)
 	/// runs unchanged on the smaller amount.
+	/// Also: RJW limits what the receiver gets to what the GIVER can pay, at baseNutritionCost nutrition per fluid
+	/// unit. Cum sets no cost, so it is RJW's default of 1 nutrition per mL: a giver with 0.8 food passes on 0.8 mL,
+	/// one cum item (0.02 nutrition) whatever the load. The cost is lowered for the call to at most
+	/// giver food / amount, which leaves the giver's payment exactly as before (min(amount x cost, food), at most
+	/// 15% of max) but no longer shrinks the swallowed amount.
 	/// </summary>
 	[HarmonyPatchCategory(CumSpill.Category)]
 	[HarmonyPatch(typeof(SexUtility), nameof(SexUtility.IngestFluids))]
 	internal static class Patch_SexUtility_IngestFluids_Swallow
 	{
-		private static void Prefix(Pawn receiver, ISexPartHediff fromPart, out float __state)
+		private static void Prefix(Pawn receiver, Pawn giver, ISexPartHediff fromPart, out (float multiplier, float cost) __state)
 		{
-			__state = -1f;
-			if (!CumSpill.Enabled || fromPart == null || !CumSpill.HasLedgerEntry(fromPart))
+			__state = (-1f, -1f);
+			if (!CumSpill.Enabled || fromPart == null)
 			{
 				return;
 			}
 			HediffComp_SexPart comp = fromPart.GetPartComp();
-			float? capacity = CumSpill.SwallowCapacity(receiver, comp.Fluid);
-			if (capacity == null)
+			SexFluidDef? fluid = comp.Fluid;
+			if (fluid == null)
 			{
 				return;
 			}
-			float available = CumSpill.Available(fromPart, out bool fromLedger);
-			float swallowed = Math.Min(available, capacity.Value);
-			CumSpill.Took(fromPart, fromLedger, available, swallowed, receiver, null!);
-			float full = comp.FluidAmount;
-			if (full > 0f && swallowed < full - 0.001f)
+			if (CumSpill.HasLedgerEntry(fromPart))
 			{
-				__state = comp.partFluidMultiplier;
-				comp.partFluidMultiplier *= swallowed / full;
+				float? capacity = CumSpill.SwallowCapacity(receiver, fluid);
+				if (capacity != null)
+				{
+					float available = CumSpill.Available(fromPart, out bool fromLedger);
+					float swallowed = Math.Min(available, capacity.Value);
+					CumSpill.Took(fromPart, fromLedger, available, swallowed, receiver, null!);
+					float full = comp.FluidAmount;
+					if (full > 0f && swallowed < full - 0.001f)
+					{
+						__state.multiplier = comp.partFluidMultiplier;
+						comp.partFluidMultiplier *= swallowed / full;
+					}
+				}
+			}
+			// The giver's payment must not cap what is swallowed (see above). Not for fluids with ingestion doers
+			// (Cumpilation's slug): they get the amount too, and their effects were tuned on the small one.
+			Need_Food? giverFood = giver?.needs?.food;
+			float amount = comp.FluidAmount;
+			if (giverFood != null && fluid.ingestionDoers.NullOrEmpty() && fluid.baseNutritionCost > 0f && amount > 0f && amount * fluid.baseNutritionCost > giverFood.CurLevel)
+			{
+				__state.cost = fluid.baseNutritionCost;
+				fluid.baseNutritionCost = giverFood.CurLevel / amount;
 			}
 		}
 
-		private static void Finalizer(ISexPartHediff fromPart, float __state)
+		private static void Finalizer(ISexPartHediff fromPart, (float multiplier, float cost) __state)
 		{
-			if (__state >= 0f)
+			if (__state.multiplier >= 0f)
 			{
-				fromPart.GetPartComp().partFluidMultiplier = __state;
+				fromPart.GetPartComp().partFluidMultiplier = __state.multiplier;
+			}
+			if (__state.cost >= 0f && fromPart.GetPartComp().Fluid is SexFluidDef fluid)
+			{
+				fluid.baseNutritionCost = __state.cost;
 			}
 		}
 	}

@@ -48,6 +48,7 @@ namespace GeneticMastery
 		public bool cbMutualMasturbation = true;
 		public bool cbSpill = true;
 		public bool cbFilthCap = true;
+		public bool cbFluidFactorRefresh = true;
 		public const int DefaultMaxCumFilth = 300;
 		public int maxCumFilth = DefaultMaxCumFilth;
 		public const float DefaultSpillEfficiency = 0.75f;
@@ -70,7 +71,7 @@ namespace GeneticMastery
 			removalCostFactor = DefaultRemovalCostFactor;
 			tankCapacity = DefaultTankCapacity;
 			vatTankCapacity = DefaultVatTankCapacity;
-			cbBucketSplit = cbOverflowCapture = cbOnaholeBed = cbLivingCumbucket = cbMutualMasturbation = cbSpill = cbFilthCap = true;
+			cbBucketSplit = cbOverflowCapture = cbOnaholeBed = cbLivingCumbucket = cbMutualMasturbation = cbSpill = cbFilthCap = cbFluidFactorRefresh = true;
 			maxCumFilth = DefaultMaxCumFilth;
 			spillEfficiency = DefaultSpillEfficiency;
 			overflowAllowance = DefaultOverflowAllowance;
@@ -99,6 +100,7 @@ namespace GeneticMastery
 			Scribe_Values.Look(ref cbMutualMasturbation, "cbMutualMasturbation", true);
 			Scribe_Values.Look(ref cbSpill, "cbSpill", true);
 			Scribe_Values.Look(ref cbFilthCap, "cbFilthCap", true);
+			Scribe_Values.Look(ref cbFluidFactorRefresh, "cbFluidFactorRefresh", true);
 			Scribe_Values.Look(ref maxCumFilth, "maxCumFilth", DefaultMaxCumFilth);
 			Scribe_Values.Look(ref spillEfficiency, "spillEfficiency", DefaultSpillEfficiency);
 			Scribe_Values.Look(ref overflowAllowance, "overflowAllowance", DefaultOverflowAllowance);
@@ -169,7 +171,7 @@ namespace GeneticMastery
 		public override void DoSettingsWindowContents(Rect inRect)
 		{
 			GMSettings s = Settings;
-			var view = new Rect(0f, 0f, inRect.width - 20f, 1260f);
+			var view = new Rect(0f, 0f, inRect.width - 20f, 1300f);
 			Widgets.BeginScrollView(inRect, ref scroll, view, true);
 			var list = new Listing_Standard();
 			list.Begin(view);
@@ -208,6 +210,7 @@ namespace GeneticMastery
 			Check(list, "GM_SettingCbBucketSplit", ref s.cbBucketSplit);
 			Check(list, "GM_SettingCbOverflow", ref s.cbOverflowCapture);
 			Check(list, "GM_SettingCbMutualMasturbation", ref s.cbMutualMasturbation);
+			Check(list, "GM_SettingCbFluidFactorRefresh", ref s.cbFluidFactorRefresh);
 			Check(list, "GM_SettingCbOnaholeBed", ref s.cbOnaholeBed);
 			Check(list, "GM_SettingCbLivingCumbucket", ref s.cbLivingCumbucket);
 

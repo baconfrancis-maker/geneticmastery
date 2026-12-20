@@ -231,6 +231,8 @@ once that mod fixes it:
   to spray for a moment now.
 - **Cum filth cap** (performance): no new cum filth appears on a map that already has 300 (adjustable), so heavy
   producers cannot bury the floor and slow the game. Filth already there still thickens and can be collected.
+- **Blue balls and drained update on orgasm** (Cumpilation): the cum amount used to change about 33 seconds after
+  an orgasm, so a quick second orgasm still got the full blue balls bonus. Now it changes at once.
 - **Cum buckets share one orgasm** (Cumpilation): every bucket in range used to get the whole orgasm, so more
   buckets meant more cum. Now it is made once and shared.
 - **Overflowing cumflation is collected** (Cumpilation): the excess a pawn sprays out over full cumflation was

@@ -26,6 +26,7 @@ namespace GeneticMastery
 		public const string CategoryOverflow = "GM.CumBalance.Overflow";
 		public const string CategoryMutualMasturbation = "GM.CumBalance.MutualMasturbation";
 		public const string CategoryFilthCap = "GM.CumBalance.FilthCap";
+		public const string CategoryFluidFactorRefresh = "GM.CumBalance.FluidFactorRefresh";
 
 		/// <summary>
 		/// A container other than a Cumpilation bucket that can take fluid (the onahole bed's collector).
@@ -210,7 +211,7 @@ namespace GeneticMastery
 		/// <summary>Applies each cum balance category on its own, so one broken target only loses that fix.</summary>
 		internal static void PatchAll(Harmony harmony)
 		{
-			foreach (string category in new[] { CategoryBucketSplit, CategoryOverflow, CategoryMutualMasturbation, CumSpill.Category, CategoryFilthCap })
+			foreach (string category in new[] { CategoryBucketSplit, CategoryOverflow, CategoryMutualMasturbation, CumSpill.Category, CategoryFilthCap, CategoryFluidFactorRefresh })
 			{
 				TryPatchCategory(harmony, typeof(CumBalance).Assembly, category);
 			}
