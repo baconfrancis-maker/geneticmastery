@@ -105,7 +105,7 @@
         <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
         <autoRefuelPercent>0.8</autoRefuelPercent>
         <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
-        <initialConfigurableTargetFuelLevel>300</initialConfigurableTargetFuelLevel>
+        <initialConfigurableTargetFuelLevel>500</initialConfigurableTargetFuelLevel>
         <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
         <initialAllowAutoRefuel>true</initialAllowAutoRefuel>
         <canEjectFuel>false</canEjectFuel>

@@ -215,7 +215,7 @@ namespace GeneticMastery
 		/// <summary>Applies each cum balance category on its own, so one broken target only loses that fix.</summary>
 		internal static void PatchAll(Harmony harmony)
 		{
-			foreach (string category in new[] { CategoryBucketSplit, CategoryOverflow, CategoryMutualMasturbation, CumSpill.Category, CategoryFilthCap, CategoryFluidFactorRefresh })
+			foreach (string category in new[] { CategoryBucketSplit, CategoryOverflow, CategoryMutualMasturbation, CumSpill.Category, CategoryFilthCap, CategoryFluidFactorRefresh, FluidReset.Category })
 			{
 				TryPatchCategory(harmony, typeof(CumBalance).Assembly, category);
 			}

@@ -212,6 +212,7 @@ namespace GeneticMastery
 		private static void Prefix(Pawn receiver, Pawn giver, ISexPartHediff fromPart, out (float multiplier, float cost) __state)
 		{
 			__state = (-1f, -1f);
+			OutputCap.suspended = false;
 			if (!CumSpill.Enabled || fromPart == null)
 			{
 				return;
@@ -234,7 +235,9 @@ namespace GeneticMastery
 					if (full > 0f && swallowed < full - 0.001f)
 					{
 						__state.multiplier = comp.partFluidMultiplier;
-						comp.partFluidMultiplier *= swallowed / full;
+						// From the uncapped amount, with the output cap off for the call: it would cut the swallowed share again.
+						comp.partFluidMultiplier *= swallowed / OutputCap.RawFluid(comp);
+						OutputCap.suspended = true;
 					}
 				}
 			}
@@ -251,6 +254,7 @@ namespace GeneticMastery
 
 		private static void Finalizer(ISexPartHediff fromPart, (float multiplier, float cost) __state)
 		{
+			OutputCap.suspended = false;
 			if (__state.multiplier >= 0f)
 			{
 				fromPart.GetPartComp().partFluidMultiplier = __state.multiplier;

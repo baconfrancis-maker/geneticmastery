@@ -30,6 +30,7 @@ Modders and the curious: see [docs/TECHNICAL.md](docs/TECHNICAL.md) for how it w
 | **Cum tank** | Haulers keep it filled. What it really stores is the DNA in the cum: 1 cum = 1 DNA. |
 | **DNA extraction** | Short on cum? Extract a prisoner's DNA into the tank. It kills them. |
 | **DNA rush** | Pay extra DNA to speed up a running cycle, or to boost the learning of a growing child. |
+| **Huge balls gene** | An adult carrier's balls swell day by day, until they make about 5 times as much cum. |
 | **Cum nutrition** | Cum is tasty food, two cum digestion genes and two matching artificial stomachs. |
 | **The Mad Scientist** | A Mechanitor-style scenario with everything this mod needs researched from the start. |
 | **Ideoligion preset** | *Genetic masters*: a preset built on the Genetic Mastery meme. |
@@ -88,7 +89,7 @@ to one pawn.
 
 ### 4. Fill the cum tank
 Everything the machine does is paid in **DNA**. The cum tank breaks cum down as it goes in and stores its DNA (up to 5000). The DNA is used up bit by bit while it works.
-- **Cum:** 1 cum = 1 DNA. Haulers fill the tank on their own up to the target level (default 300). While the
+- **Cum:** 1 cum = 1 DNA. Haulers fill the tank on their own up to the target level (default 500). While the
   machine is working they only bring more once it is below 80% of the target. Raise the target with
   the slider before a big job, or turn auto-refuel off.
 - **A prisoner:** see [DNA extraction](#dna-extraction).
@@ -104,7 +105,7 @@ The more genes a pawn has, the more DNA they need:
 | Gene implant | 10 per point of the pawn's **total complexity after the implant** |
 | Gene removal | as much as fabricating that gene costs in cum |
 | Biosculpting cycle | 10 per point of complexity, at least 50 |
-| Growing a child | 1 per point of complexity **per day**, at least 5 per day |
+| Growing a child | 10 per point of complexity **per day**, at least 50 per day |
 | Growing an embryo | twice that |
 | DNA rush | 100 each |
 
@@ -165,10 +166,13 @@ escaped to a new world with two mechanoids.
   **Psychopath** trait. The adulthood gives Intellectual, Shooting, Medical and Crafting, but disables hauling and
   mining: let the lifter haul. The Mechanitor start's forced Recluse trait is removed.
 - **Mechanoids:** a lifter and an agrihand.
-- **Research:** the Mechanitor start's (Microelectronics, Basic Mechtech, Batteries), plus **Xenogermination
-  and Gene Processor**. Archogenetics is left to research.
-- **Items:** the Mechanitor start's (900 steel, 100 plasteel, 55 components, 1000 silver, ...) plus **1000 cum**: enough for
-  the first genes, or 1000 DNA.
+- **Research:** Electricity, Batteries, Basic Mechtech and **Xenogermination**: enough for the gene assembler and the
+  gene sculpter. Unlike in the Mechanitor start, Microelectronics is left to research, and so are Gene Processor and
+  Archogenetics.
+- **Items:** the Mechanitor start's (900 steel, 100 plasteel, 55 components, 1000 silver, ...), plus a **genepack with the
+  *huge balls* gene** and **50 cum**: enough to implant it, on yourself or on your first test subject.
+- **Wreckage:** four pieces of your shuttle lie around the landing site. Deconstruct them for 150 steel each. After that
+  you need someone, or a tunneler, who can mine.
 - **A first test subject:** after one day, RJW's *wild nymph* walks in, manhunting. Down her and capture her.
 - **The world dislikes you:** every faction except permanent enemies starts at **−50 goodwill**. That is still neutral,
   so traders and quests come, but it takes little to turn a faction hostile. Gifts and quests win them back. Pirates
@@ -187,12 +191,16 @@ the same fluid output, so they stack:
 |---|---|---|
 | *Much fluid* / *very much fluid* gene (rjw-genes) | x3 / **x15** | applied once, when the gene is added |
 | *Evergrowth* gene (rjw-genes) | grows the penis to max size (x2) in ~5 days, then x1.05 fluid per day | stops boosting fluid at multiplier 100 (about 40 days with very much fluid) |
+| *Huge balls* gene (this mod) | **+0.5 to the multiplier per day**, up to x5 (about 8 days) | adults only; stays with the part, also after a transplant. Fluid genes multiply on top, in any order: with very much fluid it reaches **x75** |
 | *Fluid increase* cycle (Cumpilation; gene sculpter or biosculpter pod) | **x1.3 per cycle**, permanent | 2.25 days per cycle, no cap; accelerated biosculpting halves it |
 | *Lecithin* (Cumpilation, drug lab) | x1.5 for ~2 days | worth it only on a producer who orgasms often |
 
 A pawn with very much fluid reaches multiplier 100 after about 7 fluid increase cycles (roughly two weeks of pod
 time, one with accelerated biosculpting): about **80 cum per orgasm**, or **160** once evergrowth has grown the penis
 to maximum size. Evergrowth alone gets there in about 40 days. Pod cycles keep going past that; evergrowth doesn't.
+
+**The limit:** one penis makes **at most 1000 cum per orgasm**, whatever you combine and however rested the pawn is.
+That fills four buckets or onahole beds. You can change or remove the limit in the settings.
 
 **Bucket range:** a bucket catches cum from sex within 3 cells (basic) or 4 cells (advanced) in the same room,
 both cum that lands outside and the spill of pawns too full to hold more. Select a bucket to see the area; the
@@ -207,9 +215,10 @@ nobody catches ends up on the floor, as far as the filth cap allows, or is lost.
 (total)**, which also counts size, body size and age. A removed penis shows its part multiplier too.
 
 **Transplants:** the part multiplier belongs to the penis, so every boost moves with it to a new owner, including
-the fluid gene bonus. The donor's replacement penis doesn't get that bonus, and if the gene is removed later the
-division hits the replacement. Cumpilation's *fluid reset* cycle sets every part back to its base multiplier and
-doesn't reapply gene bonuses: remove the gene, reset, then implant the gene again.
+the fluid gene bonus. A new penis doesn't get the bonus of fluid genes the pawn already has. To fix that, run
+Cumpilation's ***fluid reset*** cycle after the transplant: it sets the new penis to x1 and applies the pawn's fluid genes
+again. Huge balls and evergrowth then grow it from there, day by day. The reset also wipes growth and fluid increase
+cycles from every other part, so do it before you start building up.
 
 ## Mod settings
 Options → Mod settings → **Genetic Mastery**. Every slider shows its default.
@@ -225,11 +234,13 @@ Options → Mod settings → **Genetic Mastery**. Every slider shows its default
 | DNA rush: most rushes per cycle or growing child | 8 (+200%) |
 | Implant and biosculpting: DNA per complexity point | 10 (0 = free implants) |
 | Biosculpting: least DNA per cycle | 50 |
-| Growth: DNA per complexity point per day | 1 (0 = free) |
+| Growth: DNA per complexity point per day | 10 (0 = free) |
 | DNA extraction: base / per trait / per complexity point | 100 / 25 / 10 |
 | Removal: cost as a share of the fabrication cost | 100% (0% = free) |
 | Cum tank size | 5000 |
+| Huge balls gene: growth per day / maximum | +0.5 / x5 |
 | Cum balance fixes (below) | all on |
+| Most cum per orgasm and penis | 1000 (0 = no limit) |
 | Most cum per bucket or onahole bed from one ejaculation | 250 (0 = no limit) |
 | Spill caught / cumflation over full before spilling | 75% / 0.25 |
 | Max cum filth per map | 300 |
@@ -249,6 +260,8 @@ once that mod fixes it:
   producers cannot bury the floor and slow the game. Filth already there still thickens and can be collected.
 - **Blue balls and drained update on orgasm** (Cumpilation): the cum amount used to change about 33 seconds after
   an orgasm, so a quick second orgasm still got the full blue balls bonus. Now it changes at once.
+- **Fluid reset keeps active genes** (Cumpilation, RJW Genes): the cycle used to wipe the bonus of fluid genes the pawn
+  still has, and of blue balls and lecithin. Now it applies them again, also on a transplanted penis.
 - **Cum buckets share one orgasm** (Cumpilation): every bucket in range used to get the whole orgasm, so more
   buckets meant more cum. Now it is made once and shared.
 - **Overflowing cumflation is collected** (Cumpilation): the excess a pawn sprays out over full cumflation was

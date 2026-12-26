@@ -17,6 +17,8 @@ namespace GeneticMastery.RJWGenes
 		static HarmonyInit()
 		{
 			var harmony = new Harmony("baconfrancis.geneticmastery.rjwgenes");
+			FluidReset.ReapplyGenes.Add(FluidGenes.Reapply);
+			Gene_RisingYield.FluidGeneFactors.Add(FluidGenes.Factor);
 			CumBalance.TryPatchCategory(harmony, typeof(HarmonyInit).Assembly, CategoryLivingCumbucket);
 		}
 	}

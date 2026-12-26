@@ -2,7 +2,7 @@
 <Defs>
 
   <!-- A variant of Biotech's Mechanitor start: same loadout, but with an agrihand in place of the constructoid
-       and every research the mod's machines need (gene sculpter, gene assembler and processor). -->
+       and the research for the gene sculpter and gene assembler, but no microelectronics. -->
   <ScenarioDef ParentName="ScenarioBase">
     <defName>GM_MadScientist</defName>
     <label>The Mad Scientist</label>
@@ -14,7 +14,7 @@
         <!-- Game start dialog -->
         <li Class="ScenPart_GameStartDialog">
           <def>GameStartDialog</def>
-          <text>The trial was a formality. They read your work back to you like a list of crimes: the vats, the gene splicing, the subjects. Inhumane, they called it. The tribunal named you an enemy of the people and sentenced you to rot.\n\nBut a god should not pay attention to mere mortals.\n\nYour mechanoids came for you on the third night. Now you've reached a sparsely-populated rimworld, beyond the reach of any court. You still remember everything. Here, the work continues.</text>
+          <text>The trial was a formality. They read your work back to you like a list of crimes: the vats, the gene splicing, the subjects. Inhumane, they called it. The tribunal named you an enemy of the people and sentenced you to rot.\n\nBut a god should not pay attention to mere mortals.\n\nYour mechanoids came for you on the third night. The shuttle you stole broke apart over a sparsely-populated rimworld, and its wreckage lies scattered around you. It is good steel, and no court will ever look for you here.\n\nYou saved one thing from your laboratory: a single genepack. Your finest work, the one the tribunal could not even read aloud without blushing: testicles that never stop swelling. With it, a few samples to bring it to life. It still needs a first test subject. Perhaps yourself.\n\nYou still remember everything. Here, the work continues.</text>
           <closeSound>GameStartSting</closeSound>
         </li>
 
@@ -39,11 +39,7 @@
           <method>DropPods</method>
         </li>
 
-        <!-- Starting research: the vanilla Mechanitor set -->
-        <li Class="ScenPart_StartingResearch">
-          <def>StartingResearch</def>
-          <project>MicroelectronicsBasics</project>
-        </li>
+        <!-- Starting research: the vanilla Mechanitor set, without microelectronics -->
         <li Class="ScenPart_StartingResearch">
           <def>StartingResearch</def>
           <project>BasicMechtech</project>
@@ -53,7 +49,7 @@
           <project>Batteries</project>
         </li>
 
-        <!-- Starting research: everything Genetic Mastery's machines need -->
+        <!-- Starting research: what the gene sculpter and gene assembler need -->
         <li Class="ScenPart_StartingResearch">
           <def>StartingResearch</def>
           <project>Electricity</project>
@@ -61,10 +57,6 @@
         <li Class="ScenPart_StartingResearch">
           <def>StartingResearch</def>
           <project>Xenogermination</project>
-        </li>
-        <li Class="ScenPart_StartingResearch">
-          <def>StartingResearch</def>
-          <project>GeneProcessor</project>
         </li>
 
         <!-- Starting mechs -->
@@ -116,11 +108,22 @@
           <count>5</count>
         </li>
 
-        <!-- Our addition: enough cum to start fabricating and implanting genes -->
+        <!-- Our addition: the stolen genepack, and just enough cum to implant it (10 DNA per complexity point) -->
+        <li Class="GeneticMastery.ScenPart_StartingGenepack">
+          <def>GM_StartingGenepack</def>
+          <gene>GM_RisingYield</gene>
+        </li>
         <li Class="ScenPart_StartingThing_Defined">
           <def>StartingThing_Defined</def>
           <thingDef>Cumpilation_Cum</thingDef>
-          <count>1000</count>
+          <count>50</count>
+        </li>
+
+        <!-- Our addition: the escape shuttle in pieces, 150 steel each. The scientist can't mine. -->
+        <li Class="ScenPart_ScatterThingsNearPlayerStart">
+          <def>ScatterThingsNearPlayerStart</def>
+          <thingDef>GM_ShuttleWreckage</thingDef>
+          <count>4</count>
         </li>
 
         <!-- Our addition: a first test subject. RJW's wild nymph walks in, manhunting, after exactly one day.

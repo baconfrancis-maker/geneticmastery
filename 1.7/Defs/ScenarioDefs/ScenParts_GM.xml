@@ -13,4 +13,14 @@
     <maxUses>1</maxUses>
   </ScenPartDef>
 
+  <!-- A genepack with one chosen gene among the starting things (GeneticMastery.ScenPart_StartingGenepack). -->
+  <ScenPartDef>
+    <defName>GM_StartingGenepack</defName>
+    <label>start with genepack</label>
+    <scenPartClass>GeneticMastery.ScenPart_StartingGenepack</scenPartClass>
+    <category>StartingItem</category>
+    <selectionWeight>0.3</selectionWeight>
+    <summaryPriority>400</summaryPriority>
+  </ScenPartDef>
+
 </Defs>

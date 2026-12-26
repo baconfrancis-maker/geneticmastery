@@ -61,7 +61,7 @@
   <GM_StatPartFluidMultiplier>Fluid multiplier (part)</GM_StatPartFluidMultiplier>
   <GM_StatPartFluidMultiplierDesc>This part's own fluid multiplier. It belongs to the part, so it moves with it when the part is transplanted.\n\nRolled at random (about x0.75 to x1.25) when the part is made, then multiplied by fluid increase biosculpter cycles, fluid genes (much fluid, very much fluid, evergrowth) and lecithin. Cumpilation's fluid reset cycle sets it back to the part type's base value.</GM_StatPartFluidMultiplierDesc>
   <GM_StatTotalFluidMultiplier>Fluid multiplier (total)</GM_StatTotalFluidMultiplier>
-  <GM_StatTotalFluidMultiplierDesc>The multiplier actually used for this part's fluid amount: the part's own multiplier, times the part type's base value, the part's size, and the owner's body size and age (lower past 50).</GM_StatTotalFluidMultiplierDesc>
+  <GM_StatTotalFluidMultiplierDesc>The multiplier actually used for this part's fluid amount: the part's own multiplier, times the part type's base value, the part's size, and the owner's body size and age (lower past 50). Lowered if the part would go over the most cum per orgasm (mod settings).</GM_StatTotalFluidMultiplierDesc>
   <!-- Mod settings -->
   <GM_SettingsFabrication>Gene fabrication (gene assembler)</GM_SettingsFabrication>
   <GM_SettingsCycles>Gene sculpter</GM_SettingsCycles>
@@ -105,8 +105,16 @@
   <GM_CatchRangeDesc>Catches the cum of sex within {0} cells in the same room: cum that lands outside (handjobs, titjobs, masturbation) and the spill of pawns too full to hold more. Select it to see the area.</GM_CatchRangeDesc>
   <GM_CleanRangeDesc>Also slowly cleans up cum within {0} cells (the outer area).</GM_CleanRangeDesc>
 
+  <GM_SettingsYield>Huge balls gene</GM_SettingsYield>
+  <GM_SettingYieldPerDay>Growth per day: {0}</GM_SettingYieldPerDay>
+  <GM_SettingYieldPerDayDesc>Added to the fluid multiplier of an adult carrier's penis every day. An average one starts at about x1.</GM_SettingYieldPerDayDesc>
+  <GM_SettingYieldMax>Grows up to: {0}</GM_SettingYieldMax>
+  <GM_SettingYieldMaxDesc>The gene stops at this fluid multiplier, not counting fluid genes (much fluid, very much fluid), which multiply on top. Parts that are already higher keep their value.</GM_SettingYieldMaxDesc>
+
   <GM_SettingsCumBalance>Cum balance (fixes to other mods)</GM_SettingsCumBalance>
   <GM_SettingsCumBalanceDesc>These patch flaws in Cumpilation, RJW Onahole Extension and RJW Genes that make some ways of collecting cum give far too much or almost nothing. Turn one off if its mod fixes it.</GM_SettingsCumBalanceDesc>
+  <GM_SettingMaxCumPerOrgasm>Most cum per orgasm: {0}</GM_SettingMaxCumPerOrgasm>
+  <GM_SettingMaxCumPerOrgasmDesc>One penis never makes more cum than this in a single orgasm, whatever genes, cycles and drugs are combined. The part's own fluid multiplier isn't changed, so a higher limit takes effect at once. 0 = no limit.</GM_SettingMaxCumPerOrgasmDesc>
   <GM_SettingMaxCumPerDevice>Most cum per device from one ejaculation: {0}</GM_SettingMaxCumPerDevice>
   <GM_SettingMaxCumPerDeviceDesc>One cum bucket or onahole bed catches at most this much cum from a single ejaculation. The rest goes to the next device in range, then to the floor. 0 = no limit.\n\nFor buckets this needs the "share one orgasm" fix below.</GM_SettingMaxCumPerDeviceDesc>
   <GM_SettingCbSpill>Full pawns spill the rest (RJW, Cumpilation)</GM_SettingCbSpill>
@@ -127,6 +135,8 @@
   <GM_SettingCbMutualMasturbationDesc>Cumpilation catches cum from handjobs and masturbation but not from mutual masturbation. With this on, it does.</GM_SettingCbMutualMasturbationDesc>
   <GM_SettingCbFluidFactorRefresh>Blue balls and drained update on orgasm (Cumpilation)</GM_SettingCbFluidFactorRefresh>
   <GM_SettingCbFluidFactorRefreshDesc>An orgasm empties blue balls (up to x4 cum) and adds to drained, but Cumpilation only applies that to the cum amount about 33 seconds later, so the next orgasm in that window still got the old amount. With this on, it changes right at the orgasm.</GM_SettingCbFluidFactorRefreshDesc>
+  <GM_SettingCbFluidReset>Fluid reset keeps active genes (Cumpilation, RJW Genes)</GM_SettingCbFluidReset>
+  <GM_SettingCbFluidResetDesc>The fluid reset cycle wipes everything from a part's fluid multiplier, including bonuses that are still active. With this on, it sets the part to x1 and then applies the pawn's fluid genes, blue balls, drained and lecithin again. Use it after a penis transplant to make the pawn's genes work on the new part.</GM_SettingCbFluidResetDesc>
   <GM_SettingCbOnaholeBed>Onahole bed collector catches cum properly (RJW Onahole Extension)</GM_SettingCbOnaholeBed>
   <GM_SettingCbOnaholeBedDesc>The collector only caught cum from a pawn bound to the bed or standing next to it, so the user's cum often landed on the floor. With this on, it also catches the cum of whoever is having sex with the bound pawn, and catches the whole orgasm when it is not inside anyone and no cum bucket is in range.</GM_SettingCbOnaholeBedDesc>
   <GM_SettingCbLivingCumbucket>Living cumbucket empties as it produces (RJW Genes)</GM_SettingCbLivingCumbucket>

@@ -22,10 +22,16 @@ namespace GeneticMastery
 		public const float DefaultRemovalCostFactor = 1f;
 		public const int DefaultTankCapacity = 5000;
 		public const int DefaultMinBodyCycleCost = 50;
-		public const float DefaultGrowthDnaPerPoint = 1f;
+		public const float DefaultGrowthDnaPerPoint = 10f;
 		public const int DefaultExtractionBase = 100;
 		public const int DefaultExtractionPerTrait = 25;
 		public const int DefaultExtractionPerPoint = 10;
+
+		// Huge balls gene (GM_RisingYield)
+		public const float DefaultYieldPerDay = 0.5f;
+		public const float DefaultYieldMax = 5f;
+		public float yieldPerDay = DefaultYieldPerDay;
+		public float yieldMax = DefaultYieldMax;
 
 		public int cumPerPoint = DefaultCumPerPoint;
 		public int minCumCost = DefaultMinCumCost;
@@ -54,10 +60,13 @@ namespace GeneticMastery
 		public bool cbSpill = true;
 		public bool cbFilthCap = true;
 		public bool cbFluidFactorRefresh = true;
+		public bool cbFluidReset = true;
 		public const int DefaultMaxCumFilth = 300;
 		public int maxCumFilth = DefaultMaxCumFilth;
 		public const int DefaultMaxCumPerDevice = 250;
 		public int maxCumPerDevice = DefaultMaxCumPerDevice;
+		public const int DefaultMaxCumPerOrgasm = 1000;
+		public int maxCumPerOrgasm = DefaultMaxCumPerOrgasm;
 		public const float DefaultSpillEfficiency = 0.75f;
 		public const float DefaultOverflowAllowance = 0.25f;
 		public float spillEfficiency = DefaultSpillEfficiency;
@@ -65,6 +74,8 @@ namespace GeneticMastery
 
 		public void Reset()
 		{
+			yieldPerDay = DefaultYieldPerDay;
+			yieldMax = DefaultYieldMax;
 			cumPerPoint = DefaultCumPerPoint;
 			minCumCost = DefaultMinCumCost;
 			architeMultiplier = DefaultArchiteMultiplier;
@@ -81,9 +92,10 @@ namespace GeneticMastery
 			extractionBase = DefaultExtractionBase;
 			extractionPerTrait = DefaultExtractionPerTrait;
 			extractionPerPoint = DefaultExtractionPerPoint;
-			cbBucketSplit = cbOverflowCapture = cbOnaholeBed = cbLivingCumbucket = cbMutualMasturbation = cbSpill = cbFilthCap = cbFluidFactorRefresh = true;
+			cbBucketSplit = cbOverflowCapture = cbOnaholeBed = cbLivingCumbucket = cbMutualMasturbation = cbSpill = cbFilthCap = cbFluidFactorRefresh = cbFluidReset = true;
 			maxCumFilth = DefaultMaxCumFilth;
 			maxCumPerDevice = DefaultMaxCumPerDevice;
+			maxCumPerOrgasm = DefaultMaxCumPerOrgasm;
 			spillEfficiency = DefaultSpillEfficiency;
 			overflowAllowance = DefaultOverflowAllowance;
 		}
@@ -91,6 +103,8 @@ namespace GeneticMastery
 		public override void ExposeData()
 		{
 			base.ExposeData();
+			Scribe_Values.Look(ref yieldPerDay, "yieldPerDay", DefaultYieldPerDay);
+			Scribe_Values.Look(ref yieldMax, "yieldMax", DefaultYieldMax);
 			Scribe_Values.Look(ref cumPerPoint, "cumPerPoint", DefaultCumPerPoint);
 			Scribe_Values.Look(ref minCumCost, "minCumCost", DefaultMinCumCost);
 			Scribe_Values.Look(ref architeMultiplier, "architeMultiplier", DefaultArchiteMultiplier);
@@ -115,8 +129,10 @@ namespace GeneticMastery
 			Scribe_Values.Look(ref cbSpill, "cbSpill", true);
 			Scribe_Values.Look(ref cbFilthCap, "cbFilthCap", true);
 			Scribe_Values.Look(ref cbFluidFactorRefresh, "cbFluidFactorRefresh", true);
+			Scribe_Values.Look(ref cbFluidReset, "cbFluidReset", true);
 			Scribe_Values.Look(ref maxCumFilth, "maxCumFilth", DefaultMaxCumFilth);
 			Scribe_Values.Look(ref maxCumPerDevice, "maxCumPerDevice", DefaultMaxCumPerDevice);
+			Scribe_Values.Look(ref maxCumPerOrgasm, "maxCumPerOrgasm", DefaultMaxCumPerOrgasm);
 			Scribe_Values.Look(ref spillEfficiency, "spillEfficiency", DefaultSpillEfficiency);
 			Scribe_Values.Look(ref overflowAllowance, "overflowAllowance", DefaultOverflowAllowance);
 		}
@@ -170,7 +186,7 @@ namespace GeneticMastery
 		public override void DoSettingsWindowContents(Rect inRect)
 		{
 			GMSettings s = Settings;
-			var view = new Rect(0f, 0f, inRect.width - 20f, 1450f);
+			var view = new Rect(0f, 0f, inRect.width - 20f, 1630f);
 			Widgets.BeginScrollView(inRect, ref scroll, view, true);
 			var list = new Listing_Standard();
 			list.Begin(view);
@@ -193,15 +209,21 @@ namespace GeneticMastery
 				GMSettings.DefaultRemovalCostFactor, "{0:P0}");
 			s.tankCapacity = IntSlider(list, "GM_SettingTankCapacity", s.tankCapacity, 500, 20000, 500, GMSettings.DefaultTankCapacity);
 			s.minBodyCycleCost = IntSlider(list, "GM_SettingMinBodyCycleCost", s.minBodyCycleCost, 0, 1000, 10, GMSettings.DefaultMinBodyCycleCost);
-			s.growthDnaPerPoint = FloatSlider(list, "GM_SettingGrowthDnaPerPoint", s.growthDnaPerPoint, 0f, 10f, 0.25f,
+			s.growthDnaPerPoint = FloatSlider(list, "GM_SettingGrowthDnaPerPoint", s.growthDnaPerPoint, 0f, 50f, 1f,
 				GMSettings.DefaultGrowthDnaPerPoint, "{0:0.##}");
 			s.extractionBase = IntSlider(list, "GM_SettingExtractionBase", s.extractionBase, 0, 1000, 10, GMSettings.DefaultExtractionBase);
 			s.extractionPerTrait = IntSlider(list, "GM_SettingExtractionPerTrait", s.extractionPerTrait, 0, 200, 5, GMSettings.DefaultExtractionPerTrait);
 			s.extractionPerPoint = IntSlider(list, "GM_SettingExtractionPerPoint", s.extractionPerPoint, 0, 100, 5, GMSettings.DefaultExtractionPerPoint);
 
 			list.Gap(12f);
+			Heading(list, "GM_SettingsYield");
+			s.yieldPerDay = FloatSlider(list, "GM_SettingYieldPerDay", s.yieldPerDay, 0f, 10f, 0.25f, GMSettings.DefaultYieldPerDay, "+{0:0.##}");
+			s.yieldMax = FloatSlider(list, "GM_SettingYieldMax", s.yieldMax, 1f, 100f, 1f, GMSettings.DefaultYieldMax, "x{0:0}");
+
+			list.Gap(12f);
 			Heading(list, "GM_SettingsCumBalance");
 			list.Label("GM_SettingsCumBalanceDesc".Translate(), -1f, (string?)null);
+			s.maxCumPerOrgasm = IntSlider(list, "GM_SettingMaxCumPerOrgasm", s.maxCumPerOrgasm, 0, 5000, 50, GMSettings.DefaultMaxCumPerOrgasm);
 			s.maxCumPerDevice = IntSlider(list, "GM_SettingMaxCumPerDevice", s.maxCumPerDevice, 0, 2000, 50, GMSettings.DefaultMaxCumPerDevice);
 			Check(list, "GM_SettingCbSpill", ref s.cbSpill);
 			s.spillEfficiency = FloatSlider(list, "GM_SettingSpillEfficiency", s.spillEfficiency, 0f, 1f, 0.05f,
@@ -214,6 +236,7 @@ namespace GeneticMastery
 			Check(list, "GM_SettingCbOverflow", ref s.cbOverflowCapture);
 			Check(list, "GM_SettingCbMutualMasturbation", ref s.cbMutualMasturbation);
 			Check(list, "GM_SettingCbFluidFactorRefresh", ref s.cbFluidFactorRefresh);
+			Check(list, "GM_SettingCbFluidReset", ref s.cbFluidReset);
 			Check(list, "GM_SettingCbOnaholeBed", ref s.cbOnaholeBed);
 			Check(list, "GM_SettingCbLivingCumbucket", ref s.cbLivingCumbucket);
 

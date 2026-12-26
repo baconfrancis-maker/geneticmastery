@@ -8,8 +8,13 @@
     <defName>GM_CumDigestion</defName>
     <label>cum digestion</label>
     <description>Carriers of this gene have a stomach adapted to cum. They get much more nutrition from it, digest ordinary food as well as anyone, and slowly absorb nutrition while cumstuffed.</description>
-    <!-- TODO art: placeholder icon (vanilla). -->
+    <!-- Vanilla icon, tinted milky white at startup (WhitenedIcon.cs). -->
     <iconPath>UI/Icons/Genes/Gene_RobustDigestion</iconPath>
+    <modExtensions>
+      <li Class="GeneticMastery.WhitenedIcon">
+        <strength>0.55</strength>
+      </li>
+    </modExtensions>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>1100</displayOrderInCategory>
     <statOffsets>
@@ -27,8 +32,13 @@
     <defName>GM_HyperCumDigestion</defName>
     <label>hyper cum digestion</label>
     <description>Carriers of this gene have a stomach built almost entirely around cum. It nourishes them enormously and keeps feeding them while they are cumstuffed, but ordinary food barely sustains them at all.</description>
-    <!-- TODO art: placeholder icon (vanilla). -->
+    <!-- Vanilla icon, tinted milky white at startup (WhitenedIcon.cs). -->
     <iconPath>UI/Icons/Genes/Gene_StrongStomach</iconPath>
+    <modExtensions>
+      <li Class="GeneticMastery.WhitenedIcon">
+        <strength>0.55</strength>
+      </li>
+    </modExtensions>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>1101</displayOrderInCategory>
     <statOffsets>
@@ -43,6 +53,21 @@
     </exclusionTags>
     <biostatCpx>2</biostatCpx>
     <biostatMet>0</biostatMet>
+  </GeneDef>
+
+  <!-- Our own take on a slowly growing fluid gene, so the mod doesn't depend on rjw-genes (RisingYield.cs).
+       First called "rising yield"; the defName stays for saves.
+       The Mad Scientist starts with it as a genepack. -->
+  <GeneDef>
+    <defName>GM_RisingYield</defName>
+    <label>huge balls</label>
+    <description>The testicles of an adult carrier swell a little every day, until they are huge, heavy and make about five times the normal amount of cum.\n\nThe growth is permanent: it stays if the gene is removed, and the testicles go along when the penis is transplanted. New ones start from their own size. Has no effect on carriers without a penis.</description>
+    <iconPath>UI/Icons/Genes/Gene_Fertile</iconPath>
+    <geneClass>GeneticMastery.Gene_RisingYield</geneClass>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>1102</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-1</biostatMet>
   </GeneDef>
 
 </Defs>

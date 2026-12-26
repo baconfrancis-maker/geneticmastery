@@ -185,8 +185,21 @@ settings window closes (`WriteSettings`).
   `FoodUtility.NutritionForEater`, stat cached 250 ticks) and `GM_StuffedNutritionPerHour` (fed by
   `HediffComp_StuffedNutrition`, patched onto Cumpilation's `Cumpilation_Cumstuffed` hediff).
 - Genes `GM_CumDigestion` (cum x2.5) and `GM_HyperCumDigestion` (cum x5, other food x0.2), mutually exclusive.
+  Their icons are the vanilla ones, tinted milky white at startup by the `WhitenedIcon` extension (`WhitenedIcon.cs`).
 - Stomachs `GM_CumDigestionStomach` (bionic) and `GM_CumslutStomach` (prosthetic), same effects as the genes.
 - `Cumpilation_Cum` preferability is set to `RawTasty`. Marked `incompatibleWith` the old `sugg.nutritious.cum`.
+
+### Huge balls gene (`RisingYield.cs`)
+`GM_RisingYield` (its first name, kept for saves), label "huge balls": once a day (`IsHashIntervalTick`), for adults, adds `yieldPerDay` to `partFluidMultiplier` of each penis up to
+`yieldMax`. Cumpilation's blue balls and drained multiply into the same field and divide out later (`lastMultiplier`), so the
+gene divides them out first and back in afterwards; the same for the pawn's active fluid genes (`FluidGeneFactors`, filled by
+the RJWGenes integration). Nothing is undone when the gene is removed.
+
+### Output cap (`OutputCap.cs`)
+Postfix on `HediffComp_SexPart.GetFluidMultiplier`, which `FluidAmount` and `FluidMultiplier` both go through. If a
+penis's raw fluid is over `maxCumPerOrgasm` x 25 (1000 cum, 0 = off), it is scaled down to that; each penis has its own cap.
+`partFluidMultiplier` is not touched. `CumSpill` suspends the cap while RJW feeds a swallowed share, which it
+sets by scaling the part and which is within the cap already.
 
 ### Fluid stats in the info card (`FluidStats.cs`)
 Read-only. RJW keeps `partFluidMultiplier` on the part (`HediffComp_SexPart`; copied to `CompThingBodyPart` when
@@ -209,6 +222,9 @@ removed and back when installed), so it travels on transplant, but RJW only show
 - Day-1 test subject: vanilla `ScenPart_CreateIncident` with RJW's `NymphVisitor` (`minDays` 1, no repeat). It calls
   `IncidentWorker.TryExecute`, which skips `CanFireNowSub`, so RJW's `NymphWild` setting doesn't block it; if the
   incident fails (no edge spawn point), the part gives up instead of retrying.
+- `ScenPart_StartingGenepack` (`GM_StartingGenepack`): a genepack with a chosen gene; vanilla's part makes a random one.
+- `GM_ShuttleWreckage`: vanilla's ship chunk graphics, 200 steel at 75% when deconstructed, placed with vanilla's
+  `ScatterThingsNearPlayerStart`.
 - Ideoligion preset `GM_GeneticMasters` (`MemeDefs/IdeoPresets_GM.xml`): only the meme; a scenario cannot force an
   ideoligion without code (`Scenario.GetFirstConfigPage` always adds `Page_ChooseIdeoPreset`).
 
@@ -239,6 +255,7 @@ integration's `HarmonyInit`), its `cb*` setting and its `GM_SettingCb*` keys, an
 | 4b | `GM.CumBalance.LivingCumbucket` | `CumpilationPatcher.Patch_LivingCumbucket_StackHediff.PostFix` (RJW Genes' Cumpilation add-on) | prefix, replaces | runs on each orgasm (it postfixes `SatisfyPersonal`) and fills a bucket from its partner on either pawn's orgasm | only the partner of the pawn who came, with that pawn's fluid, via upstream's `StackUpLivingCumbucket` | rjw-genes fills only from the pawn who came |
 | 7 | `GM.CumBalance.FilthCap` | `Verse.FilthMaker.TryMakeFilth(IntVec3, Map, ThingDef, IEnumerable<string>, bool, ref Filth, FilthSourceFlags)` (vanilla, private; every public overload ends here) | prefix | nothing limits cum filth: RJW (each orgasm), Cumpilation (leaks, overflow) and our spill keep adding it, and lots of filth slows cleaning and the advanced buckets' room scans | if `cbFilthCap` and the def is a sex fluid's filth (`SexFluidDef.filth`, `FluidGatheringDef.filth`) and the map already holds `maxCumFilth` (300) of them in total (`listerThings.ThingsOfDef`, O(1)), no new filth: returns false; thickening filth already on the cell is always allowed | (ours: a performance cap, keep it) |
 | 8 | `GM.CumBalance.FluidFactorRefresh` | `Cumpilation.Oscillation.Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs.Postfix` (Cumpilation, a postfix on `SatisfyPersonal`) | postfix | an orgasm changes blue balls (x1 to x4) and drained (x0.1 to x1) severity, but `HediffComp_ChangeFluidfactorBasedOnSeverity` applies it to `partFluidMultiplier` only every 2000 ticks, so for up to ~33 s the card is stale and further orgasms keep the old multiplier; its loop also divides a second part by the new value | right after upstream's orgasm postfix, for each such comp on the pawn: undo `lastMultiplier`, apply `CalculateOutput()` on every part, store it (upstream's own fields, via reflection); its timed update then changes nothing | Cumpilation updates on orgasm |
+| 10 | `GM.CumBalance.FluidReset` | `Cumpilation.Fluids.Comp_BiosculpterPod_ResetFluidAmountCycle.CycleCompleted` (Cumpilation) | postfix | sets `partFluidMultiplier` to the def's `fluidMultiplier`, which RJW multiplies in again, and wipes genes, blue balls, drained and lecithin that divide themselves out later | part to 1, then `FluidReset.ReapplyGenes` (RJWGenes integration: active `Gene_ChangeFluidAmount` and `Gene_ChangeFluidType`), then `lastMultiplier` and the drug multiplier on the parts they will divide | Cumpilation and rjw-genes reapply what is active |
 
 Notes:
 - Fix 6, spill: order in one orgasm: swallowing (inside RJW's `TransferFluids` body), then Cumpilation's cumflation

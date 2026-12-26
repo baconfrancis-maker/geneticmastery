@@ -53,7 +53,7 @@ The vanilla buildings are untouched again.
 - **One building**, biosculpter pod + growth vat, one job at a time. No biotuning, no nutrition.
 - **Unlock:** Xenogermination research, and the colony's primary ideoligion has the meme (same setting as the cycles).
 - **Price:** 180 steel, 5 components. A pod and a vat together cost 270 and 8; the author wanted less steel at the start.
-- **Cum tank** (named "DNA tank" at first; the author wanted the old name back): 1 cum = 1 DNA, 5000, default target 300. It holds DNA, not cum: nothing comes back out, and it is lost
+- **Cum tank** (named "DNA tank" at first; the author wanted the old name back): 1 cum = 1 DNA, 5000, default target 500 (author; was 300). It holds DNA, not cum: nothing comes back out, and it is lost
   with the building (author).
 - **Drain, not a payment up front:** the cost is fixed when the pawn enters and taken evenly over the cycle. The pawn
   can't start unless the tank covers it, and rushes can't touch what the running cycle still needs.
@@ -61,7 +61,7 @@ The vanilla buildings are untouched again.
   - implant: 10 x total complexity after the implant (the old price)
   - removal: the fabrication cost of that gene (the old price)
   - other biosculpting cycles: 10 x complexity, at least 50
-  - growth: complexity per day, counted as at least 5; embryos twice that. An empty tank means biostarvation, as in vanilla.
+  - growth: 10 x complexity per day, at least 50 (author, 2026-12-26; was 1 x and 5, too cheap); embryos twice that. An empty tank means biostarvation, as in vanilla.
 - **DNA extraction (author):** the way in for colonies without cum. A prisoner dies for 100 DNA + 25 per trait + 10 per
   complexity point. Prisoners only, adults only, confirmed first; colonists react as to organ harvesting.
 - **DNA rush:** the former cum rush, same numbers: 100 DNA, +25%, at most 8. Cycle speed, or learning for a growing child.
@@ -129,7 +129,8 @@ Decided 2026-12-08:
 
 - **2026-12-26: the gene sculpter (section 3) replaces the pod and vat integration.** The next three entries are history:
   their prices, rush numbers and picker flow carried over, the buildings, "putting others in", the xenogerm cycle and
-  the forced-biosculpting memory did not. The mad scientist scenario no longer starts with Biosculpting and Growth Vats.
+  the forced-biosculpting memory did not. The mad scientist scenario no longer starts with Biosculpting, Growth Vats, Gene Processor
+  or Microelectronics (author).
 
 - **Biosculpter gene cycles (step 4, decided 2026-12-08):** two cycles on the vanilla pod, 8 hours each
   (pod speed rules apply, so Biosculpting: Accelerated is faster). No research: only pawns whose ideoligion has the
@@ -188,10 +189,28 @@ Decided 2026-12-08:
 - **Public wording (2026-12-16, author):** the README keeps the growth section short and mechanical; the flavour
   text stays in game only.
 
+- **Mad Scientist start (2026-12-26, author):** 1000 cum was a strange thing to bring. Instead: a genepack with our own
+  gene *huge balls* and 50 cum to implant it, so the first job is using the gene sculpter. Own gene, because the author
+  didn't want to depend on rjw-genes: +0.5 fluid multiplier per day up to x5 (theirs: x1.05 per day up to x100), written to the part,
+  which avoids the transplant problem of their one-time fluid genes. Steel: the scientist can't mine, so four pieces of
+  shuttle wreckage give 150 each. A starting tunneler was rejected as too much; wanting one is the goal.
+
+- **Huge balls (2026-12-26, author):** first "rising yield", +1 a day up to x20. Renamed for the story: evergrowth is the
+  gene for the dick, ours the one for the balls (there is no such body part, so the effect is on the penis). Made weaker,
+  because it stacks with evergrowth. Its limit doesn't count rjw-genes' fluid genes, so it always adds its full x5 on top.
+- **Cum output (2026-12-26, author):** combining genes, cycles and drugs is meant to pay off: a very well combined producer
+  should make 400-1600 on genes alone, depending on rest. So the other mods' boosts stay as they are (no limit on fluid
+  increase, no higher prices for strong fluid genes), and only the result is capped: **1000 cum per orgasm and penis** (a setting),
+  the catch of three buckets and an onahole bed.
+
+- **Fluid reset after a transplant (2026-12-26, author):** the cycle now applies the pawn's fluid genes to the current penis
+  again, so a transplanted one (a demon penis, say) can be built up. Everything grown before is gone; that is the price.
+  This replaces our earlier choice to stay out of rjw-genes' transplant quirk.
+
 - **Mod settings (step 5, 2026-12-09):** sliders for fabrication cum per point (100), minimum cost (100), archite
   multiplier (x2), fabrication work (4000), meme requirement (on), cycle length (8 h), DNA per rush (100), most rushes (8), implant DNA per complexity
   point (10), removal cost as a share of the fabrication cost (100%), tank size (5000) and, since 2026-12-26, the
-  biosculpting minimum (50), growth (1 per point per day) and extraction (100 / 25 / 10). Defaults = the balance above.
+  biosculpting minimum (50), growth (10 per point per day) and extraction (100 / 25 / 10). Defaults = the balance above.
 - **Fluid stats (2026-12-15):** a sex part's info card shows its part and total fluid multipliers, so players can
   see what their producers make (author). We only show them: rjw-genes' fluid gene quirk on transplants is theirs to
   fix, and we stay out of it (author).
