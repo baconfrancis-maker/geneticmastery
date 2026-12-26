@@ -3,7 +3,7 @@
 
   <!-- The Mad Scientist's crashed shuttle: vanilla's ship chunk (graphics by path), but mostly steel instead of components.
        Only placed by the scenario. Deconstructing gives 3/4 of the cost: 150 steel each. -->
-  <ThingDef>
+  <ThingDef ParentName="BuildingBase">
     <defName>GM_ShuttleWreckage</defName>
     <label>shuttle wreckage</label>
     <description>A piece of the shuttle you escaped in. It won't fly again, but most of the hull is good steel. Deconstruct it to salvage the metal.</description>
