@@ -150,7 +150,7 @@ namespace GeneticMastery
 
 		/// <summary>
 		/// Spills <paramref name="fluidAmount"/> (fluid units) from the receiver at the spill efficiency: its onahole
-		/// bed, else cum buckets in range of it, else floor filth (RJW's cap of 45, and only if RJW makes cum filth).
+		/// bed, then cum buckets in range of it, then floor filth: each takes what the one before had no room for (RJW's cap of 45, and only if RJW makes cum filth).
 		/// </summary>
 		public static void Spill(Pawn receiver, Pawn giver, SexFluidDef fluid, float fluidAmount)
 		{
@@ -164,13 +164,8 @@ namespace GeneticMastery
 			{
 				return;
 			}
-			List<Building> gatherers = CumBalance.GatherersFor(receiver, fluid);
-			if (gatherers.Count > 0)
-			{
-				CumBalance.SpawnInGatherers(fluid, amount, gatherers, randomRound: true);
-				return;
-			}
-			if (fluid.filth == null || !RJWSettings.cum_filth)
+			amount = CumBalance.SpawnInGatherers(fluid, amount, CumBalance.GatherersFor(receiver, fluid), randomRound: true);
+			if (amount <= 0f || fluid.filth == null || !RJWSettings.cum_filth)
 			{
 				return;
 			}

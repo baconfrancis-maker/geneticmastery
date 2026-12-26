@@ -22,7 +22,7 @@ namespace GeneticMastery
 			return IsArchite(gene) ? (int)Math.Round(cost * S.architeMultiplier) : cost;
 		}
 
-		/// <summary>Removing a xenogene in the pod: the fabrication cost x the removal setting (default 100%).</summary>
+		/// <summary>Removing a gene in the gene sculpter, in DNA: the fabrication cost x the removal setting (default 100%).</summary>
 		public static int RemovalCost(GeneDef gene) => (int)Math.Round(CumCost(gene) * S.removalCostFactor);
 
 		public static int ArchiteCost(GeneDef gene) => Math.Max(0, gene.biostatArc);

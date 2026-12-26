@@ -3,8 +3,8 @@
 *"Humanity must evolve itself to perfection."*
 
 A RimJobWorld add-on for RimWorld **1.7**. It adds an ideoligion that treats the genome as something to be perfected,
-and the tools to do it: **grow any gene from cum**, then **add it to a pawn, or take one away, in the biosculpter
-pod**. Cum becomes a real resource, and pawns who live on it can be bred for it.
+and the tools to do it: **grow any gene from cum**, then **add it to a pawn, or take one away, in the gene
+sculpter**. Cum becomes a real resource, and pawns who live on it can be bred for it.
 
 - [What it adds](#what-it-adds)
 - [Requirements](#requirements)
@@ -24,17 +24,19 @@ Modders and the curious: see [docs/TECHNICAL.md](docs/TECHNICAL.md) for how it w
 |---|---|
 | **Genetic Mastery meme** | A transhumanist-style meme built around perfecting the body through genes. |
 | **Gene fabrication** | The vanilla gene assembler gets a Bills tab: turn cum into a genepack holding **any single gene**. |
-| **Gene implant cycle** | An 8-hour biosculpter cycle that **adds** a genepack's genes to a pawn, keeping the genes they already have. |
-| **Gene removal cycle** | An 8-hour biosculpter cycle that removes one gene, xenogene or germline. |
-| **Xenogerm implant cycle** | Implant a xenogerm in the biosculpter pod: no surgeon, no coma. |
-| **Cum tank** | Every biosculpter pod and growth vat gets a tank that haulers keep filled with cum. |
-| **Cum rush** | Pay cum to speed up any biosculpter cycle, or to boost learning in a growth vat. |
+| **Gene sculpter** | A new machine: biosculpter pod and growth vat in one. It needs no nutrition and binds to nobody; it runs on DNA. |
+| **Implant gene** | An 8-hour cycle that **adds** a genepack's genes to a pawn, keeping the genes they already have. |
+| **Remove gene** | An 8-hour cycle that removes one gene, xenogene or germline. |
+| **Cum tank** | Haulers keep it filled. What it really stores is the DNA in the cum: 1 cum = 1 DNA. |
+| **DNA extraction** | Short on cum? Extract a prisoner's DNA into the tank. It kills them. |
+| **DNA rush** | Pay extra DNA to speed up a running cycle, or to boost the learning of a growing child. |
 | **Cum nutrition** | Cum is tasty food, two cum digestion genes and two matching artificial stomachs. |
 | **The Mad Scientist** | A Mechanitor-style scenario with everything this mod needs researched from the start. |
 | **Ideoligion preset** | *Genetic masters*: a preset built on the Genetic Mastery meme. |
 | **RJW Quirks support** | With RJW Quirks active, the cum digestion genes grant the Cumslut quirk. |
 
-No new buildings: everything uses the vanilla gene assembler, biosculpter pod and growth vat, and vanilla graphics.
+The vanilla biosculpter pod and growth vat are left alone. The graphics are vanilla's, apart from the two
+small screens on the gene sculpter.
 
 ## Requirements
 - RimWorld 1.7 with **Ideology** and **Biotech**
@@ -58,11 +60,11 @@ Transhumanist or Flesh Purity, and it requires one of these precepts:
 - approved body modification
 - not minding nutrient paste
 
-Accelerated biosculpting is a good pick, because it speeds up every pod cycle.
+Accelerated biosculpting is a good pick, because it speeds up every gene sculpter cycle.
 
-The meme also unlocks transhumanist floors, the sleep accelerator and the neural supercharger, and gives a techist
-style. Only followers of the meme can use the gene cycles (you can turn this off in the settings). When a pawn puts
-someone else in the pod, the one doing it must follow the meme.
+The meme unlocks the gene sculpter, transhumanist floors, the sleep accelerator and the neural supercharger, and gives
+a techist style. Only followers of the meme can implant or remove genes and extract DNA (you can turn the meme
+requirement off in the settings).
 
 ### 2. Fabricate a gene
 1. Research **Xenogermination**. For archite genes you also need **Archogenetics**.
@@ -76,70 +78,76 @@ Archite genes cost double, plus their archite capsules.
 
 > Gene assemblers built **before** you enabled the mod don't get the Bills tab. Deconstruct and rebuild them.
 
-### 3. Fill the cum tank
-Every biosculpter pod now has a **cum tank** (up to 5000). Haulers fill it on their own up to the target level shown
-in the pod's info panel (default 300). Raise the target with the slider before big implants, turn auto-refuel off
-to stop it, or eject the cum to get it back.
+### 3. Build a gene sculpter
+Once **Xenogermination** is researched and your colony's primary ideoligion has the Genetic Mastery meme, the **gene
+sculpter** is in the Biotech build menu. It takes 180 steel and 5 components (Construction 4) and uses 200 W while
+working, 50 W idle.
 
-### 4. Implant a gene
-1. Make sure the pod has nutrition loaded and is empty.
-2. Select the pawn, right-click the pod and choose **Gene implant (genepack)…**
-3. Pick a genepack. Genepacks on the ground and in gene banks are listed with their cost for this pawn. Ones that
-   would add nothing, break the metabolism limit or cost more than the tank holds are greyed out with the reason.
-4. The pawn fetches the genepack (taking it out of the gene bank if needed), loads it and climbs in. Eight hours later
-   they have the new genes as xenogenes, and the genepack is used up.
+It does the work of a biosculpter pod **and** a growth vat, one job at a time. It never needs nutrition and never binds
+to one pawn.
 
-**Cost:** 10 cum per point of the pawn's **total complexity after the implant**, counting all their genes. The more
-a pawn has been modified, the more each new gene costs. Example: a pawn at complexity 12 implanting a
-3-complexity gene pays 150 cum.
+### 4. Fill the cum tank
+Everything the machine does is paid in **DNA**. The cum tank breaks cum down as it goes in and stores its DNA (up to 5000). The DNA is used up bit by bit while it works.
+- **Cum:** 1 cum = 1 DNA. Haulers fill the tank on their own up to the target level (default 300). While the
+  machine is working they only bring more once it is below 80% of the target. Raise the target with
+  the slider before a big job, or turn auto-refuel off.
+- **A prisoner:** see [DNA extraction](#dna-extraction).
 
-Unlike a xenogerm, an implant **adds** genes instead of replacing the pawn's xenogenes, so you can keep stacking.
-The vanilla metabolism limit (−5) still applies.
+While the machine is empty, its window shows how full the tank is, measured against the target level.
 
-**In a hurry?** While **any** biosculpter cycle runs (vanilla ones too, like age reversal or regeneration), the pod
-shows a **Cum rush** button. Each rush costs 100 cum from the pod's cum tank and makes the rest of the cycle **25%
-faster**, up to 8 rushes (+200%, three times as fast). The bonus stacks with the pod's own speed bonuses
-(accelerated biosculpting, biotuning, cleanliness) and lasts until the cycle ends. Without a rush the cycle simply takes
-its full time. The button only shows while your colony's primary ideoligion has the Genetic Mastery meme. A rushed
-cycle makes the pod glow milky white, like the gene cycles and Cumpilation's fluid increase.
+DNA can't be taken out again, and what is in the tank is **lost when the machine is deconstructed or destroyed**.
 
-### Growth vat: learning boost
-Every growth vat gets a tank (up to 1000) and a **Cum rush** button. Each rush costs 100 and adds **+25% learning**,
-up to 8 rushes:
+The more genes a pawn has, the more DNA they need:
+
+| What | DNA |
+|---|---|
+| Gene implant | 10 per point of the pawn's **total complexity after the implant** |
+| Gene removal | as much as fabricating that gene costs in cum |
+| Biosculpting cycle | 10 per point of complexity, at least 50 |
+| Growing a child | 1 per point of complexity **per day**, at least 5 per day |
+| Growing an embryo | twice that |
+| DNA rush | 100 each |
+
+Example: a pawn at complexity 12 implanting a 3-complexity gene pays 150 DNA.
+
+### 5. Sculpt a pawn
+Select the pawn and right-click the gene sculpter, or select the machine and use its **Gene sculpting...** button. The menu
+lists every cycle; the ones that can't start are greyed out with the reason.
+
+- **Implant gene:** pick a genepack from the ground or a gene bank. The pawn fetches it and climbs in. Eight
+  hours later they have its genes as xenogenes, and the genepack is used up. Unlike a xenogerm, an implant **adds** genes
+  instead of replacing them, so you can keep stacking. The vanilla metabolism limit (−5) still applies.
+- **Remove gene:** pick one of the pawn's genes. Xenogenes and germline (native) genes are both listed, each marked.
+- **Biosculpting:** every cycle of the vanilla pod, including those other mods add to it, such as Cumpilation's *fluid
+  increase*. Pawns who aren't adults only get the gene and healing cycles.
+
+Pawns walk in themselves; you can't put someone else in a cycle, except a prisoner for DNA extraction. To change a
+prisoner's genes, assemble a xenogerm and implant it with the vanilla surgery.
+
+### DNA rush
+While a cycle runs, each **DNA rush** costs 100 DNA and makes the rest of it **25% faster**, up to 8 rushes (+200%, three
+times as fast). It stacks with accelerated biosculpting and a clean room, and ends with the cycle. The DNA the running
+cycle still needs is set aside, so a rush can never starve it.
+
+### DNA extraction
+For a colony without enough cum. Select a colonist who follows the meme, right-click an adult **prisoner** and choose
+**Extract DNA**. The colonist carries them to the nearest free gene sculpter; eight hours later the prisoner is dead and
+the tank is fuller.
+- **Yield:** 100 DNA, +25 per trait and +10 per point of gene complexity. What doesn't fit in the tank is lost.
+- Colonists may be upset, as when a prisoner is killed for their organs.
+
+### Growing children and embryos
+The gene sculpter also works like a vanilla growth vat, with the same buttons, but on DNA instead of nutrition. If the
+tank runs dry the occupant gets biostarvation, so keep it filled.
+
+A **DNA rush** here costs 100 DNA and adds **+25% learning**, up to 8 rushes, for as long as the child stays inside:
 - faster vat learning (skill XP),
 - growth points, which vanilla vats don't give. **4 rushes = full birthday choices.**
 
-Growth speed is unchanged. The bonus lasts while the pawn stays in the vat.
+Growth speed is unchanged.
 
-**Backstories:** with 4+ rushes, a pawn who grows up in the vat gets the *DNA-simulated* childhood and adulthood
-backstories: +8 Social in total, and +8 Sex with RJW Sexperience.
-
-### Xenogerm implant (no surgeon needed)
-A vanilla xenogerm normally needs a surgery by another pawn, followed by a 1–3 day xenogermination coma. In the pod,
-a pawn can do it alone:
-1. Make sure a biosculpter pod has nutrition loaded and is empty.
-2. Select the pawn, right-click the xenogerm and choose **Implant … in a biosculpter pod**. (Or right-click the pod
-   and choose **Xenogerm implant…**)
-3. Confirm. Like the surgery, it **replaces** the pawn's xenotype and all their xenogenes, including ones added with
-   gene implants. The confirmation lists what is lost and the new metabolism.
-4. The pawn carries the xenogerm to the nearest free pod and climbs in. The cycle takes **2 days**, there's no coma
-   afterwards, and it costs nothing beyond the xenogerm.
-
-The pod's speed rules apply: accelerated biosculpting halves it to 1 day, and biotuning, a clean room and cum rushes
-shorten it further.
-
-### 5. Remove a gene
-Select the pawn, right-click the pod and choose **Gene removal…**, then pick one of their genes:
-xenogenes and germline (native) genes are both listed, each marked. It costs as much cum as fabricating that gene, from the tank.
-
-### Prisoners, slaves and downed pawns
-Select a pawn, right-click a **prisoner**, **slave**, **downed colonist** or **downed wild pawn** and pick
-**Biosculpt...**, then the cycle. Every pod cycle is listed (ones that can't start are greyed out with the reason). The selected pawn
-carries them to the pod tuned to them, or else the nearest free pod. For the gene cycles you pick the genepack,
-xenogerm or gene first; the selected pawn fetches it, then carries the pawn in.
-- The pawn doing the carrying must follow the Genetic Mastery meme for the gene cycles; the one going in doesn't.
-- Prisoners, slaves and wild pawns put in a pod get a bad memory: *forced into a biosculpter pod* (−5 mood, 6 days).
-- Colonists who aren't downed walk in themselves, from the pod's menu.
+**Backstories:** with 4+ rushes, a pawn who grows up in the machine gets the *DNA-simulated* childhood and adulthood
+backstories: +8 Social in total.
 
 ### Cum as food
 - Pawns treat cum as tasty raw food.
@@ -157,15 +165,17 @@ escaped to a new world with two mechanoids.
   **Psychopath** trait. The adulthood gives Intellectual, Shooting, Medical and Crafting, but disables hauling and
   mining: let the lifter haul. The Mechanitor start's forced Recluse trait is removed.
 - **Mechanoids:** a lifter and an agrihand.
-- **Research:** the Mechanitor start's (Microelectronics, Basic Mechtech, Batteries), plus **Biosculpting,
-  Xenogermination, Gene Processor and Growth Vats**. Archogenetics is left to research.
-- **Items:** the Mechanitor start's (900 steel, 100 plasteel, 55 components, 1000 silver, ...) plus **1000 cum**.
+- **Research:** the Mechanitor start's (Microelectronics, Basic Mechtech, Batteries), plus **Xenogermination
+  and Gene Processor**. Archogenetics is left to research.
+- **Items:** the Mechanitor start's (900 steel, 100 plasteel, 55 components, 1000 silver, ...) plus **1000 cum**: enough for
+  the first genes, or 1000 DNA.
 - **A first test subject:** after one day, RJW's *wild nymph* walks in, manhunting. Down her and capture her.
 - **The world dislikes you:** every faction except permanent enemies starts at **−50 goodwill**. That is still neutral,
   so traders and quests come, but it takes little to turn a faction hostile. Gifts and quests win them back. Pirates
   are unchanged.
 
-The genetic masters ideoligion preset suits the story, but any ideoligion works. The starting-goodwill rule is also
+The genetic masters ideoligion preset suits the story, but any ideoligion works. Without the Genetic Mastery meme you
+can't build the gene sculpter, unless you turn that rule off in the settings. The starting-goodwill rule is also
 available in the scenario editor for your own scenarios.
 
 ## Getting enough cum
@@ -177,7 +187,7 @@ the same fluid output, so they stack:
 |---|---|---|
 | *Much fluid* / *very much fluid* gene (rjw-genes) | x3 / **x15** | applied once, when the gene is added |
 | *Evergrowth* gene (rjw-genes) | grows the penis to max size (x2) in ~5 days, then x1.05 fluid per day | stops boosting fluid at multiplier 100 (about 40 days with very much fluid) |
-| *Fluid increase* biosculpter cycle (Cumpilation) | **x1.3 per cycle**, permanent | 2.25 days per cycle, no cap; accelerated biosculpting halves it |
+| *Fluid increase* cycle (Cumpilation; gene sculpter or biosculpter pod) | **x1.3 per cycle**, permanent | 2.25 days per cycle, no cap; accelerated biosculpting halves it |
 | *Lecithin* (Cumpilation, drug lab) | x1.5 for ~2 days | worth it only on a producer who orgasms often |
 
 A pawn with very much fluid reaches multiplier 100 after about 7 fluid increase cycles (roughly two weeks of pod
@@ -188,8 +198,9 @@ to maximum size. Evergrowth alone gets there in about 40 days. Pod cycles keep g
 both cum that lands outside and the spill of pawns too full to hold more. Select a bucket to see the area; the
 advanced bucket also shows its 10-cell cleaning range in a second colour.
 
-**More buckets don't mean more cum:** one orgasm's cum is shared between all the buckets in range (see *Cum
-balance* below).
+**How many buckets?** One orgasm's cum is shared between all the buckets in range, so extra buckets don't make more cum.
+But each bucket or onahole bed catches **at most 250 cum per ejaculation**, so really big producers need several. What
+nobody catches ends up on the floor, as far as the filth cap allows, or is lost.
 
 **Checking the numbers:** open the info card of a penis (health tab, the **i** next to it). Genetic Mastery adds
 **Fluid multiplier (part)**, the part's own multiplier that all the boosts above stack on, and **Fluid multiplier
@@ -208,15 +219,18 @@ Options → Mod settings → **Genetic Mastery**. Every slider shows its default
 | Fabrication: cum per point / minimum cost | 100 / 100 |
 | Fabrication: archite cum multiplier | x2 |
 | Fabrication: work amount | 4000 |
-| Gene cycles and cum rush need the meme | on |
+| Gene sculpter needs the meme | on |
 | Gene cycle length | 8 hours |
-| Xenogerm implant length | 2 days |
-| Cum rush: cum per rush (+25% each) | 100 (0 = free) |
-| Cum rush: most rushes per cycle or vat child | 8 (+200%) |
-| Implant: cum per complexity point | 10 (0 = free) |
+| DNA rush: DNA per rush (+25% each) | 100 (0 = free) |
+| DNA rush: most rushes per cycle or growing child | 8 (+200%) |
+| Implant and biosculpting: DNA per complexity point | 10 (0 = free implants) |
+| Biosculpting: least DNA per cycle | 50 |
+| Growth: DNA per complexity point per day | 1 (0 = free) |
+| DNA extraction: base / per trait / per complexity point | 100 / 25 / 10 |
 | Removal: cost as a share of the fabrication cost | 100% (0% = free) |
-| Cum tank size: biosculpter pod / growth vat | 5000 / 1000 |
+| Cum tank size | 5000 |
 | Cum balance fixes (below) | all on |
+| Most cum per bucket or onahole bed from one ejaculation | 250 (0 = no limit) |
 | Spill caught / cumflation over full before spilling | 75% / 0.25 |
 | Max cum filth per map | 300 |
 
@@ -229,6 +243,8 @@ once that mod fixes it:
   full); the rest spills, and 75% of it is caught by their onahole bed or a cum bucket in range. Before, everything
   over those limits was lost, so huge loads gave less inside than on the tits. Over-full receivers also only stop
   to spray for a moment now.
+- **Limit per device**: one cum bucket or onahole bed catches at most 250 cum (adjustable) from one ejaculation. The rest
+  flows over to the next device in range, then to the floor. Before, a single device took a load of any size.
 - **Cum filth cap** (performance): no new cum filth appears on a map that already has 300 (adjustable), so heavy
   producers cannot bury the floor and slow the game. Filth already there still thickens and can be collected.
 - **Blue balls and drained update on orgasm** (Cumpilation): the cum amount used to change about 33 seconds after
@@ -251,15 +267,17 @@ once that mod fixes it:
 **The pawn walked to the gene bank but nothing happened.** The genepack may have been moved or used meanwhile. Order
 it again.
 
-**The pawn loaded the genepack but didn't get in.** The genepack stays in the pod. Use the vanilla gene implant cycle
-option on the pod, or the **Eject genepack** button.
+**I can't find the gene sculpter in the build menu.** It needs Xenogermination research, and your colony's primary
+ideoligion must have the Genetic Mastery meme.
 
-**Why does the pod show a cum tank even for colonists who don't follow the meme?** The tank belongs to the pod.
-It sits unused unless someone runs a gene cycle.
+**The pawn loaded the genepack but didn't get in.** The genepack stays in the machine. Choose *Implant gene* again (it is
+listed as *already loaded*), or use the **Eject genepack** button.
 
-**Can I use it on an existing save?** Yes. Existing biosculpter pods get the tank and cycles, growth vats the tank
-and cum rush. Gene assemblers need
-rebuilding.
+**Can I use it on an existing save?** Yes. Gene assemblers need rebuilding.
+
+**I'm updating from a version that used the biosculpter pod and growth vat.** Before you update, let running gene cycles
+finish, eject loaded genepacks and xenogerms, and eject the cum from pod and vat tanks: whatever is still inside is lost.
+Pawns still in one of the old cycles are let out when the save loads.
 
 ## Credits and license
 - **Nutritious Cum** by **sugg** (https://gitgud.io/nazeeeem/nutritious-cum): the cum digestion genes, the stomachs

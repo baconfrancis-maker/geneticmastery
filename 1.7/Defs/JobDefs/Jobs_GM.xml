@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Fetch a genepack (from the ground or a gene bank), load it into a biosculpter pod and start the gene implant cycle. -->
+  <!-- Fetch a genepack (from the ground or a gene bank), load it into a gene sculpter and start the gene implant cycle. -->
   <JobDef>
     <defName>GM_ImplantGenepack</defName>
     <driverClass>GeneticMastery.JobDriver_ImplantGenepack</driverClass>
     <reportString>fetching TargetA for gene implant.</reportString>
-    <casualInterruptible>false</casualInterruptible>
-  </JobDef>
-
-  <!-- The same, with a xenogerm (from the ground) for the xenogerm implant cycle. -->
-  <JobDef>
-    <defName>GM_ImplantXenogerm</defName>
-    <driverClass>GeneticMastery.JobDriver_ImplantGenepack</driverClass>
-    <reportString>fetching TargetA for xenogerm implant.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
 

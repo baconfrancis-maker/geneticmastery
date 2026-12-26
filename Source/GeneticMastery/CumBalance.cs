@@ -8,6 +8,7 @@ using Cumpilation.Leaking;
 using HarmonyLib;
 using rjw;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace GeneticMastery
@@ -128,12 +129,13 @@ namespace GeneticMastery
 		/// instead, so every extra bucket added cum.
 		/// <paramref name="randomRound"/>: round at random (fair on average, for many small amounts such as the
 		/// overflow); otherwise round like upstream (up when the def says roundUp), but only once per orgasm.
+		/// Returns the fluid that no bucket had room for (DeviceCap).
 		/// </summary>
-		public static void SpawnInGatherers(SexFluidDef fluid, float fluidAmount, IList<Building> gatherers, bool randomRound)
+		public static float SpawnInGatherers(SexFluidDef fluid, float fluidAmount, IList<Building> gatherers, bool randomRound)
 		{
 			if (fluid == null || fluidAmount <= 0f || gatherers.Count == 0)
 			{
-				return;
+				return fluidAmount;
 			}
 			FluidGatheringDef? gatheringDef = GatheringUtility.LookupFluidGatheringDef(fluid);
 			ThingDef? thingDef;
@@ -150,7 +152,7 @@ namespace GeneticMastery
 			}
 			else
 			{
-				return;
+				return fluidAmount;
 			}
 
 			int count;
@@ -172,17 +174,19 @@ namespace GeneticMastery
 			}
 			if (count <= 0)
 			{
-				return;
+				return 0f;
 			}
 
-			// Even shares; the remainder goes to buckets starting at a random one, so no bucket is favoured.
-			int n = gatherers.Count;
-			int share = count / n, extra = count % n, start = Rand.Range(0, n);
-			for (int i = 0; i < n; i++)
+			int[] shares = DeviceCap.Share(count, gatherers.Select(g => Mathf.FloorToInt(DeviceCap.RoomIn(g))).ToArray(),
+				Rand.Range(0, gatherers.Count));
+			int placed = 0;
+			for (int i = 0; i < shares.Length; i++)
 			{
-				int amount = share + ((i - start + n) % n < extra ? 1 : 0);
-				Place(thingDef, amount, gatherers[i]);
+				Place(thingDef, shares[i], gatherers[i]);
+				DeviceCap.Caught(gatherers[i], shares[i]);
+				placed += shares[i];
 			}
+			return placed >= count ? 0f : fluidAmount * (count - placed) / count;
 		}
 
 		private static void Place(ThingDef thingDef, int count, Building gatherer)
@@ -241,11 +245,75 @@ namespace GeneticMastery
 	}
 
 	/// <summary>
+	/// The most cum one device (a cum bucket, an onahole bed's collector) catches from one ejaculation. What it can't
+	/// take goes to the next device, and in the end to the floor. One ejaculation reaches a device by several routes and
+	/// from several genitals, all in the same tick, so the tally is kept per device and tick.
+	/// </summary>
+	public static class DeviceCap
+	{
+		private static readonly Dictionary<Thing, float> caught = new Dictionary<Thing, float>();
+		private static int tick = -1;
+
+		/// <summary>Items this device may still catch right now.</summary>
+		public static float RoomIn(Thing device)
+		{
+			int max = GeneticMasteryMod.Settings.maxCumPerDevice;
+			if (max <= 0)
+			{
+				return int.MaxValue / 2;
+			}
+			int now = Find.TickManager.TicksGame;
+			if (now != tick)
+			{
+				tick = now;
+				caught.Clear();
+			}
+			return Math.Max(0f, max - caught.GetValueOrDefault(device));
+		}
+
+		/// <summary>Counts items the device caught. Call after RoomIn.</summary>
+		public static void Caught(Thing device, float items)
+		{
+			if (items > 0f && GeneticMasteryMod.Settings.maxCumPerDevice > 0)
+			{
+				caught[device] = caught.GetValueOrDefault(device) + items;
+			}
+		}
+
+		/// <summary>
+		/// Shares count evenly over devices with this much room each. The remainder goes round from the device at
+		/// start, so none is favoured. The shares add up to less than count when there isn't room for all.
+		/// </summary>
+		public static int[] Share(int count, int[] room, int start)
+		{
+			int n = room.Length;
+			var shares = new int[n];
+			while (count > 0)
+			{
+				List<int> open = Enumerable.Range(0, n).Select(i => (start + i) % n).Where(i => shares[i] < room[i]).ToList();
+				if (open.Count == 0)
+				{
+					break;
+				}
+				int each = count / open.Count, extra = count % open.Count;
+				for (int k = 0; k < open.Count; k++)
+				{
+					int give = Math.Min(each + (k < extra ? 1 : 0), room[open[k]] - shares[open[k]]);
+					shares[open[k]] += give;
+					count -= give;
+				}
+			}
+			return shares;
+		}
+	}
+
+	/// <summary>
 	/// FIX 1, PATCH ON CUMPILATION (GatheringUtility.FillFluidGatherers): one orgasm's cum is made once and shared
 	/// out over the buckets in range. Upstream gives every bucket the full amount (its own TODO: "Right now we
 	/// multiply"), its split formula is amount / (n - 1) + 1, and it rounds up per bucket, so each bucket adds at
 	/// least one cum. Everything else is upstream's: same trigger, same buckets, same rate.
-	/// With no bucket for the fluid, the cum goes to a registered sink (the onahole bed's collector, fix 3).
+	/// With no bucket for the fluid, or more than they may catch (DeviceCap), the cum goes to a registered sink (the
+	/// onahole bed's collector, fix 3). RJW puts its own filth on the floor for every orgasm, so the rest needs none here.
 	/// Remove when Cumpilation makes items once per orgasm.
 	/// </summary>
 	[HarmonyPatchCategory(CumBalance.CategoryBucketSplit)]
@@ -273,11 +341,8 @@ namespace GeneticMastery
 					continue;
 				}
 				List<Building> gatherers = CumBalance.GatherersFor(pawn, fluid);
-				if (gatherers.Count > 0)
-				{
-					CumBalance.SpawnInGatherers(fluid, amount, gatherers, randomRound: false);
-				}
-				else if (CumBalance.Settings.cbOnaholeBed)
+				amount = CumBalance.SpawnInGatherers(fluid, amount, gatherers, randomRound: false);
+				if (amount > 0f && CumBalance.Settings.cbOnaholeBed)
 				{
 					CumBalance.TryExtraSinks(pawn, props!.partner, fluid, amount);
 				}
@@ -333,12 +398,7 @@ namespace GeneticMastery
 			float left = CumBalance.TryExtraSinks(pawn, null, fluid, fluidAmount);
 			if (left > 0f)
 			{
-				List<Building> gatherers = CumBalance.GatherersFor(pawn, fluid);
-				if (gatherers.Count > 0)
-				{
-					CumBalance.SpawnInGatherers(fluid, left, gatherers, randomRound: true);
-					left = 0f;
-				}
+				left = CumBalance.SpawnInGatherers(fluid, left, CumBalance.GatherersFor(pawn, fluid), randomRound: true);
 			}
 			// Anything not caught is sprayed by upstream, as before.
 			return left > 0.01f;

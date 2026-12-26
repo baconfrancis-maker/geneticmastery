@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Biosculpter pod + growth vat in one, running on DNA (docs/DESIGN.md section 3, GeneSculpter.cs).
+       Graphics: vanilla's biosculpter pod by path; the vat's glass tube is drawn over its window in code.
+       In the build menu only while the colony follows Genetic Mastery (PlaceWorker_GeneSculpter).
+       The vanilla pod's cycles, other mods' included, are added at startup (GeneSculpterSetup). -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>GM_GeneSculpter</defName>
+    <label>gene sculpter</label>
+    <description>A biosculpter pod and a growth vat in one machine, built to perfect the genome. It runs on DNA alone: no nutrition, and it never binds itself to one user.\n\n - Gene work: implant the genes of a genepack next to the ones a pawn already has, or remove a single gene.\n - Biosculpting: every cycle of the biosculpter pod.\n - Growth: gestate an embryo or speed up a child's growth.\n\nHaulers keep the cum tank filled. The machine breaks the cum down on the way in, so what the tank really holds is pure DNA (1 cum = 1 DNA). A prisoner's DNA can also be extracted, which kills them. The more complex the occupant's genes, the more DNA it uses. DNA in the tank can't be taken out, and is lost if the machine is dismantled or destroyed.\n\nSelect a colonist and right-click the gene sculpter to use it, or right-click a prisoner to extract their DNA.</description>
+    <thingClass>GeneticMastery.Building_GeneSculpter</thingClass>
+    <containedPawnsSelectable>true</containedPawnsSelectable>
+    <graphicData>
+      <texPath>Things/Building/Misc/BiosculpterPod/BiosculpterPod</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shadowData>
+        <volume>(2.9,0.6,1.9)</volume>
+      </shadowData>
+      <drawSize>(3, 2)</drawSize>
+    </graphicData>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <researchPrerequisites>
+      <li>Xenogermination</li>
+    </researchPrerequisites>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <blockWind>true</blockWind>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>16000</WorkToBuild>
+      <Mass>60</Mass>
+      <Flammability>0.5</Flammability>
+      <BiosculpterPodSpeedFactor>1</BiosculpterPodSpeedFactor>
+      <Beauty>-5</Beauty>
+    </statBases>
+    <size>(3,2)</size>
+    <interactionCellOffset>(0,0,2)</interactionCellOffset>
+    <hasInteractionCell>true</hasInteractionCell>
+    <!-- A pod (120 steel, 4 components) and a vat (150, 4) together cost 270 steel and 8 components. -->
+    <costList>
+      <Steel>180</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+      <haulToContainerDuration>120</haulToContainerDuration>
+      <uninstallWork>1800</uninstallWork>
+      <workTableRoomRole>Laboratory</workTableRoomRole>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+    <resourcesFractionWhenDeconstructed>0.25</resourcesFractionWhenDeconstructed>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2190</uiOrder>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <tickerType>Normal</tickerType>
+    <inspectorTabs>
+      <li>ITab_Genes</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+        <idlePowerDraw>50</idlePowerDraw>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_BiosculpterPod">
+        <compClass>GeneticMastery.CompGeneSculpterPod</compClass>
+        <enterSound>BiosculpterPod_Enter</enterSound>
+        <exitSound>BiosculpterPod_Exit</exitSound>
+        <operatingEffecter>BiosculpterPod_Operating</operatingEffecter>
+        <readyEffecter>BiosculpterPod_Ready</readyEffecter>
+        <selectCycleColor>(1, 1, 1)</selectCycleColor>
+        <biotunedCycleSpeedFactor>1</biotunedCycleSpeedFactor>
+      </li>
+      <li>
+        <compClass>GeneticMastery.CompDnaRush</compClass>
+      </li>
+      <!-- Cum tank (holds DNA): vanilla's refuel mechanic, so haulers fill it. Drained in code; never burns on its own. -->
+      <li Class="CompProperties_Refuelable">
+        <compClass>GeneticMastery.CompDnaTank</compClass>
+        <fuelLabel>DNA</fuelLabel>
+        <fuelGizmoLabel>Cum tank</fuelGizmoLabel>
+        <outOfFuelMessage>Cum tank empty</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>Cumpilation_Cum</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>5000</fuelCapacity>
+        <initialFuelPercent>0</initialFuelPercent>
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>0.8</autoRefuelPercent>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>300</initialConfigurableTargetFuelLevel>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <initialAllowAutoRefuel>true</initialAllowAutoRefuel>
+        <canEjectFuel>false</canEjectFuel>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <drawFuelGaugeInMap>false</drawFuelGaugeInMap>
+        <factorByDifficulty>false</factorByDifficulty>
+        <functionsInVacuum>true</functionsInVacuum>
+      </li>
+      <li Class="GeneticMastery.CompProperties_BiosculpterPod_GeneCycle">
+        <compClass>GeneticMastery.CompBiosculpterPod_ImplantGenepackCycle</compClass>
+        <key>gm_implantGenepack</key>
+        <label>implant gene</label>
+        <description>Add the genes of a genepack to the occupant as xenogenes, keeping the ones they already have. The genepack is used up.</description>
+        <iconPath>Things/Item/Special/Xenogerm</iconPath>
+        <durationDays>0.3333333</durationDays>
+      </li>
+      <li Class="GeneticMastery.CompProperties_BiosculpterPod_GeneCycle">
+        <compClass>GeneticMastery.CompBiosculpterPod_RemoveGeneCycle</compClass>
+        <key>gm_removeXenogene</key>
+        <label>remove gene</label>
+        <description>Remove one of the occupant's genes, a xenogene or a germline gene.</description>
+        <iconPath>Things/Building/Misc/GeneExtractor/GeneExtractor_south</iconPath>
+        <durationDays>0.3333333</durationDays>
+      </li>
+      <li Class="GeneticMastery.CompProperties_BiosculpterPod_GeneCycle">
+        <compClass>GeneticMastery.CompBiosculpterPod_ExtractDnaCycle</compClass>
+        <key>gm_extractDna</key>
+        <label>DNA extraction</label>
+        <description>Extract all of a prisoner's DNA into the tank. The prisoner dies.</description>
+        <iconPath>Things/Building/Misc/GeneExtractor/GeneExtractor_south</iconPath>
+        <durationDays>0.3333333</durationDays>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+      <li>GeneticMastery.PlaceWorker_GeneSculpter</li>
+    </placeWorkers>
+    <descriptionHyperlinks>
+      <ThingDef>Cumpilation_Cum</ThingDef>
+      <ThingDef>Genepack</ThingDef>
+    </descriptionHyperlinks>
+  </ThingDef>
+
+</Defs>

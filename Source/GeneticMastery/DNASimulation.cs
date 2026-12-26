@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -7,14 +6,14 @@ using Verse;
 namespace GeneticMastery
 {
 	/// <summary>
-	/// DNA-simulated backstories (docs/DESIGN.md): a child who got enough cum rushes in a growth vat is marked with the
+	/// DNA-simulated backstories (docs/DESIGN.md): a child who got enough DNA rushes in a gene sculpter is marked with the
 	/// hidden GM_DNASimulated hediff. At 13, after vanilla gives a vat-grown colonist "vatgrown child" + "colonist", we
 	/// swap in our childhood and adulthood instead and apply their skill gains (vanilla only applies backstory skill gains
 	/// when a pawn is generated).
 	/// </summary>
 	public static class DNASimulation
 	{
-		/// <summary>Rushes a vat child needs for the backstories: the amount that maxes their birthday choices.</summary>
+		/// <summary>Rushes a growing child needs for the backstories: the amount that maxes their birthday choices.</summary>
 		public const int RushesNeeded = 4;
 
 		/// <summary>Vanilla's vat-grown childhood category (LifeStageWorker_HumanlikeAdult.VatgrowBackstoryFilter).</summary>
@@ -61,30 +60,6 @@ namespace GeneticMastery
 				if (record != null && !record.TotallyDisabled)
 				{
 					record.Level = Mathf.Clamp(record.Level + gain.amount, SkillRecord.MinLevel, SkillRecord.MaxLevel);
-				}
-			}
-		}
-	}
-
-	/// <summary>Adds +4 Sex to both backstories when RJW Sexperience's Sex skill is loaded (a soft dependency).</summary>
-	[StaticConstructorOnStartup]
-	internal static class DNASimulationSexSkill
-	{
-		private const int SexGain = 4;
-
-		static DNASimulationSexSkill()
-		{
-			SkillDef? sex = DefDatabase<SkillDef>.GetNamedSilentFail("Sex");
-			if (sex == null)
-			{
-				return;
-			}
-			foreach (BackstoryDef backstory in new[] { GMDefOf.GM_DNASimulatedChild, GMDefOf.GM_DNASimulatedAdult })
-			{
-				backstory.skillGains ??= new List<SkillGain>();
-				if (!backstory.skillGains.Exists(g => g.skill == sex))
-				{
-					backstory.skillGains.Add(new SkillGain { skill = sex, amount = SexGain });
 				}
 			}
 		}

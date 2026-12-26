@@ -7,56 +7,54 @@
   <GM_FabricationCost>Cost: {0} cum</GM_FabricationCost>
   <GM_FabricationCostShort>{0} cum</GM_FabricationCostShort>
   <GM_FabricationArchiteCost>{0} archite capsules</GM_FabricationArchiteCost>
-  <!-- Biosculpter pod gene cycles -->
-  <GM_BiosculpterPodDesc>Genetic Mastery adds:\n - Gene implant: add the genes of a genepack to the occupant as xenogenes. Select a pawn, right-click the pod and pick a genepack.\n - Gene removal: remove one of the occupant's xenogenes. Select a pawn, right-click the pod and pick the gene.\n - Xenogerm implant: implant a xenogerm without a surgeon or xenogermination coma. Select a pawn, right-click a xenogerm and choose the pod.\n - Cum tank: gene implant and removal take cum from it. Haulers fill it.\n - Cum rush: while any cycle runs, pay cum from the tank to speed it up.\n\nTo put a prisoner, slave or downed pawn in, select a colonist and right-click that pawn instead. Only followers of Genetic Mastery can use these.</GM_BiosculpterPodDesc>
-  <GM_GrowthVatDesc>Genetic Mastery adds:\n - Cum tank: haulers fill it with cum.\n - Cum rush: while a child is in the vat, pay cum from the tank to feed the vat's DNA simulator. Each rush adds 25% learning: faster skill experience, plus growth points, which a vat normally doesn't give. A child who gets four rushes before 13 becomes DNA-simulated and gets special childhood and adulthood backstories. Growth speed doesn't change.\n\nOnly for colonies whose ideoligion has the Genetic Mastery meme.</GM_GrowthVatDesc>
+  <!-- Gene sculpter: menus -->
+  <GM_SculptMenu>Gene sculpting...</GM_SculptMenu>
+  <GM_SculptMenuDesc>Choose a colonist, then what the gene sculpter should do to them.\n\nYou can also select the colonist and right-click the gene sculpter. To extract a prisoner's DNA, select a colonist and right-click the prisoner.</GM_SculptMenuDesc>
+  <!-- {0} = cycle, {1} = DNA cost, {2} = duration -->
+  <GM_CycleOption>{0} ({1} DNA, {2})</GM_CycleOption>
+  <GM_DnaCost>{0} DNA</GM_DnaCost>
+  <GM_CycleDnaLeft>DNA still needed: {0}</GM_CycleDnaLeft>
+  <GM_GrowthDnaUse>DNA use: {0} per day</GM_GrowthDnaUse>
+  <GM_InterruptCycleDesc>Stop the cycle and let the occupant out. The DNA used so far is lost, and the occupant will suffer biosculpting sickness.</GM_InterruptCycleDesc>
   <GM_CycleNeedsMeme>only for followers of an ideoligion with the {MEME} meme</GM_CycleNeedsMeme>
   <GM_CycleNoGenes>this pawn can't have genes</GM_CycleNoGenes>
-  <GM_PodNotReady>the pod isn't ready</GM_PodNotReady>
-  <GM_NoGenepackLoaded>use "Gene implant (genepack)" in the pod's right-click menu</GM_NoGenepackLoaded>
+  <GM_PodNotReady>the gene sculpter isn't ready</GM_PodNotReady>
+  <GM_GrowthBusy>in use for growth</GM_GrowthBusy>
+  <GM_TankTooLow>needs {0} DNA, the tank has {1}</GM_TankTooLow>
+  <!-- Gene sculpter: gene implant -->
+  <GM_NoGenepackLoaded>no genepack chosen</GM_NoGenepackLoaded>
   <GM_AlreadyHasGenes>already has every gene in it</GM_AlreadyHasGenes>
   <GM_MetabolismTooLow>metabolism would drop to {0} (the limit is {1})</GM_MetabolismTooLow>
-  <GM_GenepackCycleMenuLabel>{0} (genepack)</GM_GenepackCycleMenuLabel>
-  <GM_CycleChooseOption>{0}...</GM_CycleChooseOption>
   <GM_InGeneBank>in gene bank</GM_InGeneBank>
+  <GM_InSculpter>already loaded</GM_InSculpter>
   <GM_NoGenepacksAvailable>No reachable genepacks on the ground or in gene banks</GM_NoGenepacksAvailable>
   <GM_ImplantGenepackReport>implanting {0}.</GM_ImplantGenepackReport>
-  <GM_TankTooLow>needs {0} cum, the cum tank has {1}</GM_TankTooLow>
-  <GM_CouldNotEnterPod>{PAWN_labelShort} could not enter the biosculpter pod. The {1} was left inside it.</GM_CouldNotEnterPod>
-  <GM_NoXenogermLoaded>use "Xenogerm implant" in the pod's right-click menu, or right-click a xenogerm</GM_NoXenogermLoaded>
-  <GM_ImplantXenogermInPod>Implant {0} in a biosculpter pod</GM_ImplantXenogermInPod>
-  <GM_NoXenogermsAvailable>No reachable xenogerms</GM_NoXenogermsAvailable>
-  <GM_NoBiosculpterPod>no biosculpter pod</GM_NoBiosculpterPod>
-  <GM_PodHoldsItem>the pod still holds {0}</GM_PodHoldsItem>
-  <GM_ImplantXenogermConfirm>{PAWN_nameDef} will carry {XENOGERM} to the biosculpter pod and spend about {DURATION} inside (a cum rush can shorten it). There is no xenogermination coma afterwards.</GM_ImplantXenogermConfirm>
-  <GM_ImplantXenogermConfirmForced>{HAULER_nameDef} will carry {XENOGERM} to the biosculpter pod, then put {PAWN_nameDef} inside for about {DURATION} (a cum rush can shorten it). There is no xenogermination coma afterwards.</GM_ImplantXenogermConfirmForced>
-  <GM_XenogermImplanted>{PAWN_labelShort} came out of the biosculpter pod with {1}.</GM_XenogermImplanted>
-  <GM_EjectXenogerm>Eject xenogerm</GM_EjectXenogerm>
+  <GM_CouldNotEnterPod>{PAWN_labelShort} could not enter the gene sculpter. The {1} was left inside it.</GM_CouldNotEnterPod>
   <GM_GenesImplanted>{PAWN_labelShort} gained the xenogenes: {1}.</GM_GenesImplanted>
   <GM_LoadedGenepack>Loaded: {0}</GM_LoadedGenepack>
   <GM_EjectGenepack>Eject genepack</GM_EjectGenepack>
-  <GM_EjectGenepackDesc>Take {0} out of the pod.</GM_EjectGenepackDesc>
-  <GM_NoGeneChosen>use "Gene removal" in the pod's right-click menu to pick the gene</GM_NoGeneChosen>
+  <GM_EjectGenepackDesc>Take {0} out of the gene sculpter.</GM_EjectGenepackDesc>
+  <!-- Gene sculpter: gene removal -->
+  <GM_NoGeneChosen>no gene chosen</GM_NoGeneChosen>
   <GM_GeneRemovalOtherPawn>the chosen gene belongs to {PAWN_labelShort}</GM_GeneRemovalOtherPawn>
   <GM_NoSuchGene>no longer has the gene {0}</GM_NoSuchGene>
   <GM_NoGenes>has no genes</GM_NoGenes>
   <GM_GeneKindXenogene>xenogene</GM_GeneKindXenogene>
   <GM_GeneKindGermline>germline</GM_GeneKindGermline>
   <GM_GeneRemoved>{PAWN_labelShort} lost the {2} gene {1}.</GM_GeneRemoved>
-  <GM_ChosenGeneToRemove>Removing {0} from {PAWN_labelShort}.</GM_ChosenGeneToRemove>
-  <!-- Right-click a prisoner, slave or downed pawn: put them in a biosculpter pod. One "Biosculpt..." entry opens a
-       second menu with the cycles. {0} = cycle (capitalized), {1} = reason -->
-  <GM_BiosculptMenu>Biosculpt...</GM_BiosculptMenu>
-  <GM_BiosculptOption>{0}</GM_BiosculptOption>
-  <GM_BiosculptChooseOption>{0}...</GM_BiosculptChooseOption>
-  <GM_BiosculptOptionDisabled>{0} ({1})</GM_BiosculptOptionDisabled>
-  <GM_BiosculptBlocked>Biosculpt ({0})</GM_BiosculptBlocked>
-  <!-- Cum rush (pod and growth vat). Desc args: {0} cost, {1} cum in the tank, {2} current bonus %, {3} max bonus % -->
-  <GM_RushPodLabel>Cum rush: +{0}% speed</GM_RushPodLabel>
-  <GM_RushPodDesc>Flood the pod with cum from its tank to speed up the running cycle. Each rush adds 25% cycle speed, on top of the pod's usual speed bonuses, until the cycle ends.\n\nCurrent bonus: +{2}% (up to +{3}%).\nCost: {0} cum (the tank has {1}).</GM_RushPodDesc>
-  <GM_RushPodInspect>Cum rush: +{0}% cycle speed</GM_RushPodInspect>
-  <GM_RushVatLabel>Cum rush: +{0}% learning</GM_RushVatLabel>
-  <GM_RushVatDesc>Feed the vat's DNA simulator with cum from its tank. The vat builds a simulated world from the DNA in the cum, and the child inside lives and learns in it. The simulation burns through the DNA as it runs, so it takes volume.\n\nEach rush adds 25% learning: vat learning gives skill experience faster, and the child earns growth points (more trait and passion choices at birthdays), which a vat normally doesn't give at all. Four rushes match a child raised outside with a full learning need, and a child who gets them before 13 becomes a DNA-simulated child and adult at 13 (+8 Social, and +8 Sex with RJW Sexperience). Growth speed doesn't change. The bonus lasts until the child leaves the vat.\n\nCurrent bonus: +{2}% (up to +{3}%).\nCost: {0} cum (the tank has {1}).</GM_RushVatDesc>
+  <!-- Gene sculpter: DNA extraction -->
+  <GM_ExtractOption>Extract DNA (+{0} DNA, fatal)</GM_ExtractOption>
+  <GM_ExtractConfirm>The gene sculpter will extract all of {PAWN_nameDef}'s DNA. This kills {PAWN_objective} and adds {1} DNA to the tank (anything that doesn't fit is lost). Colonists may be upset, as with any killing of a prisoner.\n\nContinue?</GM_ExtractConfirm>
+  <GM_DnaExtracted>{PAWN_nameDef} died in the gene sculpter, yielding {1} DNA.</GM_DnaExtracted>
+  <GM_ExtractPrisonersOnly>prisoners only</GM_ExtractPrisonersOnly>
+  <GM_ExtractAdultsOnly>adults only</GM_ExtractAdultsOnly>
+  <GM_NoFreeSculpter>no free, powered gene sculpter in reach</GM_NoFreeSculpter>
+  <!-- DNA rush. Desc args: {0} cost, {1} DNA in the tank, {2} current bonus %, {3} max bonus % -->
+  <GM_RushPodLabel>DNA rush: +{0}% speed</GM_RushPodLabel>
+  <GM_RushPodDesc>Flood the machine with extra DNA to speed up the running cycle. Each rush adds 25% cycle speed until the cycle ends.\n\nCurrent bonus: +{2}% (up to +{3}%).\nCost: {0} DNA (the tank has {1} to spare).</GM_RushPodDesc>
+  <GM_RushPodInspect>DNA rush: +{0}% cycle speed</GM_RushPodInspect>
+  <GM_RushVatLabel>DNA rush: +{0}% learning</GM_RushVatLabel>
+  <GM_RushVatDesc>Feed extra DNA to the simulator. It builds a simulated world for the child inside to live and learn in.\n\nEach rush adds 25% learning: skill experience comes faster, and the child earns growth points (more trait and passion choices at birthdays), which a growth vat normally doesn't give at all. Four rushes match a child raised outside with a full learning need, and a child who gets them before 13 gets the DNA-simulated backstories at 13 (+8 Social). Growth speed doesn't change. The bonus lasts until the child leaves.\n\nCurrent bonus: +{2}% (up to +{3}%).\nCost: {0} DNA (the tank has {1}).</GM_RushVatDesc>
   <GM_RushVatInspect>DNA simulation: +{0}% learning</GM_RushVatInspect>
   <GM_RushMaxed>already at the maximum bonus (+{0}%)</GM_RushMaxed>
   <!-- Sex part info card -->
@@ -66,7 +64,7 @@
   <GM_StatTotalFluidMultiplierDesc>The multiplier actually used for this part's fluid amount: the part's own multiplier, times the part type's base value, the part's size, and the owner's body size and age (lower past 50).</GM_StatTotalFluidMultiplierDesc>
   <!-- Mod settings -->
   <GM_SettingsFabrication>Gene fabrication (gene assembler)</GM_SettingsFabrication>
-  <GM_SettingsCycles>Biosculpter pod and growth vat</GM_SettingsCycles>
+  <GM_SettingsCycles>Gene sculpter</GM_SettingsCycles>
   <GM_SettingDefault>(default {0})</GM_SettingDefault>
   <GM_SettingsReset>Reset to defaults</GM_SettingsReset>
   <GM_SettingCumPerPoint>Cum per point: {0}</GM_SettingCumPerPoint>
@@ -77,24 +75,30 @@
   <GM_SettingArchiteMultiplierDesc>Archite genes cost this many times the normal cum. Their archite capsules are paid on top.</GM_SettingArchiteMultiplierDesc>
   <GM_SettingFabricationWork>Work to fabricate: {0}</GM_SettingFabricationWork>
   <GM_SettingFabricationWorkDesc>Work amount of a fabrication bill. Vanilla xenogerm assembly is comparable.</GM_SettingFabricationWorkDesc>
-  <GM_SettingRequireMeme>Gene cycles and cum rush need the Genetic Mastery meme</GM_SettingRequireMeme>
-  <GM_SettingRequireMemeDesc>When on, only pawns whose ideoligion has the Genetic Mastery meme can use the gene implant and gene removal cycles, and cum rush is only offered while the colony's primary ideoligion has the meme.</GM_SettingRequireMemeDesc>
-  <GM_SettingCycleHours>Cycle length: {0}</GM_SettingCycleHours>
-  <GM_SettingXenogermCycleDays>Xenogerm implant length: {0}</GM_SettingXenogermCycleDays>
-  <GM_SettingXenogermCycleDaysDesc>Base length of the xenogerm implant cycle (vanilla's average xenogermination coma is 2 days). The pod's own speed rules and cum rushes still apply.</GM_SettingXenogermCycleDaysDesc>
-  <GM_SettingCycleHoursDesc>Base length of both gene cycles. The pod's own speed rules (Biosculpting: Accelerated, biotuning, cleanliness) still apply. A cum rush can speed it up.</GM_SettingCycleHoursDesc>
-  <GM_SettingRushCumPerStep>Cum rush: {0} cum per rush</GM_SettingRushCumPerStep>
-  <GM_SettingRushCumPerStepDesc>Each cum rush pays this much from the tank and adds 25%: cycle speed in a biosculpter pod, learning in a growth vat. 0 makes it free.</GM_SettingRushCumPerStepDesc>
-  <GM_SettingRushMaxSteps>Cum rush: at most {0} rushes</GM_SettingRushMaxSteps>
-  <GM_SettingRushMaxStepsDesc>How many cum rushes one pod cycle or one child in a growth vat can take. 8 rushes = +200%.</GM_SettingRushMaxStepsDesc>
-  <GM_SettingImplantCumPerPoint>Implant cum per complexity point: {0}</GM_SettingImplantCumPerPoint>
-  <GM_SettingImplantCumPerPointDesc>A gene implant costs this much cum per point of the pawn's total complexity after the implant. 0 makes implants free.</GM_SettingImplantCumPerPointDesc>
+  <GM_SettingRequireMeme>Gene sculpter needs the Genetic Mastery meme</GM_SettingRequireMeme>
+  <GM_SettingRequireMemeDesc>When on, the gene sculpter can only be built, and the DNA rush only used, while the colony's primary ideoligion has the Genetic Mastery meme, and only pawns who follow it can start gene implants, gene removals and DNA extractions.</GM_SettingRequireMemeDesc>
+  <GM_SettingCycleHours>Gene cycle length: {0}</GM_SettingCycleHours>
+  <GM_SettingCycleHoursDesc>Base length of gene implant, gene removal and DNA extraction. Biosculpting: Accelerated, cleanliness and DNA rushes still change it.</GM_SettingCycleHoursDesc>
+  <GM_SettingRushCumPerStep>DNA rush: {0} DNA per rush</GM_SettingRushCumPerStep>
+  <GM_SettingRushCumPerStepDesc>Each DNA rush pays this much from the tank and adds 25%: speed for a running cycle, learning for a growing child. 0 makes it free.</GM_SettingRushCumPerStepDesc>
+  <GM_SettingRushMaxSteps>DNA rush: at most {0} rushes</GM_SettingRushMaxSteps>
+  <GM_SettingRushMaxStepsDesc>How many DNA rushes one cycle or one growing child can take. 8 rushes = +200%.</GM_SettingRushMaxStepsDesc>
+  <GM_SettingImplantCumPerPoint>DNA per complexity point: {0}</GM_SettingImplantCumPerPoint>
+  <GM_SettingImplantCumPerPointDesc>A gene implant costs this much DNA per point of the pawn's total complexity after the implant. Biosculpting cycles cost the same per point of the pawn's current complexity. 0 makes implants free.</GM_SettingImplantCumPerPointDesc>
   <GM_SettingRemovalCostFactor>Removal cost: {0} of the fabrication cost</GM_SettingRemovalCostFactor>
-  <GM_SettingRemovalCostFactorDesc>Removing a gene costs this share of what fabricating that gene costs. 0% makes removal free.</GM_SettingRemovalCostFactorDesc>
+  <GM_SettingRemovalCostFactorDesc>Removing a gene costs this share of the cum it takes to fabricate that gene, in DNA. 0% makes removal free.</GM_SettingRemovalCostFactorDesc>
   <GM_SettingTankCapacity>Cum tank size: {0}</GM_SettingTankCapacity>
-  <GM_SettingTankCapacityDesc>How much cum each biosculpter pod's tank holds. This caps the most expensive implant: with 10 cum per point, 5000 allows up to complexity 500.</GM_SettingTankCapacityDesc>
-  <GM_SettingVatTankCapacity>Growth vat cum tank size: {0}</GM_SettingVatTankCapacity>
-  <GM_SettingVatTankCapacityDesc>How much cum each growth vat's tank holds. Its cum only feeds cum rushes.</GM_SettingVatTankCapacityDesc>
+  <GM_SettingTankCapacityDesc>How much DNA each gene sculpter's tank holds. This caps the most expensive implant: with 10 DNA per point, 5000 allows up to complexity 500.</GM_SettingTankCapacityDesc>
+  <GM_SettingMinBodyCycleCost>Biosculpting: at least {0} DNA</GM_SettingMinBodyCycleCost>
+  <GM_SettingMinBodyCycleCostDesc>The lowest cost of a biosculpting cycle (medic, age reversal and so on), for pawns with few or no genes.</GM_SettingMinBodyCycleCostDesc>
+  <GM_SettingGrowthDnaPerPoint>Growth: {0} DNA per complexity point per day</GM_SettingGrowthDnaPerPoint>
+  <GM_SettingGrowthDnaPerPointDesc>What a growing child uses each day, counted as at least 5 complexity. An embryo uses twice as much. 0 makes growth free.</GM_SettingGrowthDnaPerPointDesc>
+  <GM_SettingExtractionBase>DNA extraction: {0} DNA per prisoner</GM_SettingExtractionBase>
+  <GM_SettingExtractionBaseDesc>What any prisoner yields at least.</GM_SettingExtractionBaseDesc>
+  <GM_SettingExtractionPerTrait>DNA extraction: +{0} per trait</GM_SettingExtractionPerTrait>
+  <GM_SettingExtractionPerTraitDesc>Extra DNA for each of the prisoner's traits.</GM_SettingExtractionPerTraitDesc>
+  <GM_SettingExtractionPerPoint>DNA extraction: +{0} per complexity point</GM_SettingExtractionPerPoint>
+  <GM_SettingExtractionPerPointDesc>Extra DNA for each point of complexity of the prisoner's genes.</GM_SettingExtractionPerPointDesc>
 
   <GM_CatchRangeInspect>Catches cum from sex within {0} cells, in this room.</GM_CatchRangeInspect>
   <GM_CleanRangeInspect>Cleans up cum within {0} cells.</GM_CleanRangeInspect>
@@ -103,6 +107,8 @@
 
   <GM_SettingsCumBalance>Cum balance (fixes to other mods)</GM_SettingsCumBalance>
   <GM_SettingsCumBalanceDesc>These patch flaws in Cumpilation, RJW Onahole Extension and RJW Genes that make some ways of collecting cum give far too much or almost nothing. Turn one off if its mod fixes it.</GM_SettingsCumBalanceDesc>
+  <GM_SettingMaxCumPerDevice>Most cum per device from one ejaculation: {0}</GM_SettingMaxCumPerDevice>
+  <GM_SettingMaxCumPerDeviceDesc>One cum bucket or onahole bed catches at most this much cum from a single ejaculation. The rest goes to the next device in range, then to the floor. 0 = no limit.\n\nFor buckets this needs the "share one orgasm" fix below.</GM_SettingMaxCumPerDeviceDesc>
   <GM_SettingCbSpill>Full pawns spill the rest (RJW, Cumpilation)</GM_SettingCbSpill>
   <GM_SettingCbSpillDesc>A load inside someone fills them up to what they can hold: swallowed as food (oral, only what they have room for), cumflation up to full plus the overflow allowance, and cumstuffing up to full. The rest spills, into their onahole bed, else a cum bucket in range, else the floor. Without this, everything beyond those limits is lost.</GM_SettingCbSpillDesc>
   <GM_SettingSpillEfficiency>Spill caught: {0}</GM_SettingSpillEfficiency>

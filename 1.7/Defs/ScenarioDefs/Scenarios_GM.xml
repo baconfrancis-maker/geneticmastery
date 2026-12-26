@@ -2,7 +2,7 @@
 <Defs>
 
   <!-- A variant of Biotech's Mechanitor start: same loadout, but with an agrihand in place of the constructoid
-       and every research the mod's machines need (biosculpter pod, gene assembler and processor, growth vat). -->
+       and every research the mod's machines need (gene sculpter, gene assembler and processor). -->
   <ScenarioDef ParentName="ScenarioBase">
     <defName>GM_MadScientist</defName>
     <label>The Mad Scientist</label>
@@ -60,19 +60,11 @@
         </li>
         <li Class="ScenPart_StartingResearch">
           <def>StartingResearch</def>
-          <project>Biosculpting</project>
-        </li>
-        <li Class="ScenPart_StartingResearch">
-          <def>StartingResearch</def>
           <project>Xenogermination</project>
         </li>
         <li Class="ScenPart_StartingResearch">
           <def>StartingResearch</def>
           <project>GeneProcessor</project>
-        </li>
-        <li Class="ScenPart_StartingResearch">
-          <def>StartingResearch</def>
-          <project>GrowthVats</project>
         </li>
 
         <!-- Starting mechs -->

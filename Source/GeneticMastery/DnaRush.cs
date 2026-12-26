@@ -1,0 +1,135 @@
+using System;
+using System.Collections.Generic;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace GeneticMastery
+{
+	/// <summary>
+	/// DNA rush (docs/DESIGN.md section 3): each rush pays a fixed amount from the gene sculpter's tank and adds one step
+	/// of +25%, up to a maximum number of steps. In a cycle the steps speed it up (Patch_CycleSpeedFactor). For a child
+	/// growing up inside they boost learning: vat learning (skill XP), and growth points worth 25% of what a child
+	/// outside with a full learning need gets (vanilla vat children get none). Growth speed doesn't change.
+	/// The steps belong to the occupant and end when they leave.
+	/// </summary>
+	public class CompDnaRush : ThingComp
+	{
+		/// <summary>Bonus per rush step: +25%.</summary>
+		public const float StepBonus = 0.25f;
+
+		private const int LearnInterval = 250;
+
+		private static readonly Func<Pawn_AgeTracker, float, float> GrowthPointsPerDayAtLearningLevel =
+			AccessTools.MethodDelegate<Func<Pawn_AgeTracker, float, float>>(
+				AccessTools.Method(typeof(Pawn_AgeTracker), "GrowthPointsPerDayAtLearningLevel"));
+
+		public static int DnaPerStep => GeneticMasteryMod.Settings.rushCumPerStep;
+		public static int MaxSteps => GeneticMasteryMod.Settings.rushMaxSteps;
+
+		public int steps;
+
+		/// <summary>Who the steps were bought for.</summary>
+		private Pawn? rushed;
+
+		private Building_GeneSculpter Sculpter => (Building_GeneSculpter)parent;
+
+		/// <summary>The bonus of the steps bought so far, e.g. 0.5 for +50%.</summary>
+		public float Bonus => steps * StepBonus;
+
+		private Pawn? Occupant => Sculpter.Pod.Occupant ?? Sculpter.GrowingPawn;
+
+		private string KeyPrefix => Sculpter.GrowingPawn != null ? "GM_RushVat" : "GM_RushPod";
+
+		private void Rush()
+		{
+			Pawn? occupant = Occupant;
+			if (occupant == null || steps >= MaxSteps || Sculpter.Tank.TooLowReason(DnaPerStep) != null)
+			{
+				return;
+			}
+			Sculpter.Tank.ConsumeFuel(DnaPerStep);
+			steps++;
+			rushed = occupant;
+			// Enough rushes before 13 earn the DNA-simulated backstories, given when the child turns 13.
+			if (occupant == Sculpter.GrowingPawn && steps >= DNASimulation.RushesNeeded && occupant.DevelopmentalStage.Juvenile())
+			{
+				DNASimulation.Mark(occupant);
+			}
+		}
+
+		public override void CompTick()
+		{
+			if (steps == 0)
+			{
+				return;
+			}
+			if (Occupant is not { } occupant || occupant != rushed)
+			{
+				steps = 0;
+				rushed = null;
+				return;
+			}
+			if (parent.IsHashIntervalTick(LearnInterval) && Sculpter.GrowingPawn == occupant && Sculpter.PowerOn)
+			{
+				BoostLearning(occupant, Bonus, LearnInterval);
+			}
+		}
+
+		private static void BoostLearning(Pawn child, float bonus, int ticks)
+		{
+			float days = (float)ticks / GenDate.TicksPerDay;
+			// Skills: vat learning fills up faster, so its XP comes more often.
+			Hediff? learning = child.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.VatLearning);
+			float perDay = learning?.def.CompProps<HediffCompProperties_SeverityPerDay>()?.severityPerDay ?? 0f;
+			if (learning != null && perDay > 0f)
+			{
+				learning.Severity = Mathf.Min(learning.def.maxSeverity, learning.Severity + perDay * bonus * days);
+			}
+			// Growth points: a share of what the same stretch of childhood earns outside with a full learning need.
+			Pawn_AgeTracker age = child.ageTracker;
+			if (age.canGainGrowthPoints && child.DevelopmentalStage.Child())
+			{
+				float ageTicksPerTick = Building_GrowthVat.AgeTicksPerTickInGrowthVat
+					* child.GetStatValue(StatDefOf.GrowthVatOccupantSpeed);
+				float outsideAgeTicksPerTick = Mathf.Max(0.01f, age.ChildAgingMultiplier);
+				age.growthPoints += GrowthPointsPerDayAtLearningLevel(age, 1f) * days
+					* ageTicksPerTick / outsideAgeTicksPerTick * bonus;
+			}
+		}
+
+		public override IEnumerable<Gizmo> CompGetGizmosExtra()
+		{
+			if (parent.Faction != Faction.OfPlayer || Occupant == null || !GeneSculpting.ColonyFollowsMeme())
+			{
+				yield break;
+			}
+			var command = new Command_Action
+			{
+				defaultLabel = (KeyPrefix + "Label").Translate(Mathf.RoundToInt(StepBonus * 100f)),
+				defaultDesc = (KeyPrefix + "Desc").Translate(DnaPerStep, Mathf.FloorToInt(Sculpter.Tank.Available),
+					Mathf.RoundToInt(Bonus * 100f), Mathf.RoundToInt(MaxSteps * StepBonus * 100f)),
+				icon = ThingDefOf.Xenogerm.uiIcon,
+				action = Rush,
+			};
+			string? reason = steps >= MaxSteps
+				? "GM_RushMaxed".Translate(Mathf.RoundToInt(Bonus * 100f))
+				: Sculpter.Tank.TooLowReason(DnaPerStep);
+			if (reason != null)
+			{
+				command.Disable(reason);
+			}
+			yield return command;
+		}
+
+		public override string? CompInspectStringExtra() =>
+			steps > 0 && Occupant != null ? (KeyPrefix + "Inspect").Translate(Mathf.RoundToInt(Bonus * 100f)).Resolve() : null;
+
+		public override void PostExposeData()
+		{
+			Scribe_Values.Look(ref steps, "gmRushSteps", 0);
+			Scribe_References.Look(ref rushed, "gmRushedPawn");
+		}
+	}
+}

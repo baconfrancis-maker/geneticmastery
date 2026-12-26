@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The gene sculpter's growth side: copies of vanilla's growth vat work givers, which only look at the vanilla vat.
+       Its cum tank is filled by vanilla's refuel work giver. -->
+  <WorkGiverDef>
+    <defName>GM_EnterGeneSculpter</defName>
+    <label>enter gene sculpter</label>
+    <giverClass>GeneticMastery.WorkGiver_EnterGeneSculpter</giverClass>
+    <verb>enter</verb>
+    <gerund>entering</gerund>
+    <priorityInType>90</priorityInType>
+    <requiredCapacities>
+      <li>Moving</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>GM_CarryToGeneSculpter</defName>
+    <label>carry to gene sculpter</label>
+    <giverClass>GeneticMastery.WorkGiver_CarryToGeneSculpter</giverClass>
+    <workType>Hauling</workType>
+    <verb>grow</verb>
+    <gerund>growing</gerund>
+    <priorityInType>90</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>GM_HaulEmbryoToGeneSculpter</defName>
+    <label>bring embryos to gene sculpter</label>
+    <giverClass>GeneticMastery.WorkGiver_HaulEmbryoToGeneSculpter</giverClass>
+    <workType>Hauling</workType>
+    <verb>bring embryo to</verb>
+    <gerund>bringing embryo to</gerund>
+    <priorityInType>109</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

@@ -3,7 +3,7 @@
 > *Humanity must evolve itself to perfection.*
 
 A new way to manipulate pawns' xenogenes: DNA is extracted from cum (an RJW/Cumpilation resource), fabricated
-into a chosen gene, and applied or removed quickly in the biosculpter pod. The mod also comes with its own meme.
+into a chosen gene, and applied or removed in the gene sculpter. The mod also comes with its own meme.
 
 Status per section: **[spec]** = the author's requirement, **[plan]** = proposed implementation, **[open]** = needs a decision.
 
@@ -45,13 +45,37 @@ Description, along the lines of: *"Humanity must evolve itself to perfection."*
 - [plan] A work-bill style UI: pick a gene, pawn hauls cum (+ capsules), works, and the building produces the gene item.
 - [plan] Tunable in mod settings: cum per complexity (default 100), minimum cost for complexity ≤ 0 genes.
 
-## 3. Biosculpter pod: gene cycles [spec]
+## 3. Gene sculpter [spec] - BUILT (2026-12-26), awaiting in-game test
 
-- **Apply gene** cycle: applies a gene of choice almost instantly. Default 1 hour, following the pod's normal rules,
-  so speed-ups such as *Biosculpting: Accelerated* still apply.
-- **Remove gene** cycle: removes a gene. Cost is complexity × 100 cum.
-- [plan] New `CompProperties_BiosculpterPod_Cycle` subclasses, patched onto the vanilla `BiosculpterPod` ThingDef.
-  The tricky part: vanilla cycles take no parameters, so we need a "choose gene" step when the cycle is selected.
+Replaces the integration into the vanilla biosculpter pod and growth vat, which cluttered both (author, after playing).
+The vanilla buildings are untouched again.
+
+- **One building**, biosculpter pod + growth vat, one job at a time. No biotuning, no nutrition.
+- **Unlock:** Xenogermination research, and the colony's primary ideoligion has the meme (same setting as the cycles).
+- **Price:** 180 steel, 5 components. A pod and a vat together cost 270 and 8; the author wanted less steel at the start.
+- **Cum tank** (named "DNA tank" at first; the author wanted the old name back): 1 cum = 1 DNA, 5000, default target 300. It holds DNA, not cum: nothing comes back out, and it is lost
+  with the building (author).
+- **Drain, not a payment up front:** the cost is fixed when the pawn enters and taken evenly over the cycle. The pawn
+  can't start unless the tank covers it, and rushes can't touch what the running cycle still needs.
+- **Costs scale with genetic complexity (author):**
+  - implant: 10 x total complexity after the implant (the old price)
+  - removal: the fabrication cost of that gene (the old price)
+  - other biosculpting cycles: 10 x complexity, at least 50
+  - growth: complexity per day, counted as at least 5; embryos twice that. An empty tank means biostarvation, as in vanilla.
+- **DNA extraction (author):** the way in for colonies without cum. A prisoner dies for 100 DNA + 25 per trait + 10 per
+  complexity point. Prisoners only, adults only, confirmed first; colonists react as to organ harvesting.
+- **DNA rush:** the former cum rush, same numbers: 100 DNA, +25%, at most 8. Cycle speed, or learning for a growing child.
+- **Vanilla's cycles are all there**, other mods' included. Minors only get gene work and healing.
+- **Dropped (author):** putting other pawns into cycles (a xenogerm by vanilla surgery is enough for prisoners), and the
+  xenogerm cycle for our own pawns ("just one gene at a time").
+- **Look:** the vanilla pod, handle and all, with the growth vat's glass over its window. When idle, the window
+  shows the cum tank's level as white fluid, relative to the **target level** (author, picked from four drafts). Full and
+  glowing while an adult is in a cycle, red during a DNA extraction, clear glass while growing someone.
+- **Screens:** a static terminal and a slow pulse monitor on the two white panels (author, after drafts with a helix and
+  with the mod's icon: neither says much about a machine). The pulse is calm while empty, a little quicker with someone
+  inside, red during a DNA extraction, and both are dark without power. Our own art, the first in a building.
+- **Menu:** right-clicking lists every cycle directly, *Implant gene* and *Remove gene* first (author).
+- **Refilling:** up to the target while idle (author); vanilla's 80% rule only while it works.
 
 ## 4. Nutritious Cum, absorbed [spec] - DONE (step 2)
 
@@ -75,7 +99,7 @@ can be reimplemented independently, with our own code, defNames and art. Its cod
 1. Meme. XML only, and it can be tested on its own.
 2. Nutritious Cum features, reimplemented. Small, and it brings in the Cumpilation dependency early.
 3. Gene fabricator (was: DNA synthesiser) and the gene item.
-4. Biosculpter apply/remove cycles. These carry the most C#.
+4. Gene apply/remove cycles (first in the biosculpter pod, now in the gene sculpter). These carry the most C#.
 5. Balancing pass: mod settings, research gating.
 
 ## 6. Open questions
@@ -97,10 +121,15 @@ Decided 2026-12-08:
   set by the author on 2026-12-08. Work 4000, Intellectual 6. Output is one vanilla genepack.
 
 - **Art (2026-12-08):** only the mod logo (`About/Preview.png`) and the mod-list icon (`About/ModIcon.png`,
-  made by `Tools/IconTool/make_mod_icon.py`) are custom. Everything else reuses vanilla graphics,
+  made by `Tools/IconTool/make_mod_icon.py`) are custom (since 2026-12-26 also the gene sculpter's
+  two screens). Everything else reuses vanilla graphics,
   which suits the author. The icon is the logo itself, simplified for ~24 px: drip cut off so it fills more of
   the square, small details smoothed away, white sticker edge (author, 2026-12-16). Hand-drawn look-alikes
   (2026-12-15/16) were rejected: they didn't look good next to the logo.
+
+- **2026-12-26: the gene sculpter (section 3) replaces the pod and vat integration.** The next three entries are history:
+  their prices, rush numbers and picker flow carried over, the buildings, "putting others in", the xenogerm cycle and
+  the forced-biosculpting memory did not. The mad scientist scenario no longer starts with Biosculpting and Growth Vats.
 
 - **Biosculpter gene cycles (step 4, decided 2026-12-08):** two cycles on the vanilla pod, 8 hours each
   (pod speed rules apply, so Biosculpting: Accelerated is faster). No research: only pawns whose ideoligion has the
@@ -152,16 +181,17 @@ Decided 2026-12-08:
   vat (there is no cycle to reset with). Same meme rule as the pod.
 - **DNA-simulated backstories (2026-12-16, author):** 4+ rushes before 13 (the amount that gives full birthday
   choices) replace vanilla's "vatgrown child" + "colonist" with our childhood "DNA-simulated child" and adulthood
-  "DNA-simulated adult" (short "simulant"). Each gives +4 Social and +4 Sex (RJW Sexperience, only if loaded), +8 each
-  in total, and nothing else; the rest the pawn has to learn. RJW's "Vat-Grown Sex Slave" was not used (it also
+  "DNA-simulated adult" (short "simulant"). Each gives +4 Social and nothing else (the Sex skill bonus was
+  dropped 2026-12-26); the rest the pawn has to learn. RJW's "Vat-Grown Sex Slave" was not used (it also
   disables Intellectual). Given at 13 like vanilla's vat-grown childhood, and only when vanilla picked that one
   (over ~20 days of aging in a vat).
-- **Public wording (2026-12-16, author):** the README keeps the growth vat section short and mechanical; the flavour
+- **Public wording (2026-12-16, author):** the README keeps the growth section short and mechanical; the flavour
   text stays in game only.
 
 - **Mod settings (step 5, 2026-12-09):** sliders for fabrication cum per point (100), minimum cost (100), archite
-  multiplier (x2), fabrication work (4000), meme requirement (on), cycle length (8 h), cum per rush (100), most rushes (8), implant cum per complexity
-  point (10), removal cost as a share of the fabrication cost (100%) and tank size (5000; growth vat 1000). Defaults = the balance above.
+  multiplier (x2), fabrication work (4000), meme requirement (on), cycle length (8 h), DNA per rush (100), most rushes (8), implant DNA per complexity
+  point (10), removal cost as a share of the fabrication cost (100%), tank size (5000) and, since 2026-12-26, the
+  biosculpting minimum (50), growth (1 per point per day) and extraction (100 / 25 / 10). Defaults = the balance above.
 - **Fluid stats (2026-12-15):** a sex part's info card shows its part and total fluid multipliers, so players can
   see what their producers make (author). We only show them: rjw-genes' fluid gene quirk on transplants is theirs to
   fix, and we stay out of it (author).
@@ -176,6 +206,7 @@ Decided 2026-12-08:
   and double fill), each with a settings toggle (docs/TECHNICAL.md, "Cum balance"). Step 2 (2026-12-20): **fill to
   capacity, spill the rest**, the same rule for every way in: oral swallows only what the food need has room for,
   cumflation fills to 1.0 + 0.25 (a short overflow, which the author wanted to keep briefly), stuffing to 1.0; the
-  rest spills at **75%** into the receiver's onahole bed, else buckets in range, else the floor. **No cap** on what
-  buckets catch. Slow movement while cumflated stays (a gene counters it). Buckets show their catch and cleaning
+  rest spills at **75%** into the receiver's onahole bed, else buckets in range, else the floor. No cap on what
+  buckets catch, until 2026-12-26: **at most 250 cum per device and ejaculation** (a setting), the rest flows over to the
+  other devices and then the floor, because one device swallowed loads of any size (author). Slow movement while cumflated stays (a gene counters it). Buckets show their catch and cleaning
   ranges. Performance (2026-12-20): a cap on cum filth per map (300, a setting; earlier versions could lag from too much filth), and the bucket search scans around the pawn instead of the whole room. Blue balls / drained now change the cum amount at the orgasm, not up to 33 s later (the author noticed the card lag; the lag also let a quick second orgasm keep the x4). Still open: deflate multipliers, the living cumbucket's 50 cum per severity, this mod's own costs.

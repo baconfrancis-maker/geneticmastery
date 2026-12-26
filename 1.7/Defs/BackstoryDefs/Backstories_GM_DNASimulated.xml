@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Given at 13 to colonists who grew up in a growth vat with 4+ cum rushes (DNASimulation.cs), in place of vanilla's
+  <!-- Given at 13 to colonists who grew up in a gene sculpter with 4+ DNA rushes (DNASimulation.cs), in place of vanilla's
        "vatgrown child" and "colonist". Their own spawn category, so they never come up for random pawns.
-       +4 Social each; DNASimulation.cs adds +4 Sex each at startup when RJW Sexperience's Sex skill exists. -->
+       +4 Social each. -->
 
   <BackstoryDef>
     <defName>GM_DNASimulatedChild</defName>
     <title>DNA-simulated child</title>
     <titleShort>simulant</titleShort>
-    <description>[PAWN_nameDef] grew up in a growth vat, living a whole simulated childhood in a world built from the DNA in donated cum. [PAWN_pronoun] still feels a strange closeness to that DNA.</description>
+    <description>[PAWN_nameDef] grew up in a growth vat, living a whole simulated childhood in a world built from the memories recorded in DNA. The people [PAWN_pronoun] met there taught [PAWN_objective] how others think.</description>
     <slot>Childhood</slot>
     <skillGains>
       <Social>4</Social>
@@ -24,7 +24,7 @@
     <defName>GM_DNASimulatedAdult</defName>
     <title>DNA-simulated adult</title>
     <titleShort>simulant</titleShort>
-    <description>[PAWN_nameDef] stepped out of the growth vat with memories of a life that never happened. The DNA that built [PAWN_possessive] simulated world still pulls at [PAWN_objective]: [PAWN_pronoun] reads people easily and knows bodies intimately. Everything else, [PAWN_pronoun] has to learn the hard way, like everyone who spent their early life in a tube.</description>
+    <description>[PAWN_nameDef] stepped out of the growth vat with memories of a life that never happened. After a simulated lifetime among other people's memories, [PAWN_pronoun] reads people easily. Everything else, [PAWN_pronoun] has to learn the hard way, like everyone who spent their early life in a tube.</description>
     <slot>Adulthood</slot>
     <skillGains>
       <Social>4</Social>

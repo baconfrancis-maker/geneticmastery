@@ -15,11 +15,13 @@ namespace GeneticMastery.Onahole
 	internal static class HarmonyInit
 	{
 		public const string CategoryPartnerBed = "GM.CumBalance.OnaholePartnerBed";
+		public const string CategoryBedCap = "GM.CumBalance.OnaholeBedCap";
 
 		static HarmonyInit()
 		{
 			var harmony = new Harmony("baconfrancis.geneticmastery.onahole");
 			CumBalance.TryPatchCategory(harmony, typeof(HarmonyInit).Assembly, CategoryPartnerBed);
+			CumBalance.TryPatchCategory(harmony, typeof(HarmonyInit).Assembly, CategoryBedCap);
 			CumBalance.ExtraSinks.Add(OnaholeSink.Store);
 		}
 	}
@@ -91,6 +93,30 @@ namespace GeneticMastery.Onahole
 		}
 
 		public static bool HasCollector(Building_OnaholeBed? bed) => bed != null && bed.FluidConsumer() != null;
+	}
+
+	/// <summary>
+	/// PATCH ON RJW ONAHOLE EXTENSION (CompCumCollector.TryStoreFilth): the collector takes at most DeviceCap's items per
+	/// ejaculation. It converts to items as it stores, so its own capacity never ran out and nothing flowed over.
+	/// Patched here because every route into the bed ends here (our sink, the partner's bed, upstream's own filth).
+	/// Returns what was stored; callers treat the rest as refused.
+	/// </summary>
+	[HarmonyPatchCategory(HarmonyInit.CategoryBedCap)]
+	[HarmonyPatch(typeof(CompCumCollector), nameof(CompCumCollector.TryStoreFilth))]
+	internal static class Patch_CompCumCollector_TryStoreFilth_Cap
+	{
+		private static void Prefix(CompCumCollector __instance, ref float amount, ThingDef filthDef, out float __state)
+		{
+			// Items per bed unit; 0 for a fluid that never becomes an item, which needs no cap.
+			__state = __instance.TryMatchFluidSetting(filthDef)?.SexFluid.ConsumablesPerBedUnit() ?? 0f;
+			if (__state > 0f)
+			{
+				amount = Math.Min(amount, DeviceCap.RoomIn(__instance.parent) / __state);
+			}
+		}
+
+		private static void Postfix(CompCumCollector __instance, float __result, float __state) =>
+			DeviceCap.Caught(__instance.parent, __result * __state);
 	}
 
 	/// <summary>

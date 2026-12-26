@@ -8,12 +8,12 @@
 	</supportedVersions>
 	<description><![CDATA[<i>"Humanity must evolve itself to perfection."</i>
 
-Genetic Mastery adds an ideoligion that treats the genome as something to be perfected, and the tools to do it: any gene can be grown from cum, and added to or removed from a pawn in the biosculpter pod.
+Genetic Mastery adds an ideoligion that treats the genome as something to be perfected, and the tools to do it: any gene can be grown from cum, and added to or removed from a pawn in the gene sculpter.
 
 <b><color=#8fd3e0>The Genetic Mastery meme</color></b>
 - A transhumanist-style meme built around self-improvement through genes.
 - Requires one of: accelerated biosculpting, demanded age reversal, approved body modification, or not minding nutrient paste.
-- Unlocks transhumanist floors, the sleep accelerator and the neural supercharger, and uses a techist style.
+- Unlocks the gene sculpter, transhumanist floors, the sleep accelerator and the neural supercharger, and uses a techist style.
 - Cannot be combined with Transhumanist or Flesh Purity.
 
 <b><color=#8fd3e0>Gene fabrication</color></b>
@@ -22,13 +22,15 @@ Genetic Mastery adds an ideoligion that treats the genome as something to be per
 - Costs cum: 100 per point of complexity plus metabolism (at least 100). Archite genes cost double, plus their archite capsules.
 - Needs Xenogermination research; archite genes need Archogenetics.
 
-<b><color=#8fd3e0>Biosculpter gene cycles</color></b>
-Three cycles, only for followers of Genetic Mastery:
-- <b>Gene implant:</b> adds a genepack's genes as xenogenes, next to the ones the pawn already has. The genepack is used up, and it costs 10 cum per point of the pawn's total complexity afterwards, so heavily modified pawns pay more. The vanilla metabolism limit still applies.
-- <b>Gene removal:</b> removes one chosen gene, xenogene or germline, for as much cum as fabricating it.
-- <b>Xenogerm implant:</b> a 2-day cycle that implants a xenogerm like the surgery does, with no surgeon and no xenogermination coma. Right-click the xenogerm.
-Right-click the pod with a pawn and pick a genepack or gene: the pawn fetches the genepack, even from a gene bank, and climbs in. The cum comes from a cum tank on the pod that haulers keep filled.
-In a hurry? A <b>cum rush</b> skips time on any biosculpter cycle, vanilla ones too, for 100 cum per hour from the tank. Needs a colony that follows Genetic Mastery.
+<b><color=#8fd3e0>The gene sculpter</color></b>
+A new machine: biosculpter pod and growth vat in one. It needs no nutrition, never binds to one pawn, and runs on DNA. Needs Xenogermination research and a colony that follows Genetic Mastery.
+- <b>Gene implant:</b> adds a genepack's genes as xenogenes, next to the ones the pawn already has. The vanilla metabolism limit still applies.
+- <b>Gene removal:</b> removes one chosen gene, xenogene or germline.
+- <b>Biosculpting:</b> every cycle of the vanilla pod, including those added by other mods.
+- <b>Growth:</b> grows embryos and children like a growth vat.
+- <b>Cum tank:</b> haulers keep it filled, and it stores the DNA from the cum (1 cum = 1 DNA). The more complex a pawn's genes, the more DNA everything costs. DNA left in the tank is lost when the machine is deconstructed.
+- <b>DNA extraction:</b> short on cum? Extract a prisoner's DNA for 100 DNA or more. It kills them.
+- <b>DNA rush:</b> pay 100 DNA to run the current cycle 25% faster, or to boost a growing child's learning. Up to 8 times.
 
 <b><color=#8fd3e0>Cum nutrition</color></b>
 - Pawns treat cum as tasty raw food.
@@ -40,6 +42,7 @@ In a hurry? A <b>cum rush</b> skips time on any biosculpter cycle, vanilla ones 
 <b><color=#8fd3e0>Cum balance</color></b>
 Fixes flaws in other mods that made some ways of collecting cum pay far too much or almost nothing. Each can be turned off in the settings:
 - Full pawns spill the rest: a load inside someone fills them up to what they can hold (as food only as far as they are hungry) and the rest spills into their onahole bed or a cum bucket in range, instead of vanishing.
+- One cum bucket or onahole bed catches at most 250 cum per ejaculation; the rest flows over to the next one, then to the floor.
 - Cum buckets show their catch range (and the advanced bucket its cleaning range) when selected.
 - Cumpilation: cum buckets share one orgasm instead of each getting all of it; overflowing cumflation goes into an onahole bed or bucket instead of the floor; mutual masturbation fills buckets.
 - RJW Onahole Extension: the bed's collector also catches the partner's cum, and the whole orgasm when it lands outside.
