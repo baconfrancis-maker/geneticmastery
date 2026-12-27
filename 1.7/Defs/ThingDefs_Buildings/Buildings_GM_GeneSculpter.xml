@@ -8,7 +8,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>GM_GeneSculpter</defName>
     <label>gene sculpter</label>
-    <description>A biosculpter pod and a growth vat in one machine, built to perfect the genome. It runs on DNA alone: no nutrition, and it never binds itself to one user.\n\n - Gene work: implant the genes of a genepack next to the ones a pawn already has, or remove a single gene.\n - Biosculpting: every cycle of the biosculpter pod.\n - Growth: gestate an embryo or speed up a child's growth.\n\nHaulers keep the cum tank filled. The machine breaks the cum down on the way in, so what the tank really holds is pure DNA (1 cum = 1 DNA). A prisoner's DNA can also be extracted, which kills them. The more complex the occupant's genes, the more DNA it uses. DNA in the tank can't be taken out, and is lost if the machine is dismantled or destroyed.\n\nSelect a colonist and right-click the gene sculpter to use it, or right-click a prisoner to extract their DNA.</description>
+    <description>A biosculpter pod and a growth vat in one machine, built to perfect the genome. It runs on DNA alone: no nutrition, and it never binds itself to one user.\n\n - Gene work: implant the genes of a genepack next to the ones a pawn already has, remove a single gene, or implant a whole xenogerm to become a new xenotype.\n - Biosculpting: every cycle of the biosculpter pod.\n - Growth: gestate an embryo or speed up a child's growth.\n\nHaulers keep the cum tank filled. The machine breaks the cum down on the way in, so what the tank really holds is pure DNA (1 cum = 1 DNA). A prisoner's DNA can also be extracted, which kills them. The more complex the occupant's genes, the more DNA it uses. DNA in the tank can't be taken out, and is lost if the machine is dismantled or destroyed.\n\nSelect a colonist and right-click the gene sculpter to use it, or right-click a prisoner to extract their DNA.</description>
     <thingClass>GeneticMastery.Building_GeneSculpter</thingClass>
     <containedPawnsSelectable>true</containedPawnsSelectable>
     <graphicData>
@@ -130,6 +130,16 @@
         <iconPath>Things/Building/Misc/GeneExtractor/GeneExtractor_south</iconPath>
         <durationDays>0.3333333</durationDays>
       </li>
+      <!-- lengthFactor: in gene cycles of 8 hours, so 2 days -->
+      <li Class="GeneticMastery.CompProperties_BiosculpterPod_GeneCycle">
+        <compClass>GeneticMastery.CompBiosculpterPod_ImplantXenogermCycle</compClass>
+        <key>gm_implantXenogerm</key>
+        <label>implant xenogerm</label>
+        <description>Implant a whole xenogerm: the occupant becomes its xenotype. It replaces all their xenogenes. No surgeon is needed, and there is no coma afterwards. The xenogerm is used up.</description>
+        <iconPath>Things/Item/Special/Xenogerm</iconPath>
+        <durationDays>2</durationDays>
+        <lengthFactor>6</lengthFactor>
+      </li>
       <li Class="GeneticMastery.CompProperties_BiosculpterPod_GeneCycle">
         <compClass>GeneticMastery.CompBiosculpterPod_ExtractDnaCycle</compClass>
         <key>gm_extractDna</key>
@@ -146,6 +156,7 @@
     <descriptionHyperlinks>
       <ThingDef>Cumpilation_Cum</ThingDef>
       <ThingDef>Genepack</ThingDef>
+      <ThingDef>Xenogerm</ThingDef>
     </descriptionHyperlinks>
   </ThingDef>
 

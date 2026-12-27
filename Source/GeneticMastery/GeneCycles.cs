@@ -11,6 +11,8 @@ namespace GeneticMastery
 	/// <summary>Properties for our own cycles. The vanilla base class has no public constructor.</summary>
 	public class CompProperties_BiosculpterPod_GeneCycle : CompProperties_BiosculpterPod_BaseCycle
 	{
+		/// <summary>Length in gene cycles (the cycle length setting).</summary>
+		public float lengthFactor = 1f;
 	}
 
 	/// <summary>
@@ -65,26 +67,41 @@ namespace GeneticMastery
 	}
 
 	/// <summary>
-	/// Adds the genes of a genepack to the occupant as xenogenes, next to the ones they have. The genepack is used up. The
-	/// pawn fetches it (from the ground or a gene bank), loads it and climbs in (<see cref="JobDriver_ImplantGenepack"/>).
-	/// An interrupted cycle leaves the genepack inside: it can be used again or ejected, and drops out with the building.
+	/// A gene cycle that uses up an item (a genepack or a xenogerm). The pawn fetches it, loads it and climbs in
+	/// (<see cref="JobDriver_ImplantGenepack"/>). An interrupted cycle leaves the item inside: it can be used again or
+	/// ejected, and drops out with the building.
 	/// </summary>
-	public class CompBiosculpterPod_ImplantGenepackCycle : CompBiosculpterPod_GeneCycle, IThingHolder
+	public abstract class CompBiosculpterPod_ItemCycle : CompBiosculpterPod_GeneCycle, IThingHolder
 	{
-		private ThingOwner<Thing> holder;
+		protected ThingOwner<Thing> holder;
 
-		public CompBiosculpterPod_ImplantGenepackCycle()
+		protected CompBiosculpterPod_ItemCycle()
 		{
 			holder = new ThingOwner<Thing>(this, true, LookMode.Deep, true);
 		}
 
-		public Genepack? Loaded => holder.Count > 0 ? holder[0] as Genepack : null;
+		public Thing? LoadedThing => holder.Count > 0 ? holder[0] : null;
+
+		public abstract bool Accepts(Thing thing);
+		protected abstract string HolderSaveKey { get; }
+		protected abstract string EjectLabelKey { get; }
 
 		public ThingOwner GetDirectlyHeldThings() => holder;
 		public void GetChildHolders(List<IThingHolder> outChildren) =>
 			ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
 
 		public void Load(Thing item) => holder.TryAddOrTransfer(item, false);
+
+		/// <summary>The shared rules, without the ones about the loaded item.</summary>
+		protected string? PawnReason(Pawn hauler, Pawn biosculptee) => base.CannotUseReason(hauler, biosculptee);
+
+		/// <summary>Sends the pawn to fetch the item (from the ground, or out of the gene bank) and climb in with it.</summary>
+		protected void OrderFetch(Pawn pawn, Thing item, Thing? bank)
+		{
+			Job job = JobMaker.MakeJob(GMDefOf.GM_ImplantGenepack, item, parent, bank);
+			job.count = 1;
+			pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc, false);
+		}
 
 		private void DropLoaded(IntVec3 cell, Map? map)
 		{
@@ -93,6 +110,64 @@ namespace GeneticMastery
 				holder.TryDropAll(cell, map, ThingPlaceMode.Near, null, null, true);
 			}
 		}
+
+		// ===== The loaded item =====
+
+		public override string? CompInspectStringExtra() =>
+			LoadedThing is { } item ? "GM_LoadedGenepack".Translate(item.LabelCap).Resolve() : null;
+
+		public override IEnumerable<Gizmo> CompGetGizmosExtra()
+		{
+			if (LoadedThing is not { } item || parent.Faction != Faction.OfPlayer || Pod.State == BiosculpterPodState.Occupied)
+			{
+				yield break;
+			}
+			yield return new Command_Action
+			{
+				defaultLabel = EjectLabelKey.Translate(),
+				defaultDesc = "GM_EjectGenepackDesc".Translate(item.LabelCap),
+				icon = item.def.uiIcon,
+				action = () => DropLoaded(parent.InteractionCell, parent.Map),
+			};
+		}
+
+		public override void PostDestroy(DestroyMode mode, Map previousMap)
+		{
+			base.PostDestroy(mode, previousMap);
+			DropLoaded(parent.Position, previousMap);
+		}
+
+		public override void PostDeSpawn(Map map, DestroyMode mode)
+		{
+			base.PostDeSpawn(map, mode);
+			// Uninstalled (minified): drop the item rather than carry it along hidden.
+			if (mode != DestroyMode.Vanish)
+			{
+				DropLoaded(parent.Position, map);
+			}
+		}
+
+		public override void PostExposeData()
+		{
+			base.PostExposeData();
+			Scribe_Deep.Look(ref holder, HolderSaveKey, this);
+			if (Scribe.mode == LoadSaveMode.PostLoadInit && holder == null)
+			{
+				holder = new ThingOwner<Thing>(this, true, LookMode.Deep, true);
+			}
+		}
+	}
+
+	/// <summary>
+	/// Adds the genes of a genepack to the occupant as xenogenes, next to the ones they have. The genepack is used up.
+	/// </summary>
+	public class CompBiosculpterPod_ImplantGenepackCycle : CompBiosculpterPod_ItemCycle
+	{
+		public Genepack? Loaded => LoadedThing as Genepack;
+
+		public override bool Accepts(Thing thing) => thing is Genepack;
+		protected override string HolderSaveKey => "gmGenepack";
+		protected override string EjectLabelKey => "GM_EjectGenepack";
 
 		// ===== Rules and cost =====
 
@@ -122,13 +197,13 @@ namespace GeneticMastery
 		}
 
 		public override string? CannotUseReason(Pawn hauler, Pawn biosculptee) =>
-			base.CannotUseReason(hauler, biosculptee)
+			PawnReason(hauler, biosculptee)
 			?? (Loaded is { } pack ? GenepackReason(biosculptee, pack) : "GM_NoGenepackLoaded".Translate());
 
 		// ===== Choosing a genepack =====
 
 		public override FloatMenuOption? MenuOption(Pawn pawn) =>
-			ChooserOption(Props.label, base.CannotUseReason(pawn, pawn), () => ChooseGenepack(pawn));
+			ChooserOption(Props.label, PawnReason(pawn, pawn), () => ChooseGenepack(pawn));
 
 		/// <summary>Genepacks the pawn could use: already loaded, on the ground, or in a gene bank (then also the bank).</summary>
 		private IEnumerable<(Genepack pack, Thing? bank)> AvailableGenepacks(Pawn pawn)
@@ -193,9 +268,7 @@ namespace GeneticMastery
 				TryOrderEnter(pawn);
 				return;
 			}
-			Job job = JobMaker.MakeJob(GMDefOf.GM_ImplantGenepack, pack, parent, bank);
-			job.count = 1;
-			pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc, false);
+			OrderFetch(pawn, pack, bank);
 		}
 
 		public override void CycleCompleted(Pawn occupant)
@@ -212,52 +285,6 @@ namespace GeneticMastery
 			holder.ClearAndDestroyContents();
 			Messages.Message("GM_GenesImplanted".Translate(occupant.Named("PAWN"),
 				string.Join(", ", genes.Select(g => g.label))), occupant, MessageTypeDefOf.PositiveEvent);
-		}
-
-		// ===== The loaded genepack =====
-
-		public override string? CompInspectStringExtra() =>
-			Loaded is { } pack ? "GM_LoadedGenepack".Translate(pack.LabelCap).Resolve() : null;
-
-		public override IEnumerable<Gizmo> CompGetGizmosExtra()
-		{
-			if (Loaded is not { } pack || parent.Faction != Faction.OfPlayer || Pod.State == BiosculpterPodState.Occupied)
-			{
-				yield break;
-			}
-			yield return new Command_Action
-			{
-				defaultLabel = "GM_EjectGenepack".Translate(),
-				defaultDesc = "GM_EjectGenepackDesc".Translate(pack.LabelCap),
-				icon = pack.def.uiIcon,
-				action = () => DropLoaded(parent.InteractionCell, parent.Map),
-			};
-		}
-
-		public override void PostDestroy(DestroyMode mode, Map previousMap)
-		{
-			base.PostDestroy(mode, previousMap);
-			DropLoaded(parent.Position, previousMap);
-		}
-
-		public override void PostDeSpawn(Map map, DestroyMode mode)
-		{
-			base.PostDeSpawn(map, mode);
-			// Uninstalled (minified): drop the item rather than carry it along hidden.
-			if (mode != DestroyMode.Vanish)
-			{
-				DropLoaded(parent.Position, map);
-			}
-		}
-
-		public override void PostExposeData()
-		{
-			base.PostExposeData();
-			Scribe_Deep.Look(ref holder, "gmGenepack", this);
-			if (Scribe.mode == LoadSaveMode.PostLoadInit && holder == null)
-			{
-				holder = new ThingOwner<Thing>(this, true, LookMode.Deep, true);
-			}
 		}
 	}
 
@@ -471,7 +498,7 @@ namespace GeneticMastery
 	}
 
 	/// <summary>
-	/// Fetch the genepack in A (from the ground, or from the gene bank in C), carry it to the gene sculpter in B, load it,
+	/// Fetch the genepack or xenogerm in A (from the ground, or from the gene bank in C), carry it to the gene sculpter in B, load it,
 	/// and enter the implant cycle with vanilla's enter job.
 	/// </summary>
 	public class JobDriver_ImplantGenepack : JobDriver
@@ -531,15 +558,17 @@ namespace GeneticMastery
 			Toil enter = ToilMaker.MakeToil("LoadGenepackAndEnter");
 			enter.initAction = () =>
 			{
-				CompBiosculpterPod_ImplantGenepackCycle? cycle = Sculpter?.GetComp<CompBiosculpterPod_ImplantGenepackCycle>();
-				if (cycle == null || cycle.Loaded != null || pawn.carryTracker.CarriedThing is not Genepack carried)
+				Thing? carried = pawn.carryTracker.CarriedThing;
+				CompBiosculpterPod_ItemCycle? cycle = carried == null ? null
+					: Sculpter?.AllComps.OfType<CompBiosculpterPod_ItemCycle>().FirstOrDefault(c => c.Accepts(carried));
+				if (carried == null || cycle == null || cycle.LoadedThing != null)
 				{
 					EndJobWith(JobCondition.Incompletable);
 					return;
 				}
 				string label = carried.LabelShort;
 				cycle.Load(carried);
-				// If the pawn can't go in now, the genepack stays inside, to use or eject.
+				// If the pawn can't go in now, the item stays inside, to use or eject.
 				if (!cycle.TryOrderEnter(pawn))
 				{
 					Messages.Message("GM_CouldNotEnterPod".Translate(pawn.Named("PAWN"), label), Sculpter, MessageTypeDefOf.RejectInput, false);

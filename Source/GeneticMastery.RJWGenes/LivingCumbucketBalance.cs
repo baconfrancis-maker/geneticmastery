@@ -13,6 +13,7 @@ namespace GeneticMastery.RJWGenes
 	internal static class HarmonyInit
 	{
 		public const string CategoryLivingCumbucket = "GM.CumBalance.LivingCumbucket";
+		public const string CategoryFluidGenes = "GM.CumBalance.FluidGenes";
 
 		static HarmonyInit()
 		{
@@ -20,6 +21,7 @@ namespace GeneticMastery.RJWGenes
 			FluidReset.ReapplyGenes.Add(FluidGenes.Reapply);
 			Gene_RisingYield.FluidGeneFactors.Add(FluidGenes.Factor);
 			CumBalance.TryPatchCategory(harmony, typeof(HarmonyInit).Assembly, CategoryLivingCumbucket);
+			CumBalance.TryPatchCategory(harmony, typeof(HarmonyInit).Assembly, CategoryFluidGenes);
 		}
 	}
 

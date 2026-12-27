@@ -1,4 +1,3 @@
-using HarmonyLib;
 using RJW_Genes;
 using Verse;
 
@@ -10,9 +9,6 @@ namespace GeneticMastery.RJWGenes
 	/// </summary>
 	internal static class FluidGenes
 	{
-		private static readonly AccessTools.FieldRef<Gene_ChangeFluidAmount, bool> Applied =
-			AccessTools.FieldRefAccess<Gene_ChangeFluidAmount, bool>("has_been_fired");
-
 		/// <summary>What the active fluid genes multiply a penis by, for the huge balls gene.</summary>
 		internal static float Factor(Pawn pawn)
 		{
@@ -41,7 +37,7 @@ namespace GeneticMastery.RJWGenes
 					{
 						FluidUtility.MultiplyFluidAmountBy(pawn, FluidUtility.LookupFluidMultiplier(gene));
 					}
-					Applied(amount) = gene.Active;
+					FluidGeneMemory.Remember(amount, gene.Active);
 				}
 				else if (gene is Gene_ChangeFluidType type)
 				{

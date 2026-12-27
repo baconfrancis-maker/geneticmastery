@@ -3,10 +3,12 @@
 
   <!-- The Mad Scientist scenario's starting pawn: Biotech's mechanitor (mechlink, gear, Intellectual required),
        but always with the vanilla "mad scientist" childhood and adulthood (exiled over the Callos IX experiments),
-       and without the mechanitor's forced Recluse trait. FixedBackstories.cs makes sure both stick. -->
+       and without the mechanitor's forced Recluse trait. FixedBackstories.cs makes sure both stick.
+       Always male: the starting gene (huge balls) does nothing without a penis. -->
   <PawnKindDef ParentName="MechanitorBase">
     <defName>GM_MadScientist</defName>
     <label>mad scientist</label>
+    <fixedGender>Male</fixedGender>
     <fixedChildBackstories>
       <li>MadScientist47</li>
     </fixedChildBackstories>
@@ -14,6 +16,13 @@
       <li>MadScientist22</li>
     </fixedAdultBackstories>
     <forcedTraits Inherit="False" />
+    <!-- MechanitorBase's clothes without the airwire headset (random headgear is off there already) -->
+    <apparelRequired Inherit="False">
+      <li>Apparel_FlakVest</li>
+      <li>Apparel_Duster</li>
+      <li>Apparel_CollarShirt</li>
+      <li>Apparel_Pants</li>
+    </apparelRequired>
   </PawnKindDef>
 
 </Defs>

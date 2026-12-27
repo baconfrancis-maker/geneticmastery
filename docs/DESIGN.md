@@ -66,8 +66,10 @@ The vanilla buildings are untouched again.
   complexity point. Prisoners only, adults only, confirmed first; colonists react as to organ harvesting.
 - **DNA rush:** the former cum rush, same numbers: 100 DNA, +25%, at most 8. Cycle speed, or learning for a growing child.
 - **Vanilla's cycles are all there**, other mods' included. Minors only get gene work and healing.
-- **Dropped (author):** putting other pawns into cycles (a xenogerm by vanilla surgery is enough for prisoners), and the
-  xenogerm cycle for our own pawns ("just one gene at a time").
+- **Dropped (author):** putting other pawns into cycles (a xenogerm by vanilla surgery is enough for prisoners).
+- **Xenogerm cycle:** dropped at first ("just one gene at a time"), back on 2026-12-26 (author): vanilla needs a second pawn
+  for the surgery, so the lone scientist could never get a custom xenotype. Replaces all xenogenes, as in vanilla. 2 days,
+  no coma, and 3 x the implant price per point, so gene implants keep their use.
 - **Look:** the vanilla pod, handle and all, with the growth vat's glass over its window. When idle, the window
   shows the cum tank's level as white fluid, relative to the **target level** (author, picked from four drafts). Full and
   glowing while an adult is in a cycle, red during a DNA extraction, clear glass while growing someone.
@@ -194,6 +196,8 @@ Decided 2026-12-08:
   didn't want to depend on rjw-genes: +0.5 fluid multiplier per day up to x5 (theirs: x1.05 per day up to x100), written to the part,
   which avoids the transplant problem of their one-time fluid genes. Steel: the scientist can't mine, so four pieces of
   shuttle wreckage give 150 each. A starting tunneler was rejected as too much; wanting one is the goal.
+  The scientist is always male (author): a woman can't use the gene or make cum.
+  No airwire headset either (author), unlike the Mechanitor start.
 
 - **Huge balls (2026-12-26, author):** first "rising yield", +1 a day up to x20. Renamed for the story: evergrowth is the
   gene for the dick, ours the one for the balls (there is no such body part, so the effect is on the penis). Made weaker,

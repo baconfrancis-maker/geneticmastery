@@ -26,6 +26,7 @@ Modders and the curious: see [docs/TECHNICAL.md](docs/TECHNICAL.md) for how it w
 | **Gene fabrication** | The vanilla gene assembler gets a Bills tab: turn cum into a genepack holding **any single gene**. |
 | **Gene sculpter** | A new machine: biosculpter pod and growth vat in one. It needs no nutrition and binds to nobody; it runs on DNA. |
 | **Implant gene** | An 8-hour cycle that **adds** a genepack's genes to a pawn, keeping the genes they already have. |
+| **Implant xenogerm** | A 2-day cycle that turns a pawn into a custom xenotype. No surgeon needed, so it works for a lone colonist. |
 | **Remove gene** | An 8-hour cycle that removes one gene, xenogene or germline. |
 | **Cum tank** | Haulers keep it filled. What it really stores is the DNA in the cum: 1 cum = 1 DNA. |
 | **DNA extraction** | Short on cum? Extract a prisoner's DNA into the tank. It kills them. |
@@ -103,6 +104,7 @@ The more genes a pawn has, the more DNA they need:
 | What | DNA |
 |---|---|
 | Gene implant | 10 per point of the pawn's **total complexity after the implant** |
+| Xenogerm implant | 30 per point: the pawn's germline plus the xenogerm's genes |
 | Gene removal | as much as fabricating that gene costs in cum |
 | Biosculpting cycle | 10 per point of complexity, at least 50 |
 | Growing a child | 10 per point of complexity **per day**, at least 50 per day |
@@ -118,6 +120,9 @@ lists every cycle; the ones that can't start are greyed out with the reason.
 - **Implant gene:** pick a genepack from the ground or a gene bank. The pawn fetches it and climbs in. Eight
   hours later they have its genes as xenogenes, and the genepack is used up. Unlike a xenogerm, an implant **adds** genes
   instead of replacing them, so you can keep stacking. The vanilla metabolism limit (−5) still applies.
+- **Implant xenogerm:** assemble a xenogerm at the gene assembler (that is where you name the xenotype), then pick it here. The
+  pawn carries it in and comes out two days later as the new xenotype, without a coma. As in vanilla, it **replaces all
+  their xenogenes**, so put every gene you want to keep in the xenogerm.
 - **Remove gene:** pick one of the pawn's genes. Xenogenes and germline (native) genes are both listed, each marked.
 - **Biosculpting:** every cycle of the vanilla pod, including those other mods add to it, such as Cumpilation's *fluid
   increase*. Pawns who aren't adults only get the gene and healing cycles.
@@ -162,7 +167,7 @@ backstories: +8 Social in total.
 A variant of Biotech's *The Mechanitor* start. You were tried as an enemy of the people for your "inhumane" work, and
 escaped to a new world with two mechanoids.
 
-- **One mechanitor** with the vanilla *mad scientist* childhood and adulthood. The childhood comes with the
+- **One mechanitor**, always male (the starting gene needs a penis), with the vanilla *mad scientist* childhood and adulthood. The childhood comes with the
   **Psychopath** trait. The adulthood gives Intellectual, Shooting, Medical and Crafting, but disables hauling and
   mining: let the lifter haul. The Mechanitor start's forced Recluse trait is removed.
 - **Mechanoids:** a lifter and an agrihand.
@@ -236,6 +241,7 @@ Options → Mod settings → **Genetic Mastery**. Every slider shows its default
 | Biosculpting: least DNA per cycle | 50 |
 | Growth: DNA per complexity point per day | 10 (0 = free) |
 | DNA extraction: base / per trait / per complexity point | 100 / 25 / 10 |
+| Xenogerm implant: price compared with a gene implant | x3 |
 | Removal: cost as a share of the fabrication cost | 100% (0% = free) |
 | Cum tank size | 5000 |
 | Huge balls gene: growth per day / maximum | +0.5 / x5 |
@@ -262,6 +268,8 @@ once that mod fixes it:
   an orgasm, so a quick second orgasm still got the full blue balls bonus. Now it changes at once.
 - **Fluid reset keeps active genes** (Cumpilation, RJW Genes): the cycle used to wipe the bonus of fluid genes the pawn
   still has, and of blue balls and lecithin. Now it applies them again, also on a transplanted penis.
+- **Fluid genes take their bonus back** (RJW Genes): after reloading a save, removing *much fluid* or *very much fluid* left
+  the bonus behind, and adding the gene again multiplied it a second time. Now it is remembered in the save.
 - **Cum buckets share one orgasm** (Cumpilation): every bucket in range used to get the whole orgasm, so more
   buckets meant more cum. Now it is made once and shared.
 - **Overflowing cumflation is collected** (Cumpilation): the excess a pawn sprays out over full cumflation was
