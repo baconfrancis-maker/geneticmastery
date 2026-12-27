@@ -209,6 +209,8 @@ Decided 2026-12-08:
   heavily modified by other mods already and reaches the 1000 cap without us, so the gene now works on the recharge: blue
   balls and drained run 4 times as fast. More cum over time, the same maximum per orgasm. Sex drive is not raised directly,
   but fuller blue balls raise it through Cumpilation (up to x1.7), which suits the gene. Metabolism 0 instead of -1.
+  In the reproduction category with its own icon (a refilling drop): the vanilla fertile icon suggested fertility, which it
+  has nothing to do with. Combining it with sterile is allowed on purpose.
 - **Hypervirility (2026-12-27, author):** a drug with exactly the gene's effect for 3 days, modelled on Cumpilation's lecithin:
   same ingredients, not addictive, small overdose risk. A second dose adds 3 days, not strength. Gene and drug do add up (author): x7, full in about 14 hours, for a very active
   producer who also needs the sex drive to use it. Only followers of Genetic Mastery can make it (author, for the story);

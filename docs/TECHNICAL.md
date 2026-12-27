@@ -18,7 +18,7 @@ Source/GeneticMastery.Onahole/ RJW Onahole Extension integration project (cum ba
 Source/GeneticMastery.RJWGenes/ RJW Genes integration project (cum balance)
 Source/Directory.Build.props shared 1.7 build settings
 Tools/ApiDump/               lists real 1.7 game API from metadata (types, members, signatures, private ones too)
-Tools/IconTool/              icon helpers: background removal/crop/resize (logo), make_mod_icon.py (ModIcon.png from the logo), make_sculpter_screens.py
+Tools/IconTool/              icon helpers: background removal/crop/resize (logo), make_mod_icon.py (ModIcon.png from the logo), make_sculpter_screens.py, make_virile_icon.py
 docs/                        DESIGN.md (decisions), TECHNICAL.md (this file)
 ```
 

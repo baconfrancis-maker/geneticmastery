@@ -61,9 +61,9 @@
     <defName>GM_RisingYield</defName>
     <label>virile</label>
     <description>The testicles of an adult carrier are oversized and never stop working. They swell up again within a day of being emptied, four times as fast as normal, and recover from overuse just as quickly.\n\nHas no effect on carriers without a penis.</description>
-    <iconPath>UI/Icons/Genes/Gene_Fertile</iconPath>
+    <iconPath>GeneticMastery/Genes/Virile</iconPath>
     <geneClass>GeneticMastery.Gene_RisingYield</geneClass>
-    <displayCategory>Miscellaneous</displayCategory>
+    <displayCategory>Reproduction</displayCategory>
     <displayOrderInCategory>1102</displayOrderInCategory>
     <biostatCpx>2</biostatCpx>
     <biostatMet>0</biostatMet>
