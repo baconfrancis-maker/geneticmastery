@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The Mad Scientist's shuttle comes down in two parts, 3 pieces each (IncidentWorker_ShuttleDebris.cs). Started by the
+       scenario on day 2 and 3; baseChance 0, so a storyteller never picks them. Two defs, because a scenario doesn't expect
+       the same incident twice, and for the second letter. -->
+  <IncidentDef Name="GM_ShuttleDebrisBase" Abstract="True">
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>GeneticMastery.IncidentWorker_ShuttleDebris</workerClass>
+    <baseChance>0</baseChance>
+    <letterDef>PositiveEvent</letterDef>
+  </IncidentDef>
+
+  <IncidentDef ParentName="GM_ShuttleDebrisBase">
+    <defName>GM_ShuttleDebris</defName>
+    <label>shuttle debris</label>
+    <letterLabel>Shuttle debris</letterLabel>
+    <letterText>The first pieces of the shuttle you stole have fallen out of orbit and are coming down nearby.\n\nThey will not fly again, but the hull is good steel. Deconstruct the wreckage to salvage it.</letterText>
+  </IncidentDef>
+
+  <IncidentDef ParentName="GM_ShuttleDebrisBase">
+    <defName>GM_ShuttleDebrisLast</defName>
+    <label>last shuttle debris</label>
+    <letterLabel>Last shuttle debris</letterLabel>
+    <letterText>The rest of your shuttle is coming down nearby. Nothing of it is left in orbit now, and nothing that could lead a court to you.\n\nDeconstruct the wreckage to salvage the steel.</letterText>
+  </IncidentDef>
+
+</Defs>

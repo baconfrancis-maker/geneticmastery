@@ -13,15 +13,16 @@ namespace GeneticMastery.RJWGenes
 	internal static class HarmonyInit
 	{
 		public const string CategoryLivingCumbucket = "GM.CumBalance.LivingCumbucket";
-		public const string CategoryFluidGenes = "GM.CumBalance.FluidGenes";
+		public const string CategoryPawnFluid = "GM.CumBalance.PawnFluidGenes";
 
 		static HarmonyInit()
 		{
 			var harmony = new Harmony("baconfrancis.geneticmastery.rjwgenes");
-			FluidReset.ReapplyGenes.Add(FluidGenes.Reapply);
-			Gene_RisingYield.FluidGeneFactors.Add(FluidGenes.Factor);
 			CumBalance.TryPatchCategory(harmony, typeof(HarmonyInit).Assembly, CategoryLivingCumbucket);
-			CumBalance.TryPatchCategory(harmony, typeof(HarmonyInit).Assembly, CategoryFluidGenes);
+			if (CumBalance.TryPatchCategory(harmony, typeof(HarmonyInit).Assembly, CategoryPawnFluid))
+			{
+				PawnFluid.ExtraFactors.Add(PawnFluidGenes.Factor);
+			}
 		}
 	}
 

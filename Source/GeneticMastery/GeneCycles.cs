@@ -174,12 +174,9 @@ namespace GeneticMastery
 		private static List<GeneDef> NewGenes(Pawn pawn, Genepack pack) =>
 			pack.GeneSet.GenesListForReading.Where(g => !pawn.genes.HasXenogene(g)).ToList();
 
-		/// <summary>10 DNA x the pawn's total complexity after the implant (metabolism not counted), at least 10.</summary>
-		public static int ImplantCost(Pawn pawn, Genepack pack)
-		{
-			int perPoint = GeneticMasteryMod.Settings.implantCumPerPoint;
-			return Math.Max(perPoint, (GeneSculpting.Complexity(pawn) + NewGenes(pawn, pack).Sum(g => g.biostatCpx)) * perPoint);
-		}
+		/// <summary>Counts as one day of work on the pawn's total complexity after the implant.</summary>
+		public static int ImplantCost(Pawn pawn, Genepack pack) =>
+			GeneSculpting.Price(GeneSculpting.Complexity(pawn) + NewGenes(pawn, pack).Sum(g => g.biostatCpx), 1f);
 
 		public override int DnaCostFor(Pawn pawn) => Loaded is { } pack && pawn.genes != null ? ImplantCost(pawn, pack) : 0;
 
@@ -243,8 +240,8 @@ namespace GeneticMastery
 			{
 				int cost = ImplantCost(pawn, pack);
 				string where = pack == Loaded ? "GM_InSculpter".Translate() : bank != null ? "GM_InGeneBank".Translate() : "";
-				string label = pack.LabelCap + (where.NullOrEmpty() ? "" : " (" + where + ")") + " - " + "GM_DnaCost".Translate(cost);
-				string? reason = GenepackReason(pawn, pack) ?? Pod.Tank.TooLowReason(cost);
+				string label = pack.LabelCap + (where.NullOrEmpty() ? "" : " (" + where + ")") + " - " + Pod.Tank.CostLabel(cost);
+				string? reason = GenepackReason(pawn, pack) ?? Pod.Tank.StartReason(cost);
 				if (reason != null)
 				{
 					options.Add(new FloatMenuOption(label + ": " + reason, null, pack, Color.white));
@@ -340,8 +337,8 @@ namespace GeneticMastery
 				{
 					GeneDef def = g.def;
 					int cost = GeneFabrication.RemovalCost(def);
-					string label = def.LabelCap + " (" + KindLabel(fromGermline) + ") - " + "GM_DnaCost".Translate(cost);
-					string? reason = Pod.Tank.TooLowReason(cost);
+					string label = def.LabelCap + " (" + KindLabel(fromGermline) + ") - " + Pod.Tank.CostLabel(cost);
+					string? reason = Pod.Tank.StartReason(cost);
 					options.Add(reason != null
 						? new FloatMenuOption(label + ": " + reason, null, def.Icon, def.IconColor)
 						: new FloatMenuOption(label, () => OrderRemoval(pawn, def, fromGermline), def.Icon, def.IconColor));
@@ -404,6 +401,8 @@ namespace GeneticMastery
 	public class CompBiosculpterPod_ExtractDnaCycle : CompBiosculpterPod_GeneCycle
 	{
 		public override int DnaCostFor(Pawn pawn) => 0;
+
+		public int TankRoom => Mathf.Max(0, Mathf.FloorToInt(Pod.Tank.Props.fuelCapacity - Pod.Tank.Fuel));
 
 		public override FloatMenuOption? MenuOption(Pawn pawn) => null;
 
@@ -492,7 +491,8 @@ namespace GeneticMastery
 			}
 			yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(label, () =>
 				Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
-					"GM_ExtractConfirm".Translate(clickedPawn.Named("PAWN"), GeneSculpting.ExtractionYield(clickedPawn)),
+					"GM_ExtractConfirm".Translate(clickedPawn.Named("PAWN"), GeneSculpting.ExtractionYield(clickedPawn),
+						cycle!.TankRoom),
 					() => cycle!.Order(hauler, clickedPawn), true)), revalidateClickTarget: clickedPawn), hauler, clickedPawn);
 		}
 	}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Effect of the drug hypervirility: the "virile" gene for 3 days (Virile.cs). No maximum severity, like Cumpilation's
+       lecithin, so a dose taken early adds its 3 days instead of being wasted. -->
+  <HediffDef>
+    <defName>GM_Hypervirility</defName>
+    <label>hypervirility</label>
+    <labelNoun>hypervirility</labelNoun>
+    <description>A drug drives the testicles to work four times as fast. They swell up again within a day of being emptied, and recover from overuse just as quickly. Together with the virile gene they work seven times as fast. Has no effect on someone without a penis.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.9, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <initialSeverity>1</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <!-- 3 days per dose -->
+        <severityPerDay>-0.3333</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+      <li Class="GeneticMastery.HediffCompProperties_Virile" />
+    </comps>
+  </HediffDef>
+
+</Defs>

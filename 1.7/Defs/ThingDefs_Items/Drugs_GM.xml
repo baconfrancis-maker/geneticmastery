@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Modelled on Cumpilation's lecithin: same ingredients, work, value and overdose risk, not addictive.
+       Unlike lecithin, only followers of Genetic Mastery know how to make it.
+       Vanilla's yayo graphic, tinted, like lecithin. -->
+  <ThingDef ParentName="MakeableDrugBase">
+    <defName>GM_HypervirilityDrug</defName>
+    <label>hypervirility</label>
+    <description>A supplement for the testicles. For 3 days they swell up again within a day of being emptied, four times as fast as normal, and recover from overuse just as quickly. It is not addictive.\n\nThe formula is a secret. No trader has ever heard of it.\n\nAdds to the virile gene: together they work seven times as fast. A second dose lasts longer, but isn't stronger. Only works on adults with a penis.</description>
+    <descriptionHyperlinks>
+      <HediffDef>GM_Hypervirility</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/Drug/Yayo</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(175, 205, 250)</color>
+      <drawSize>0.65</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <!-- A secret of the Mad Scientist: nobody buys or sells it. SecretDrug (Virile.cs) keeps it out of random loot too. -->
+    <tradeability>None</tradeability>
+    <tradeTags Inherit="False" />
+    <statBases>
+      <WorkToMake>250</WorkToMake>
+      <MarketValue>14</MarketValue>
+      <Mass>0.05</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <minRewardCount>10</minRewardCount>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <foodType>Processed</foodType>
+      <baseIngestTicks>400</baseIngestTicks>
+      <nurseable>true</nurseable>
+      <ingestHoldUsesTable>false</ingestHoldUsesTable>
+      <ingestCommandString>Take {0}</ingestCommandString>
+      <ingestReportString>Taking {0}.</ingestReportString>
+      <useEatingSpeedStat>false</useEatingSpeedStat>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>GM_Hypervirility</hediffDef>
+          <severity>1.0</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <soundWorking>Recipe_Drug</soundWorking>
+      <displayPriority>1851</displayPriority>
+      <!-- Only craftable with our meme. Cleared by GMSettings.ApplyToDefs while the "needs the meme" setting is off. -->
+      <memePrerequisitesAny>
+        <li>GM_GeneticMastery</li>
+      </memePrerequisitesAny>
+    </recipeMaker>
+    <costList>
+      <Steel>3</Steel>
+      <MedicineHerbal>2</MedicineHerbal>
+      <Neutroamine>3</Neutroamine>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <addictiveness>0</addictiveness>
+        <listOrder>1002</listOrder>
+        <overdoseSeverityOffset>
+          <min>0.08</min>
+          <max>0.14</max>
+        </overdoseSeverityOffset>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

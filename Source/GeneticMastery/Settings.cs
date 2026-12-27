@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -16,23 +17,20 @@ namespace GeneticMastery
 		// Gene sculpter
 		public const bool DefaultRequireMeme = true;
 		public const float DefaultCycleHours = 8f;
-		public const int DefaultRushCumPerStep = 100;
+		public const float DefaultRushCostFactor = 1f;
 		public const int DefaultRushMaxSteps = 8;
-		public const int DefaultImplantCumPerPoint = 10;
-		public const float DefaultXenogermCostFactor = 3f;
+		public const int DefaultDnaPerPoint = 10;
+		public const int DefaultMinComplexity = 5;
+		public const float DefaultXenogermDays = 3f;
 		public const float DefaultRemovalCostFactor = 1f;
-		public const int DefaultTankCapacity = 5000;
-		public const int DefaultMinBodyCycleCost = 50;
-		public const float DefaultGrowthDnaPerPoint = 10f;
+		public const int DefaultTankCapacity = 1000;
 		public const int DefaultExtractionBase = 100;
 		public const int DefaultExtractionPerTrait = 25;
 		public const int DefaultExtractionPerPoint = 10;
 
-		// Huge balls gene (GM_RisingYield)
-		public const float DefaultYieldPerDay = 0.5f;
-		public const float DefaultYieldMax = 5f;
-		public float yieldPerDay = DefaultYieldPerDay;
-		public float yieldMax = DefaultYieldMax;
+		// Virile gene (GM_RisingYield) and the drug hypervirility
+		public const float DefaultVirileSpeed = 4f;
+		public float virileSpeed = DefaultVirileSpeed;
 
 		public int cumPerPoint = DefaultCumPerPoint;
 		public int minCumCost = DefaultMinCumCost;
@@ -40,14 +38,13 @@ namespace GeneticMastery
 		public int fabricationWork = DefaultFabricationWork;
 		public bool requireMeme = DefaultRequireMeme;
 		public float cycleHours = DefaultCycleHours;
-		public int rushCumPerStep = DefaultRushCumPerStep;
+		public float rushCostFactor = DefaultRushCostFactor;
 		public int rushMaxSteps = DefaultRushMaxSteps;
-		public int implantCumPerPoint = DefaultImplantCumPerPoint;
-		public float xenogermCostFactor = DefaultXenogermCostFactor;
+		public int dnaPerPoint = DefaultDnaPerPoint;
+		public int minComplexity = DefaultMinComplexity;
+		public float xenogermDays = DefaultXenogermDays;
 		public float removalCostFactor = DefaultRemovalCostFactor;
 		public int tankCapacity = DefaultTankCapacity;
-		public int minBodyCycleCost = DefaultMinBodyCycleCost;
-		public float growthDnaPerPoint = DefaultGrowthDnaPerPoint;
 		public int extractionBase = DefaultExtractionBase;
 		public int extractionPerTrait = DefaultExtractionPerTrait;
 		public int extractionPerPoint = DefaultExtractionPerPoint;
@@ -61,15 +58,14 @@ namespace GeneticMastery
 		public bool cbMutualMasturbation = true;
 		public bool cbSpill = true;
 		public bool cbFilthCap = true;
-		public bool cbFluidFactorRefresh = true;
-		public bool cbFluidReset = true;
-		public bool cbFluidGenes = true;
 		public const int DefaultMaxCumFilth = 300;
 		public int maxCumFilth = DefaultMaxCumFilth;
 		public const int DefaultMaxCumPerDevice = 250;
 		public int maxCumPerDevice = DefaultMaxCumPerDevice;
 		public const int DefaultMaxCumPerOrgasm = 1000;
 		public int maxCumPerOrgasm = DefaultMaxCumPerOrgasm;
+		public const int DefaultFluidIncreaseDays = 10;
+		public int fluidIncreaseDays = DefaultFluidIncreaseDays;
 		public const float DefaultSpillEfficiency = 0.75f;
 		public const float DefaultOverflowAllowance = 0.25f;
 		public float spillEfficiency = DefaultSpillEfficiency;
@@ -77,29 +73,28 @@ namespace GeneticMastery
 
 		public void Reset()
 		{
-			yieldPerDay = DefaultYieldPerDay;
-			yieldMax = DefaultYieldMax;
+			virileSpeed = DefaultVirileSpeed;
 			cumPerPoint = DefaultCumPerPoint;
 			minCumCost = DefaultMinCumCost;
 			architeMultiplier = DefaultArchiteMultiplier;
 			fabricationWork = DefaultFabricationWork;
 			requireMeme = DefaultRequireMeme;
 			cycleHours = DefaultCycleHours;
-			rushCumPerStep = DefaultRushCumPerStep;
+			rushCostFactor = DefaultRushCostFactor;
 			rushMaxSteps = DefaultRushMaxSteps;
-			implantCumPerPoint = DefaultImplantCumPerPoint;
-			xenogermCostFactor = DefaultXenogermCostFactor;
+			dnaPerPoint = DefaultDnaPerPoint;
+			minComplexity = DefaultMinComplexity;
+			xenogermDays = DefaultXenogermDays;
 			removalCostFactor = DefaultRemovalCostFactor;
 			tankCapacity = DefaultTankCapacity;
-			minBodyCycleCost = DefaultMinBodyCycleCost;
-			growthDnaPerPoint = DefaultGrowthDnaPerPoint;
 			extractionBase = DefaultExtractionBase;
 			extractionPerTrait = DefaultExtractionPerTrait;
 			extractionPerPoint = DefaultExtractionPerPoint;
-			cbBucketSplit = cbOverflowCapture = cbOnaholeBed = cbLivingCumbucket = cbMutualMasturbation = cbSpill = cbFilthCap = cbFluidFactorRefresh = cbFluidReset = cbFluidGenes = true;
+			cbBucketSplit = cbOverflowCapture = cbOnaholeBed = cbLivingCumbucket = cbMutualMasturbation = cbSpill = cbFilthCap = true;
 			maxCumFilth = DefaultMaxCumFilth;
 			maxCumPerDevice = DefaultMaxCumPerDevice;
 			maxCumPerOrgasm = DefaultMaxCumPerOrgasm;
+			fluidIncreaseDays = DefaultFluidIncreaseDays;
 			spillEfficiency = DefaultSpillEfficiency;
 			overflowAllowance = DefaultOverflowAllowance;
 		}
@@ -107,22 +102,20 @@ namespace GeneticMastery
 		public override void ExposeData()
 		{
 			base.ExposeData();
-			Scribe_Values.Look(ref yieldPerDay, "yieldPerDay", DefaultYieldPerDay);
-			Scribe_Values.Look(ref yieldMax, "yieldMax", DefaultYieldMax);
+			Scribe_Values.Look(ref virileSpeed, "virileSpeed", DefaultVirileSpeed);
 			Scribe_Values.Look(ref cumPerPoint, "cumPerPoint", DefaultCumPerPoint);
 			Scribe_Values.Look(ref minCumCost, "minCumCost", DefaultMinCumCost);
 			Scribe_Values.Look(ref architeMultiplier, "architeMultiplier", DefaultArchiteMultiplier);
 			Scribe_Values.Look(ref fabricationWork, "fabricationWork", DefaultFabricationWork);
 			Scribe_Values.Look(ref requireMeme, "requireMeme", DefaultRequireMeme);
 			Scribe_Values.Look(ref cycleHours, "cycleHours", DefaultCycleHours);
-			Scribe_Values.Look(ref rushCumPerStep, "rushCumPerStep", DefaultRushCumPerStep);
+			Scribe_Values.Look(ref rushCostFactor, "rushCostFactor", DefaultRushCostFactor);
 			Scribe_Values.Look(ref rushMaxSteps, "rushMaxSteps", DefaultRushMaxSteps);
-			Scribe_Values.Look(ref implantCumPerPoint, "implantCumPerPoint", DefaultImplantCumPerPoint);
-			Scribe_Values.Look(ref xenogermCostFactor, "xenogermCostFactor", DefaultXenogermCostFactor);
+			Scribe_Values.Look(ref dnaPerPoint, "dnaPerPoint", DefaultDnaPerPoint);
+			Scribe_Values.Look(ref minComplexity, "minComplexity", DefaultMinComplexity);
+			Scribe_Values.Look(ref xenogermDays, "xenogermDays", DefaultXenogermDays);
 			Scribe_Values.Look(ref removalCostFactor, "removalCostFactor", DefaultRemovalCostFactor);
 			Scribe_Values.Look(ref tankCapacity, "tankCapacity", DefaultTankCapacity);
-			Scribe_Values.Look(ref minBodyCycleCost, "minBodyCycleCost", DefaultMinBodyCycleCost);
-			Scribe_Values.Look(ref growthDnaPerPoint, "growthDnaPerPoint", DefaultGrowthDnaPerPoint);
 			Scribe_Values.Look(ref extractionBase, "extractionBase", DefaultExtractionBase);
 			Scribe_Values.Look(ref extractionPerTrait, "extractionPerTrait", DefaultExtractionPerTrait);
 			Scribe_Values.Look(ref extractionPerPoint, "extractionPerPoint", DefaultExtractionPerPoint);
@@ -133,12 +126,10 @@ namespace GeneticMastery
 			Scribe_Values.Look(ref cbMutualMasturbation, "cbMutualMasturbation", true);
 			Scribe_Values.Look(ref cbSpill, "cbSpill", true);
 			Scribe_Values.Look(ref cbFilthCap, "cbFilthCap", true);
-			Scribe_Values.Look(ref cbFluidFactorRefresh, "cbFluidFactorRefresh", true);
-			Scribe_Values.Look(ref cbFluidReset, "cbFluidReset", true);
-			Scribe_Values.Look(ref cbFluidGenes, "cbFluidGenes", true);
 			Scribe_Values.Look(ref maxCumFilth, "maxCumFilth", DefaultMaxCumFilth);
 			Scribe_Values.Look(ref maxCumPerDevice, "maxCumPerDevice", DefaultMaxCumPerDevice);
 			Scribe_Values.Look(ref maxCumPerOrgasm, "maxCumPerOrgasm", DefaultMaxCumPerOrgasm);
+			Scribe_Values.Look(ref fluidIncreaseDays, "fluidIncreaseDays", DefaultFluidIncreaseDays);
 			Scribe_Values.Look(ref spillEfficiency, "spillEfficiency", DefaultSpillEfficiency);
 			Scribe_Values.Look(ref overflowAllowance, "overflowAllowance", DefaultOverflowAllowance);
 		}
@@ -155,6 +146,14 @@ namespace GeneticMastery
 				if (recipe != null)
 				{
 					recipe.workAmount = fabricationWork;
+				}
+			}
+			// Both the single and the bulk recipe.
+			foreach (RecipeDef recipe in DefDatabase<RecipeDef>.AllDefs)
+			{
+				if (recipe.ProducedThingDef == GMDefOf.GM_HypervirilityDrug)
+				{
+					recipe.memePrerequisitesAny = requireMeme ? new List<MemeDef> { GMDefOf.GM_GeneticMastery } : null;
 				}
 			}
 			foreach (CompProperties props in GMDefOf.GM_GeneSculpter.comps)
@@ -192,7 +191,7 @@ namespace GeneticMastery
 		public override void DoSettingsWindowContents(Rect inRect)
 		{
 			GMSettings s = Settings;
-			var view = new Rect(0f, 0f, inRect.width - 20f, 1690f);
+			var view = new Rect(0f, 0f, inRect.width - 20f, 1590f);
 			Widgets.BeginScrollView(inRect, ref scroll, view, true);
 			var list = new Listing_Standard();
 			list.Begin(view);
@@ -208,30 +207,29 @@ namespace GeneticMastery
 			Heading(list, "GM_SettingsCycles");
 			list.CheckboxLabeled("GM_SettingRequireMeme".Translate(), ref s.requireMeme, "GM_SettingRequireMemeDesc".Translate(), 0f, 1f);
 			s.cycleHours = FloatSlider(list, "GM_SettingCycleHours", s.cycleHours, 0.25f, 24f, 0.25f, GMSettings.DefaultCycleHours, "{0} h");
-			s.rushCumPerStep = IntSlider(list, "GM_SettingRushCumPerStep", s.rushCumPerStep, 0, 1000, 10, GMSettings.DefaultRushCumPerStep);
 			s.rushMaxSteps = IntSlider(list, "GM_SettingRushMaxSteps", s.rushMaxSteps, 1, 20, 1, GMSettings.DefaultRushMaxSteps);
-			s.implantCumPerPoint = IntSlider(list, "GM_SettingImplantCumPerPoint", s.implantCumPerPoint, 0, 500, 5, GMSettings.DefaultImplantCumPerPoint);
-			s.xenogermCostFactor = FloatSlider(list, "GM_SettingXenogermCostFactor", s.xenogermCostFactor, 0f, 10f, 0.5f,
-				GMSettings.DefaultXenogermCostFactor, "x{0:0.#}");
+			s.rushCostFactor = FloatSlider(list, "GM_SettingRushCostFactor", s.rushCostFactor, 0f, 5f, 0.25f,
+				GMSettings.DefaultRushCostFactor, "x{0:0.##}");
+			s.dnaPerPoint = IntSlider(list, "GM_SettingDnaPerPoint", s.dnaPerPoint, 0, 100, 1, GMSettings.DefaultDnaPerPoint);
+			s.minComplexity = IntSlider(list, "GM_SettingMinComplexity", s.minComplexity, 1, 30, 1, GMSettings.DefaultMinComplexity);
+			s.xenogermDays = FloatSlider(list, "GM_SettingXenogermDays", s.xenogermDays, 0f, 10f, 0.5f,
+				GMSettings.DefaultXenogermDays, "{0:0.#}");
 			s.removalCostFactor = FloatSlider(list, "GM_SettingRemovalCostFactor", s.removalCostFactor, 0f, 5f, 0.25f,
 				GMSettings.DefaultRemovalCostFactor, "{0:P0}");
-			s.tankCapacity = IntSlider(list, "GM_SettingTankCapacity", s.tankCapacity, 500, 20000, 500, GMSettings.DefaultTankCapacity);
-			s.minBodyCycleCost = IntSlider(list, "GM_SettingMinBodyCycleCost", s.minBodyCycleCost, 0, 1000, 10, GMSettings.DefaultMinBodyCycleCost);
-			s.growthDnaPerPoint = FloatSlider(list, "GM_SettingGrowthDnaPerPoint", s.growthDnaPerPoint, 0f, 50f, 1f,
-				GMSettings.DefaultGrowthDnaPerPoint, "{0:0.##}");
+			s.tankCapacity = IntSlider(list, "GM_SettingTankCapacity", s.tankCapacity, 500, 10000, 100, GMSettings.DefaultTankCapacity);
 			s.extractionBase = IntSlider(list, "GM_SettingExtractionBase", s.extractionBase, 0, 1000, 10, GMSettings.DefaultExtractionBase);
 			s.extractionPerTrait = IntSlider(list, "GM_SettingExtractionPerTrait", s.extractionPerTrait, 0, 200, 5, GMSettings.DefaultExtractionPerTrait);
 			s.extractionPerPoint = IntSlider(list, "GM_SettingExtractionPerPoint", s.extractionPerPoint, 0, 100, 5, GMSettings.DefaultExtractionPerPoint);
 
 			list.Gap(12f);
-			Heading(list, "GM_SettingsYield");
-			s.yieldPerDay = FloatSlider(list, "GM_SettingYieldPerDay", s.yieldPerDay, 0f, 10f, 0.25f, GMSettings.DefaultYieldPerDay, "+{0:0.##}");
-			s.yieldMax = FloatSlider(list, "GM_SettingYieldMax", s.yieldMax, 1f, 100f, 1f, GMSettings.DefaultYieldMax, "x{0:0}");
+			Heading(list, "GM_SettingsVirile");
+			s.virileSpeed = FloatSlider(list, "GM_SettingVirileSpeed", s.virileSpeed, 1f, 10f, 0.5f, GMSettings.DefaultVirileSpeed, "x{0:0.#}");
 
 			list.Gap(12f);
 			Heading(list, "GM_SettingsCumBalance");
 			list.Label("GM_SettingsCumBalanceDesc".Translate(), -1f, (string?)null);
 			s.maxCumPerOrgasm = IntSlider(list, "GM_SettingMaxCumPerOrgasm", s.maxCumPerOrgasm, 0, 5000, 50, GMSettings.DefaultMaxCumPerOrgasm);
+			s.fluidIncreaseDays = IntSlider(list, "GM_SettingFluidIncreaseDays", s.fluidIncreaseDays, 0, 100, 1, GMSettings.DefaultFluidIncreaseDays);
 			s.maxCumPerDevice = IntSlider(list, "GM_SettingMaxCumPerDevice", s.maxCumPerDevice, 0, 2000, 50, GMSettings.DefaultMaxCumPerDevice);
 			Check(list, "GM_SettingCbSpill", ref s.cbSpill);
 			s.spillEfficiency = FloatSlider(list, "GM_SettingSpillEfficiency", s.spillEfficiency, 0f, 1f, 0.05f,
@@ -243,9 +241,6 @@ namespace GeneticMastery
 			Check(list, "GM_SettingCbBucketSplit", ref s.cbBucketSplit);
 			Check(list, "GM_SettingCbOverflow", ref s.cbOverflowCapture);
 			Check(list, "GM_SettingCbMutualMasturbation", ref s.cbMutualMasturbation);
-			Check(list, "GM_SettingCbFluidFactorRefresh", ref s.cbFluidFactorRefresh);
-			Check(list, "GM_SettingCbFluidReset", ref s.cbFluidReset);
-			Check(list, "GM_SettingCbFluidGenes", ref s.cbFluidGenes);
 			Check(list, "GM_SettingCbOnaholeBed", ref s.cbOnaholeBed);
 			Check(list, "GM_SettingCbLivingCumbucket", ref s.cbLivingCumbucket);
 

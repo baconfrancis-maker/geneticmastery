@@ -27,7 +27,6 @@ namespace GeneticMastery
 		public const string CategoryOverflow = "GM.CumBalance.Overflow";
 		public const string CategoryMutualMasturbation = "GM.CumBalance.MutualMasturbation";
 		public const string CategoryFilthCap = "GM.CumBalance.FilthCap";
-		public const string CategoryFluidFactorRefresh = "GM.CumBalance.FluidFactorRefresh";
 
 		/// <summary>
 		/// A container other than a Cumpilation bucket that can take fluid (the onahole bed's collector).
@@ -215,18 +214,20 @@ namespace GeneticMastery
 		/// <summary>Applies each cum balance category on its own, so one broken target only loses that fix.</summary>
 		internal static void PatchAll(Harmony harmony)
 		{
-			foreach (string category in new[] { CategoryBucketSplit, CategoryOverflow, CategoryMutualMasturbation, CumSpill.Category, CategoryFilthCap, CategoryFluidFactorRefresh, FluidReset.Category })
+			foreach (string category in new[] { CategoryBucketSplit, CategoryOverflow, CategoryMutualMasturbation, CumSpill.Category, CategoryFilthCap, FluidIncrease.Category })
 			{
 				TryPatchCategory(harmony, typeof(CumBalance).Assembly, category);
 			}
+			PawnFluid.cumpilationPatched = TryPatchCategory(harmony, typeof(CumBalance).Assembly, PawnFluid.Category);
 		}
 
-		/// <summary>Shared with the integration assemblies.</summary>
-		public static void TryPatchCategory(Harmony harmony, System.Reflection.Assembly assembly, string category)
+		/// <summary>Shared with the integration assemblies. False if the category could not be applied.</summary>
+		public static bool TryPatchCategory(Harmony harmony, System.Reflection.Assembly assembly, string category)
 		{
 			try
 			{
 				harmony.PatchCategory(assembly, category);
+				return true;
 			}
 			catch (Exception e)
 			{
@@ -240,6 +241,7 @@ namespace GeneticMastery
 				}
 				Log.Warning($"[Genetic Mastery] cum balance fix {category} could not be applied (the other mod changed?); "
 					+ $"it stays off. {e.GetType().Name}: {e.Message}");
+				return false;
 			}
 		}
 	}

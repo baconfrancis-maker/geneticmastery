@@ -99,7 +99,7 @@
             <li>Cumpilation_Cum</li>
           </thingDefs>
         </fuelFilter>
-        <fuelCapacity>5000</fuelCapacity>
+        <fuelCapacity>1000</fuelCapacity>
         <initialFuelPercent>0</initialFuelPercent>
         <fuelConsumptionRate>0</fuelConsumptionRate>
         <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>

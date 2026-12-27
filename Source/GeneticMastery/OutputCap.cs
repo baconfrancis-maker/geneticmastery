@@ -1,6 +1,5 @@
 using HarmonyLib;
 using rjw;
-using Verse;
 
 namespace GeneticMastery
 {
@@ -20,26 +19,23 @@ namespace GeneticMastery
 		/// <summary>What a penis's fluid is multiplied by to stay within the cap. 0 = no cap.</summary>
 		public static float Scale(float fluid, int maxCum) =>
 			maxCum > 0 && fluid > maxCum * FluidPerCum ? maxCum * FluidPerCum / fluid : 1f;
-
-		/// <summary>The part's fluid multiplier as RJW calculates it, without the cap.</summary>
-		private static float RawMultiplier(HediffComp_SexPart comp) =>
-			comp.Def.GetFluidMultiplier(comp.GetSeverity(), comp.partFluidMultiplier, comp.GetBodySize(), SexUtility.ScaleToHumanAge(comp.Pawn));
-
-		internal static float RawFluid(HediffComp_SexPart comp) => comp.Def.GetFluidAmount(RawMultiplier(comp));
-
-		internal static float ScaleFor(HediffComp_SexPart comp)
-		{
-			int max = GeneticMasteryMod.Settings.maxCumPerOrgasm;
-			return suspended || max <= 0 || comp.Pawn == null || !Genital_Helper.is_penis(comp.parent) ? 1f : Scale(RawFluid(comp), max);
-		}
 	}
 
+	/// <summary>Every fluid amount goes through here: the part's own multiplier, times the pawn's bonuses, up to the cap.</summary>
 	[HarmonyPatch(typeof(HediffComp_SexPart), nameof(HediffComp_SexPart.GetFluidMultiplier))]
 	internal static class Patch_HediffComp_SexPart_GetFluidMultiplier
 	{
 		private static void Postfix(HediffComp_SexPart __instance, ref float __result)
 		{
-			__result *= OutputCap.ScaleFor(__instance);
+			if (__instance.Pawn == null)
+			{
+				return;
+			}
+			__result *= PawnFluid.Factor(__instance.Pawn, __instance.parent);
+			if (!OutputCap.suspended && Genital_Helper.is_penis(__instance.parent))
+			{
+				__result *= OutputCap.Scale(__instance.Def.GetFluidAmount(__result), GeneticMasteryMod.Settings.maxCumPerOrgasm);
+			}
 		}
 	}
 }

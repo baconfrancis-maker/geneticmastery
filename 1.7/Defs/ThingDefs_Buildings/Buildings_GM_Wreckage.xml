@@ -2,7 +2,7 @@
 <Defs>
 
   <!-- The Mad Scientist's crashed shuttle: vanilla's ship chunk (graphics by path), but mostly steel instead of components.
-       Only placed by the scenario. Deconstructing gives 3/4 of the cost: 150 steel each. -->
+       Only dropped by our incidents (Incidents_GM.xml). Deconstructing gives 3/4 of the cost: 150 steel each. -->
   <ThingDef ParentName="BuildingBase">
     <defName>GM_ShuttleWreckage</defName>
     <label>shuttle wreckage</label>

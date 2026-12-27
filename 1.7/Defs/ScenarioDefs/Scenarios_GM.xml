@@ -14,7 +14,7 @@
         <!-- Game start dialog -->
         <li Class="ScenPart_GameStartDialog">
           <def>GameStartDialog</def>
-          <text>The trial was a formality. They read your work back to you like a list of crimes: the vats, the gene splicing, the subjects. Inhumane, they called it. The tribunal named you an enemy of the people and sentenced you to rot.\n\nBut a god should not pay attention to mere mortals.\n\nYour mechanoids came for you on the third night. The shuttle you stole broke apart over a sparsely-populated rimworld, and its wreckage lies scattered around you. It is good steel, and no court will ever look for you here.\n\nYou saved one thing from your laboratory: a single genepack. Your finest work, the one the tribunal could not even read aloud without blushing: testicles that never stop swelling. With it, a few samples to bring it to life. It still needs a first test subject. Perhaps yourself.\n\nYou still remember everything. Here, the work continues.</text>
+          <text>The trial was a formality. They read your work back to you like a list of crimes: the vats, the gene splicing, the subjects. Inhumane, they called it. The tribunal named you an enemy of the people and sentenced you to rot.\n\nBut a god should not pay attention to mere mortals.\n\nYour mechanoids came for you on the third night. The shuttle you stole broke apart above a sparsely-populated rimworld, and you barely made it to the drop pods. No court will ever look for you here.\n\nYou saved one thing from your laboratory: ten doses of hypervirility. Your finest work, the one the tribunal could not even read aloud without blushing: a drug for testicles that never stop working. One dose lasts three days. It still needs a first test subject. Perhaps yourself.\n\nYou still remember everything. Here, the work continues.</text>
           <closeSound>GameStartSting</closeSound>
         </li>
 
@@ -108,28 +108,36 @@
           <count>5</count>
         </li>
 
-        <!-- Our addition: the stolen genepack, and just enough cum to implant it (10 DNA per complexity point) -->
-        <li Class="GeneticMastery.ScenPart_StartingGenepack">
-          <def>GM_StartingGenepack</def>
-          <gene>GM_RisingYield</gene>
-        </li>
+        <!-- Our addition: 30 days of the virile effect, 3 days per dose -->
         <li Class="ScenPart_StartingThing_Defined">
           <def>StartingThing_Defined</def>
-          <thingDef>Cumpilation_Cum</thingDef>
-          <count>50</count>
+          <thingDef>GM_HypervirilityDrug</thingDef>
+          <count>10</count>
         </li>
 
-        <!-- Our addition: the escape shuttle in pieces, 150 steel each. The scientist can't mine. -->
-        <li Class="ScenPart_ScatterThingsNearPlayerStart">
-          <def>ScatterThingsNearPlayerStart</def>
-          <thingDef>GM_ShuttleWreckage</thingDef>
-          <count>4</count>
+        <!-- Our addition: the escape shuttle falls out of orbit, 3 pieces after 2 days and 3 after 3 days, 150 steel each.
+             The scientist can't mine.
+             Hidden from the scenario page: the early events are a surprise. -->
+        <li Class="ScenPart_CreateIncident">
+          <def>CreateIncident</def>
+          <visible>false</visible>
+          <incident>GM_ShuttleDebris</incident>
+          <minDays>2</minDays>
+          <repeat>false</repeat>
+        </li>
+        <li Class="ScenPart_CreateIncident">
+          <def>CreateIncident</def>
+          <visible>false</visible>
+          <incident>GM_ShuttleDebrisLast</incident>
+          <minDays>3</minDays>
+          <repeat>false</repeat>
         </li>
 
         <!-- Our addition: a first test subject. RJW's wild nymph walks in, manhunting, after exactly one day.
              Fires once. The vanilla part calls the incident directly, so RJW's "wild nymphs" setting doesn't stop it. -->
         <li Class="ScenPart_CreateIncident">
           <def>CreateIncident</def>
+          <visible>false</visible>
           <incident>NymphVisitor</incident>
           <minDays>1</minDays>
           <repeat>false</repeat>

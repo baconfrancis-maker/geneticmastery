@@ -55,19 +55,18 @@
     <biostatMet>0</biostatMet>
   </GeneDef>
 
-  <!-- Our own take on a slowly growing fluid gene, so the mod doesn't depend on rjw-genes (RisingYield.cs).
-       First called "rising yield"; the defName stays for saves.
-       The Mad Scientist starts with it as a genepack. -->
+  <!-- Blue balls fill, and drained wears off, four times as fast (Virile.cs). The drug hypervirility does the same for 3 days.
+       First called "rising yield", then "huge balls"; the defName and class name stay for saves. -->
   <GeneDef>
     <defName>GM_RisingYield</defName>
-    <label>huge balls</label>
-    <description>The testicles of an adult carrier swell a little every day, until they are huge, heavy and make about five times the normal amount of cum.\n\nThe growth is permanent: it stays if the gene is removed, and the testicles go along when the penis is transplanted. New ones start from their own size. Has no effect on carriers without a penis.</description>
+    <label>virile</label>
+    <description>The testicles of an adult carrier are oversized and never stop working. They swell up again within a day of being emptied, four times as fast as normal, and recover from overuse just as quickly.\n\nHas no effect on carriers without a penis.</description>
     <iconPath>UI/Icons/Genes/Gene_Fertile</iconPath>
     <geneClass>GeneticMastery.Gene_RisingYield</geneClass>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>1102</displayOrderInCategory>
     <biostatCpx>2</biostatCpx>
-    <biostatMet>-1</biostatMet>
+    <biostatMet>0</biostatMet>
   </GeneDef>
 
 </Defs>

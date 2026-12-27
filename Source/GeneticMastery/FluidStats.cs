@@ -8,8 +8,8 @@ using Verse;
 namespace GeneticMastery
 {
 	/// <summary>
-	/// Shows a sex part's fluid multipliers in its info card (docs/DESIGN.md). RJW keeps them on the part (they move with
-	/// it on transplant) but only shows them in dev mode or a tooltip. Read-only: we never change them.
+	/// Shows a sex part's fluid multipliers in its info card (docs/DESIGN.md): the part's own (moves with it on transplant,
+	/// RJW only shows it in dev mode or a tooltip), the pawn's (PawnFluid) and the total. Read-only.
 	/// </summary>
 	internal static class FluidStats
 	{
@@ -29,8 +29,10 @@ namespace GeneticMastery
 			// RJW numbers its own rows down from 5000 and shows the highest first: ours go after its fluid rows.
 			yield return new StatDrawEntry(RJWStatCategoryDefOf.GenitalStats, "GM_StatPartFluidMultiplier".Translate(),
 				Times(part.partFluidMultiplier), "GM_StatPartFluidMultiplierDesc".Translate(), 4000);
+			yield return new StatDrawEntry(RJWStatCategoryDefOf.GenitalStats, "GM_StatPawnFluidMultiplier".Translate(),
+				Times(PawnFluid.Factor(part.Pawn, part.parent)), "GM_StatPawnFluidMultiplierDesc".Translate(), 3999);
 			yield return new StatDrawEntry(RJWStatCategoryDefOf.GenitalStats, "GM_StatTotalFluidMultiplier".Translate(),
-				Times(part.FluidMultiplier), "GM_StatTotalFluidMultiplierDesc".Translate(), 3999);
+				Times(part.FluidMultiplier), "GM_StatTotalFluidMultiplierDesc".Translate(), 3998);
 		}
 
 		/// <summary>Info card of a removed part (the item).</summary>

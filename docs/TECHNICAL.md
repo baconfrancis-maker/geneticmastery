@@ -10,7 +10,7 @@ LoadFolders.xml              1.7 only; optional integrations load via IfModActiv
 1.7/                         always loaded: Defs/, Patches/, Assemblies/ (core DLL)
 1.7/Mods/RJWQuirks/          loaded only with rjw.quirks active (quirk integration DLL + patch)
 1.7/Mods/Onahole/            loaded only with rim.job.world.onahole.ext active (cum balance fix 3)
-1.7/Mods/RJWGenes/           loaded only with vegapnk.rjw.genes active (cum balance fix 4)
+1.7/Mods/RJWGenes/           loaded only with vegapnk.rjw.genes active (cum balance fixes 4 and 8)
 Languages/English/Keyed/     all UI text (GM_* keys)
 Source/GeneticMastery/       core C# project
 Source/GeneticMastery.Quirks/  RJW Quirks integration project
@@ -58,7 +58,7 @@ The biosculpter patches act only on `CompGeneSculpterPod` (vanilla's methods are
 | `FoodUtility.NutritionForEater` | postfix | cum / non-cum nutrition factors |
 | `BillUtility.MakeNewBill` | postfix | swap in `Bill_FabricateGene`, open the gene picker |
 | `CompBiosculpterPod.CannotUseNowReason`, `CanAcceptOnceCycleChosen` | postfix | gene sculpter (GS): "in use for growth" |
-| `CompBiosculpterPod.CannotUseNowPawnCycleReason(Pawn, Pawn, Cycle, bool)` | postfix | GS: our cycles' rules, and the DNA cost of every cycle |
+| `CompBiosculpterPod.CannotUseNowPawnCycleReason(Pawn, Pawn, Cycle, bool)` | postfix | GS: our cycles' rules, nothing left to grow for fluid increase, and whether the tank has enough to start |
 | `CompBiosculpterPod.TryAcceptPawn(Pawn, Cycle)` | prefix + postfix | GS: price before, start the drain on success |
 | `CompBiosculpterPod.EjectContents` | postfix | GS: forget the unpaid DNA, ready again |
 | `CompBiosculpterPod.SetBiotuned` | prefix | GS: never biotuned |
@@ -69,6 +69,7 @@ The biosculpter patches act only on `CompGeneSculpterPod` (vanilla's methods are
 | `MapPawns.PlayerEjectablePodHolder` (private, by name) | postfix | GS: finds a child on the growth side when counting who is on the map |
 | `HumanEmbryo.BestAvailableGrowthVat` (private, by name) | postfix | an embryo's insert button also finds a GS when no vat is free |
 | `LifeStageWorker_HumanlikeAdult.Notify_LifeStageStarted` | postfix | DNA-simulated backstories at 13 |
+| `rjw.HediffComp_SexPart.GetFluidMultiplier` | postfix | the pawn's fluid bonuses (`PawnFluid`), then the cap per orgasm (`OutputCap`) |
 | `rjw.HediffComp_SexPart.SpecialDisplayStats` | postfix | fluid multiplier rows in a sex part's info card |
 | `Hediff.SpecialDisplayStats` (only for `rjw.Hediff_ArtificialSexPart`) | postfix | artificial parts are vanilla `Hediff_AddedPart`, which never asks its comps for rows: adds the part rows (RJW's and ours) the way `HediffWithCompDesc` does for natural parts |
 | `rjw.CompThingBodyPart.SpecialDisplayStats` | postfix | part fluid multiplier on a removed part |
@@ -121,10 +122,14 @@ Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Ge
 - **Saving:** both vanilla classes write `innerContainer` and `allowedNutritionSettings` on the same thing. The pod comp's
   data is wrapped in its own node, `gmSculpterPod`.
 - **Cum tank:** `CompDnaTank : CompRefuelable` (fuel `Cumpilation_Cum`, no burn, no eject). An empty `PostDestroy` stops
-  vanilla from dropping the fuel as items. `Available` = fuel minus `DnaReserved`, what the running cycle still needs.
-- **Drain:** `BeginDrain` stores the cost; each tick `CompTick` takes `owed x speed / ticks left`, so it follows speed
-  changes. It is consumed in lumps of 1 or more, because a per-tick amount is lost to float precision on a full tank.
-- **Costs:** `GeneSculpting` (body cycles, growth, extraction) and `DnaCostFor` of each gene cycle.
+  vanilla from dropping the fuel as items. `StartReason(cost)`: a cycle needs min(price, target level) in the tank; the
+  target minus 1, because haulers stop when less than 1 is missing.
+- **Drain:** `BeginDrain` stores the price; each tick `GeneSculpting.PayStep` takes `owed x speed / ticks left`, so it follows
+  speed changes and rushes (`AddToPrice`). With less than that in the tank it pays what there is and gets only that far: `CompTick`
+  gives vanilla's timer the rest of the step back. It never finishes unpaid, and never needs more than the tank holds at
+  once. Consumed in lumps of 1 or more, because a per-tick amount is lost to float precision on a full tank.
+- **Costs:** `GeneSculpting.Price(complexity, days)` = max(`minComplexity`, complexity) x `dnaPerPoint` x days, with a cycle's own
+  `durationDays`; `DnaCostFor` of each gene cycle; `ExtractionYield`.
 - **Cycles:** ours are in the def. `GeneSculpterSetup` copies every `CompProperties_BiosculpterPod_BaseCycle` of the vanilla
   pod at startup, so cycles that mods patch onto it come along. It also fills vanilla's `cachedPodDefs` without our def,
   or "carry to biosculpter pod" would offer ours.
@@ -144,13 +149,13 @@ Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Ge
 Shared base `CompBiosculpterPod_GeneCycle`: the meme rule (setting) and the DNA cost.
 - `CompBiosculpterPod_ItemCycle`: base of the two cycles that use up an item (holder, eject gizmo, fetch job, saving).
 - `CompBiosculpterPod_ImplantXenogermCycle` (`XenogermCycle.cs`, key `gm_implantXenogerm`): vanilla's
-  `GeneUtility.ImplantXenogermItem`, without the surgery's coma. `lengthFactor` 6 = six gene cycles. Cost = (endogene +
-  xenogerm complexity) x per point x `xenogermCostFactor`. Cancels a surgery bill planned with the same xenogerm.
+  `GeneUtility.ImplantXenogermItem`, without the surgery's coma. `lengthFactor` 6 = six gene cycles. Cost = the price
+  rule on endogene + xenogerm complexity, for `xenogermDays` (3). Cancels a surgery bill planned with the same xenogerm.
 - `CompBiosculpterPod_ImplantGenepackCycle` (key `gm_implantGenepack`) lists spawned genepacks and those inside
   `CompGenepackContainer`s. `JobDriver_ImplantGenepack` fetches the chosen one, loads it into the comp's own
   `ThingOwner`, then gives the vanilla enter job. On completion the new genes are added as xenogenes and the genepack
   is destroyed. An interrupted cycle leaves the genepack inside, with an eject gizmo. Blocked if total metabolism would
-  go under `GeneTuning.BiostatRange.min`. Cost = max(per point, total complexity after the implant x per point).
+  go under `GeneTuning.BiostatRange.min`. Cost = the price rule on the total complexity after the implant, for 1 day.
 - `CompBiosculpterPod_RemoveGeneCycle` (key `gm_removeXenogene`): takes a xenogene or an endogene (`germline` flag, saved
   as `gmRemoveGermline`, since a pawn can have one def in both lists). Cost = fabrication cost x removal factor.
 - `CompBiosculpterPod_ExtractDnaCycle` (key `gm_extractDna`): adult prisoners only, ordered by right-clicking the prisoner
@@ -160,7 +165,8 @@ Shared base `CompBiosculpterPod_GeneCycle`: the meme rule (setting) and the DNA 
 
 ### DNA rush (`DnaRush.cs`)
 `CompDnaRush` keeps `steps` (saved as `gmRushSteps`) and who they were bought for (`gmRushedPawn`); they reset when that pawn
-is gone. One gizmo pays `rushCumPerStep` and adds a step (+25%, `StepBonus`) up to `rushMaxSteps`.
+is gone. One gizmo adds a step (+25%, `StepBonus`) up to `rushMaxSteps`, for 25% of `CyclePrice` (added to what the cycle owes)
+or one day's growth DNA (paid at once), x `rushCostFactor`. An extraction has no price: 25% of one day, paid at once.
   - In a cycle: the `CycleSpeedFactor` postfix. Vanilla's `CompTick` subtracts that factor from the private
     `currentCycleTicksRemaining`, so it stacks with vanilla's factors and the time shown.
   - For a growing child (not embryos): every 250 ticks while powered it adds `severityPerDay x bonus` to
@@ -180,8 +186,8 @@ is gone. One gizmo pays `rushCumPerStep` and adds a step (+25%, `StepBonus`) up 
     itself, since vanilla applies backstory skill gains only at generation. +4 Social each.
 
 ### Mod settings (`Settings.cs`)
-`GMSettings`, saved by `GeneticMasteryMod`. Costs and the meme toggle are read live. Work amount, cycle length and
-tank size live in defs: `ApplyToDefs` writes them at startup (`[StaticConstructorOnStartup]`) and whenever the
+`GMSettings`, saved by `GeneticMasteryMod`. Costs and the meme toggle are read live. Work amount, cycle length,
+tank size and hypervirility's meme lock (`RecipeDef.memePrerequisitesAny`, any of the colony's ideoligions) live in defs: `ApplyToDefs` writes them at startup (`[StaticConstructorOnStartup]`) and whenever the
 settings window closes (`WriteSettings`).
 
 ### Cum nutrition (reimplements the Nutritious Cum mod)
@@ -193,22 +199,24 @@ settings window closes (`WriteSettings`).
 - Stomachs `GM_CumDigestionStomach` (bionic) and `GM_CumslutStomach` (prosthetic), same effects as the genes.
 - `Cumpilation_Cum` preferability is set to `RawTasty`. Marked `incompatibleWith` the old `sugg.nutritious.cum`.
 
-### Huge balls gene (`RisingYield.cs`)
-`GM_RisingYield` (its first name, kept for saves), label "huge balls": once a day (`IsHashIntervalTick`), for adults, adds `yieldPerDay` to `partFluidMultiplier` of each penis up to
-`yieldMax`. Cumpilation's blue balls and drained multiply into the same field and divide out later (`lastMultiplier`), so the
-gene divides them out first and back in afterwards; the same for the pawn's active fluid genes (`FluidGeneFactors`, filled by
-the RJWGenes integration). Nothing is undone when the gene is removed.
+### Virile gene and hypervirility (`Virile.cs`)
+Gene `GM_RisingYield` / `Gene_RisingYield` (first names, both written in saves), label "virile"; drug `GM_HypervirilityDrug` with
+hediff `GM_Hypervirility` (`HediffComp_Virile`, 3 days per dose, no maximum severity). Both call
+`Virility.Tick`: every 250 ticks, for adults, it adds (`virileSpeed` - 1) times what Cumpilation itself does in that time, to
+`Cumpilation_BlueBalls` (rate read from the parts' `HediffComp_SpawnOtherHediffOverTime`, including its blocking by drained) and
+to `Cumpilation_Drained` (rate from its `HediffComp_SeverityPerDay`). Gene and drug each add their share, so together
+x(2 x `virileSpeed` - 1) = x7. It never writes `partFluidMultiplier`. Does nothing with Cumpilation's oscillation setting off.
 
 ### Output cap (`OutputCap.cs`)
-Postfix on `HediffComp_SexPart.GetFluidMultiplier`, which `FluidAmount` and `FluidMultiplier` both go through. If a
-penis's raw fluid is over `maxCumPerOrgasm` x 25 (1000 cum, 0 = off), it is scaled down to that; each penis has its own cap.
+Postfix on `HediffComp_SexPart.GetFluidMultiplier`, which `FluidAmount` and `FluidMultiplier` both go through, after
+the pawn's bonuses (fix 8). If a penis's raw fluid is over `maxCumPerOrgasm` x 25 (1000 cum, 0 = off), it is scaled down to that; each penis has its own cap.
 `partFluidMultiplier` is not touched. `CumSpill` suspends the cap while RJW feeds a swallowed share, which it
 sets by scaling the part and which is within the cap already.
 
 ### Fluid stats in the info card (`FluidStats.cs`)
 Read-only. RJW keeps `partFluidMultiplier` on the part (`HediffComp_SexPart`; copied to `CompThingBodyPart` when
 removed and back when installed), so it travels on transplant, but RJW only shows it in dev mode or a tooltip. We add
-"Fluid multiplier (part)" and "(total)" (`FluidMultiplier`: part x type base x size x body size x age) to the
+"Fluid multiplier (part)", "(pawn)" (`PawnFluid.Factor`) and "(total)" (`FluidMultiplier`: part x pawn x type base x size x body size x age) to the
 `RJW_GenitalStats` category, and the part value to the removed item's Implant stats.
 
 ### The Mad Scientist scenario (`ScenarioDefs/`, `ScenPart_StartingGoodwill.cs`)
@@ -227,8 +235,9 @@ removed and back when installed), so it travels on transplant, but RJW only show
   `IncidentWorker.TryExecute`, which skips `CanFireNowSub`, so RJW's `NymphWild` setting doesn't block it; if the
   incident fails (no edge spawn point), the part gives up instead of retrying.
 - `ScenPart_StartingGenepack` (`GM_StartingGenepack`): a genepack with a chosen gene; vanilla's part makes a random one.
-- `GM_ShuttleWreckage`: vanilla's ship chunk graphics, 200 steel at 75% when deconstructed, placed with vanilla's
-  `ScatterThingsNearPlayerStart`.
+- `GM_ShuttleWreckage`: vanilla's ship chunk graphics, 200 steel at 75% when deconstructed, dropped by
+  `IncidentWorker_ShuttleDebris` (incidents `GM_ShuttleDebris` and `GM_ShuttleDebrisLast`, 3 pieces each, base chance 0). The
+  scenario starts them with `ScenPart_CreateIncident` after 2 and 3 days. All three incident parts have `visible` false.
 - Ideoligion preset `GM_GeneticMasters` (`MemeDefs/IdeoPresets_GM.xml`): only the meme; a scenario cannot force an
   ideoligion without code (`Scenario.GetFirstConfigPage` always adds `Page_ChooseIdeoPreset`).
 
@@ -237,7 +246,8 @@ Flaws in other mods' cum collection that broke this mod's economy (one collectio
 than the others). The rule: fix outright bugs, keep the other mods' design and numbers. Every patch:
 - has its own Harmony category, applied in a try/catch (`CumBalance.TryPatchCategory`), so a changed target only
   logs a warning and turns that fix off;
-- has a settings toggle (`GMSettings.cb*`, section "Cum balance"), read live, so it can be turned off in game;
+- has a settings toggle (`GMSettings.cb*`, section "Cum balance"), read live, so it can be turned off in game (not fix 8: the
+  bonuses would be lost or doubled halfway);
 - says in its doc comment what upstream does and when to remove it.
 
 To remove a fix once upstream has fixed it: delete its patch class, its category from `CumBalance.PatchAll` (or the
@@ -258,11 +268,15 @@ integration's `HarmonyInit`), its `cb*` setting and its `GM_SettingCb*` keys, an
 | 4a | `GM.CumBalance.LivingCumbucket` | `CumpilationPatcher.Patch_ProcessingCumbucket.PostFix` (RJW Genes' Cumpilation add-on, internal class, by name) | prefix, replaces | severity drops by `stacks / 50`, integer division, so 0 below 50 cum: it never empties; reservoir piles get the whole remainder each | same output (severity x 1.5, max 75 below severity 10) and rate (`stacks / 50f`), piles of at most a stack | rjw-genes divides by `50f` |
 | 4b | `GM.CumBalance.LivingCumbucket` | `CumpilationPatcher.Patch_LivingCumbucket_StackHediff.PostFix` (RJW Genes' Cumpilation add-on) | prefix, replaces | runs on each orgasm (it postfixes `SatisfyPersonal`) and fills a bucket from its partner on either pawn's orgasm | only the partner of the pawn who came, with that pawn's fluid, via upstream's `StackUpLivingCumbucket` | rjw-genes fills only from the pawn who came |
 | 7 | `GM.CumBalance.FilthCap` | `Verse.FilthMaker.TryMakeFilth(IntVec3, Map, ThingDef, IEnumerable<string>, bool, ref Filth, FilthSourceFlags)` (vanilla, private; every public overload ends here) | prefix | nothing limits cum filth: RJW (each orgasm), Cumpilation (leaks, overflow) and our spill keep adding it, and lots of filth slows cleaning and the advanced buckets' room scans | if `cbFilthCap` and the def is a sex fluid's filth (`SexFluidDef.filth`, `FluidGatheringDef.filth`) and the map already holds `maxCumFilth` (300) of them in total (`listerThings.ThingsOfDef`, O(1)), no new filth: returns false; thickening filth already on the cell is always allowed | (ours: a performance cap, keep it) |
-| 8 | `GM.CumBalance.FluidFactorRefresh` | `Cumpilation.Oscillation.Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs.Postfix` (Cumpilation, a postfix on `SatisfyPersonal`) | postfix | an orgasm changes blue balls (x1 to x4) and drained (x0.1 to x1) severity, but `HediffComp_ChangeFluidfactorBasedOnSeverity` applies it to `partFluidMultiplier` only every 2000 ticks, so for up to ~33 s the card is stale and further orgasms keep the old multiplier; its loop also divides a second part by the new value | right after upstream's orgasm postfix, for each such comp on the pawn: undo `lastMultiplier`, apply `CalculateOutput()` on every part, store it (upstream's own fields, via reflection); its timed update then changes nothing | Cumpilation updates on orgasm |
-| 10 | `GM.CumBalance.FluidReset` | `Cumpilation.Fluids.Comp_BiosculpterPod_ResetFluidAmountCycle.CycleCompleted` (Cumpilation) | postfix | sets `partFluidMultiplier` to the def's `fluidMultiplier`, which RJW multiplies in again, and wipes genes, blue balls, drained and lecithin that divide themselves out later | part to 1, then `FluidReset.ReapplyGenes` (RJWGenes integration: active `Gene_ChangeFluidAmount` and `Gene_ChangeFluidType`), then `lastMultiplier` and the drug multiplier on the parts they will divide | Cumpilation and rjw-genes reapply what is active |
-| 11 | `GM.CumBalance.FluidGenes` | `RJW_Genes.Gene_ChangeFluidAmount.PostAdd` / `PostRemove`, `Verse.Gene.ExposeData` (RJW Genes) | postfix, prefix (replaces), postfix | `has_been_fired` isn't saved: after a reload, removing the gene keeps the bonus and adding it again multiplies twice; removal also divides parts that never got it | `FluidGeneMemory` saves the flag and the multiplied parts (`gmFluidKnown`, `gmFluidApplied`, `gmFluidParts`), and divides only those. Saves from before: assumed applied to all current parts | rjw-genes saves it |
+| 8 | `GM.CumBalance.PawnFluid` | `Cumpilation.Common.HediffComp_ChangeFluidfactorBasedOnSeverity` (`CompPostTick`, `CompPostPostRemoved`), `HediffComp_FluidAmountChange` (`CompPostPostAdd`, `CompPostPostRemoved`) (Cumpilation), `rjw.SexUtility.SatisfyPersonal` | prefixes, skip; prefix + finalizer | bonuses are multiplied into `partFluidMultiplier` and divided out later: wrong after a transplant or fluid reset, up to 33 s late after an orgasm, and counted by evergrowth's x100 limit | nothing is written. `PawnFluid.Factor` works the bonus out from the pawn's hediffs whenever a part's fluid is calculated. During `SatisfyPersonal` the amounts are held (`Hold`), so every mod's postfix gets the cum the orgasm started with | Cumpilation keeps them on the pawn |
+| 8 | `GM.CumBalance.PawnFluidGenes` | `RJW_Genes.Gene_ChangeFluidAmount.PostAdd` / `PostRemove` (RJW Genes) | prefixes | the gene multiplies the parts once and divides them once, tracked by `has_been_fired`, which isn't saved | sets the flag so that upstream does neither; `PawnFluidGenes.Factor` (in `PawnFluid.ExtraFactors`) counts active genes for penis and vagina | rjw-genes keeps it on the pawn |
+| 10 | `GM.CumBalance.FluidIncrease` | `Cumpilation.Fluids.Comp_BiosculpterPod_FluidIncreaseCycle.CycleCompleted` (Cumpilation) | prefix, replaces | x1.3 per cycle, without limit | `fluidIncreaseDays` (10) days of evergrowth's rate: penis x1.05 a day up to 100, vagina x1.025 a day; other parts upstream's factor | (ours: balance, keep it) |
 
 Notes:
+- Fixes 11 and 12 (fluid genes after a reload, evergrowth's order) and the first fixes 8 and 10 (refresh on orgasm, fluid reset)
+  were replaced by the present fix 8. Cumpilation's fluid reset is unpatched: it sets the part to its def's
+  `fluidMultiplier`, which RJW counts again, so a demon tentacle ends at x2 and a vagina at x0.5 instead of x1, and it undoes
+  rjw-genes' fluid type genes.
 - Fix 6, spill: order in one orgasm: swallowing (inside RJW's `TransferFluids` body), then Cumpilation's cumflation
   and stuffing postfixes, then the spill. Spill = what is left x `spillEfficiency` (0.75), into the receiver's
   onahole bed (`ExtraSinks`, receiver first), then buckets in range of the receiver (`SpawnInGatherers`, random
@@ -302,6 +316,7 @@ How the mods this one builds on turn sex into cum items (read from their 1.6 sou
   `partFluidMultiplier` (random 0.75–1.25 at birth), lower past age 50.
 - Cumpilation gatherers: one `Cumpilation_Cum` per 25 fluid per orgasm, rounded up from .5 (per bucket upstream;
   once per orgasm with cum balance fix 1).
-- rjw-genes: *much fluid* x3 and *very much fluid* x15 on `partFluidMultiplier`, once when added. *Evergrowth*: daily,
+- rjw-genes: *much fluid* x3 and *very much fluid* x15 (on the part upstream, on the pawn with fix 8). *Evergrowth*: daily,
   +0.1 size up to max and x1.05 `partFluidMultiplier`, only while it is under 100.
-- Cumpilation: *lecithin* x1.5 for ~2 days; biosculpter *fluid increase* cycle x1.3 permanently per cycle, uncapped.
+- Cumpilation: *lecithin* x1.5 for ~2 days; biosculpter *fluid increase* cycle x1.3 permanently per cycle, uncapped
+  (with fix 10: x1.63, up to x100).

@@ -1,4 +1,5 @@
 using System.Linq;
+using Cumpilation.Fluids;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -45,7 +46,9 @@ namespace GeneticMastery
 			if (__result == null && biosculptee != null && __instance is CompGeneSculpterPod pod)
 			{
 				__result = (cycle as CompBiosculpterPod_GeneCycle)?.CannotUseReason(hauler ?? biosculptee, biosculptee)
-					?? pod.Tank.TooLowReason(pod.DnaCostFor(cycle, biosculptee));
+					?? (cycle is Comp_BiosculpterPod_FluidIncreaseCycle && FluidIncrease.AtLimit(biosculptee)
+						? (string)"GM_FluidIncreaseMaxed".Translate(FluidIncrease.PenisLimit.ToString("0")) : null)
+					?? pod.Tank.StartReason(pod.DnaCostFor(cycle, biosculptee));
 			}
 		}
 	}

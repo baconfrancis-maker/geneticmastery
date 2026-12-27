@@ -236,8 +236,8 @@ namespace GeneticMastery
 					{
 						__state.multiplier = comp.partFluidMultiplier;
 						// From the uncapped amount, with the output cap off for the call: it would cut the swallowed share again.
-						comp.partFluidMultiplier *= swallowed / OutputCap.RawFluid(comp);
 						OutputCap.suspended = true;
+						comp.partFluidMultiplier *= swallowed / comp.FluidAmount;
 					}
 				}
 			}

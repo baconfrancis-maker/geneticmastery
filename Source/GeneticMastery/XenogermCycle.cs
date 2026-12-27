@@ -11,7 +11,7 @@ namespace GeneticMastery
 	/// Implants a whole xenogerm the way vanilla surgery does (<see cref="GeneUtility.ImplantXenogermItem"/>: custom
 	/// xenotype name and icon, all xenogenes replaced, genes regrowing), but with nobody else needed, so a lone colonist can
 	/// do it. No xenogermination coma: they spend the time in the machine instead (six gene cycles, 2 days by default,
-	/// vanilla's average coma). Costs more DNA per point than a gene implant, because it does everything at once.
+	/// vanilla's average coma). Costs more DNA than a gene implant, because it does everything at once.
 	/// </summary>
 	public class CompBiosculpterPod_ImplantXenogermCycle : CompBiosculpterPod_ItemCycle
 	{
@@ -22,15 +22,11 @@ namespace GeneticMastery
 		protected override string EjectLabelKey => "GM_EjectXenogerm";
 
 		/// <summary>
-		/// Implant price x the xenogerm factor, for the pawn's germline and the xenogerm's genes (the old xenogenes go), at
-		/// least one point.
+		/// Counts as several days of work (setting, 3), for the pawn's germline and the xenogerm's genes (the old xenogenes go).
 		/// </summary>
-		public static int ImplantCost(Pawn pawn, Xenogerm germ)
-		{
-			GMSettings s = GeneticMasteryMod.Settings;
-			int complexity = pawn.genes.Endogenes.Sum(g => g.def.biostatCpx) + germ.GeneSet.GenesListForReading.Sum(g => g.biostatCpx);
-			return Mathf.RoundToInt(Mathf.Max(1, complexity) * s.implantCumPerPoint * s.xenogermCostFactor);
-		}
+		public static int ImplantCost(Pawn pawn, Xenogerm germ) => GeneSculpting.Price(
+			pawn.genes.Endogenes.Sum(g => g.def.biostatCpx) + germ.GeneSet.GenesListForReading.Sum(g => g.biostatCpx),
+			GeneticMasteryMod.Settings.xenogermDays);
 
 		public override int DnaCostFor(Pawn pawn) =>
 			Loaded is { GeneSet: not null } germ && pawn.genes != null ? ImplantCost(pawn, germ) : 0;
@@ -75,8 +71,8 @@ namespace GeneticMastery
 				if (reason == null)
 				{
 					int cost = ImplantCost(pawn, germ);
-					label += " - " + "GM_DnaCost".Translate(cost);
-					reason = Pod.Tank.TooLowReason(cost);
+					label += " - " + Pod.Tank.CostLabel(cost);
+					reason = Pod.Tank.StartReason(cost);
 				}
 				options.Add(reason != null
 					? new FloatMenuOption(label + ": " + reason, null, germ, Color.white)
@@ -94,7 +90,7 @@ namespace GeneticMastery
 		{
 			int ticks = Mathf.RoundToInt(Props.durationDays * GenDate.TicksPerDay / Pod.GetCycleSpeedFactorForPawn(pawn));
 			TaggedString text = "GM_ImplantXenogermConfirm".Translate(pawn.Named("PAWN"), germ.LabelCap.Named("XENOGERM"),
-				ticks.ToStringTicksToPeriod().Named("DURATION"), ImplantCost(pawn, germ).Named("COST"));
+				ticks.ToStringTicksToPeriod().Named("DURATION"), Pod.Tank.CostLabel(ImplantCost(pawn, germ)).Named("COST"));
 			if (pawn.genes.Xenogenes.Any())
 			{
 				text += "\n\n" + "ImplantXenogermWarningOverwriteXenogenes".Translate(pawn.Named("PAWN"),

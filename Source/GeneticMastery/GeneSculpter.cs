@@ -82,9 +82,9 @@ namespace GeneticMastery
 		{
 			if (selectedEmbryo != null)
 			{
-				return GeneSculpting.GrowthDnaPerDay(selectedEmbryo.GeneSet?.ComplexityTotal ?? 0) * 2f;
+				return GeneSculpting.PricePerDay(selectedEmbryo.GeneSet?.ComplexityTotal ?? 0) * 2f;
 			}
-			return selectedPawn != null ? GeneSculpting.GrowthDnaPerDay(GeneSculpting.Complexity(selectedPawn)) : 0f;
+			return selectedPawn != null ? GeneSculpting.PricePerDay(GeneSculpting.Complexity(selectedPawn)) : 0f;
 		}
 
 		protected override void Tick()
@@ -302,21 +302,29 @@ namespace GeneticMastery
 		private static readonly AccessTools.FieldRef<CompBiosculpterPod, int> PowerCutTicks =
 			AccessTools.FieldRefAccess<CompBiosculpterPod, int>("currentCyclePowerCutTicks");
 
-		/// <summary>DNA the running cycle still has to take from the tank.</summary>
-		private float dnaOwed;
+		/// <summary>DNA the running cycle still has to take from the tank, its rushes included.</summary>
+		private double dnaOwed;
 		/// <summary>DNA used but not yet taken out (paid in whole points).</summary>
-		private float dnaDue;
+		private double dnaDue;
+		/// <summary>The running cycle stands still until someone refills the tank.</summary>
+		private bool dry;
+		private int lastDryMessageTick = -GenDate.TicksPerDay;
 
 		public Building_GeneSculpter Sculpter => (Building_GeneSculpter)parent;
 		public CompDnaTank Tank => Sculpter.Tank;
 
-		/// <summary>What rushes must leave in the tank so the running cycle can finish.</summary>
-		public float DnaReserved => State == BiosculpterPodState.Occupied ? dnaOwed + dnaDue : 0f;
+		/// <summary>What the running cycle still needs. Can be more than the tank holds: it is refilled along the way.</summary>
+		public float DnaStillNeeded => State == BiosculpterPodState.Occupied ? (float)(dnaOwed + dnaDue) : 0f;
+
+		/// <summary>The running cycle's price without rushes, which are priced after it.</summary>
+		public int CyclePrice { get; private set; }
 
 		// ===== Costs and rules =====
 
 		public int DnaCostFor(CompBiosculpterPod_Cycle cycle, Pawn pawn) =>
-			cycle is CompBiosculpterPod_GeneCycle gene ? gene.DnaCostFor(pawn) : GeneSculpting.BodyCycleCost(pawn);
+			cycle is CompBiosculpterPod_GeneCycle gene
+				? gene.DnaCostFor(pawn)
+				: GeneSculpting.Price(GeneSculpting.Complexity(pawn), cycle.Props.durationDays);
 
 		/// <summary>Minors only get gene work and healing, not the pleasure, ageing or other mods' cycles.</summary>
 		public static bool CycleAllowedFor(CompBiosculpterPod_Cycle cycle, Pawn pawn) =>
@@ -324,9 +332,14 @@ namespace GeneticMastery
 
 		public void BeginDrain(int cost)
 		{
+			CyclePrice = cost;
 			dnaOwed = cost;
-			dnaDue = 0f;
+			dnaDue = 0.0;
+			dry = false;
 		}
+
+		/// <summary>A rush: spread over what is left of the cycle, like the rest of its price.</summary>
+		public void AddToPrice(int cost) => dnaOwed += cost;
 
 		/// <summary>
 		/// Vanilla's pod is ready when it is full of nutrition, so ours is always full, except while the growth side is
@@ -346,31 +359,40 @@ namespace GeneticMastery
 			UpdateReadiness();
 			if (State == BiosculpterPodState.Occupied && PowerOn)
 			{
-				float speed = CycleSpeedFactor;
 				float left = TicksRemaining(this);
-				bool finishing = left <= speed;
-				float share = finishing ? dnaOwed : dnaOwed * speed / left;
-				if (Tank.Fuel + 0.01f < dnaDue + share)
+				float speed = CycleSpeedFactor;
+				float part = GeneSculpting.PayStep(dnaOwed, left, speed, (float)(Tank.Fuel - dnaDue), out double pay, out float progress);
+				dnaOwed -= pay;
+				dnaDue += pay;
+				bool finishing = left <= speed && part >= 1f;
+				if (dnaDue >= 1.0 || finishing || part < 1f)
 				{
-					// Out of DNA (normally impossible: the cost is checked first and rushes leave it alone): wait.
-					TicksRemaining(this) = left + speed;
+					Tank.ConsumeFuel((float)dnaDue);
+					dnaDue = 0.0;
 				}
-				else
+				dry = part < 1f;
+				if (dry)
 				{
-					dnaOwed -= share;
-					dnaDue += share;
-					if (dnaDue >= 1f || finishing)
-					{
-						Tank.ConsumeFuel(dnaDue);
-						dnaDue = 0f;
-					}
-					if (finishing && CurrentCycle is CompBiosculpterPod_ExtractDnaCycle extraction)
-					{
-						extraction.Extract(Occupant);
-					}
+					// Vanilla takes a whole step off below.
+					TicksRemaining(this) = left - progress + speed;
+					WarnDry();
+				}
+				if (finishing && CurrentCycle is CompBiosculpterPod_ExtractDnaCycle extraction)
+				{
+					extraction.Extract(Occupant);
 				}
 			}
 			base.CompTick();
+		}
+
+		private void WarnDry()
+		{
+			int now = Find.TickManager.TicksGame;
+			if (now - lastDryMessageTick >= GenDate.TicksPerDay)
+			{
+				lastDryMessageTick = now;
+				Messages.Message("GM_CycleDryMessage".Translate(Occupant.Named("PAWN")), parent, MessageTypeDefOf.NegativeEvent, false);
+			}
 		}
 
 		// The growth vat saves its contents under the same names on the same thing: keep the pod's data in its own node.
@@ -387,8 +409,11 @@ namespace GeneticMastery
 					Scribe.ExitNode();
 				}
 			}
-			Scribe_Values.Look(ref dnaOwed, "gmDnaOwed", 0f);
-			Scribe_Values.Look(ref dnaDue, "gmDnaDue", 0f);
+			Scribe_Values.Look(ref dnaOwed, "gmDnaOwed", 0.0);
+			Scribe_Values.Look(ref dnaDue, "gmDnaDue", 0.0);
+			int price = CyclePrice;
+			Scribe_Values.Look(ref price, "gmCyclePrice", 0);
+			CyclePrice = price;
 		}
 
 		// ===== Menus: every cycle, gene work first =====
@@ -440,7 +465,7 @@ namespace GeneticMastery
 				CompBiosculpterPod_Cycle c = cycle;
 				int ticks = Mathf.RoundToInt(cycle.Props.durationDays * GenDate.TicksPerDay / GetCycleSpeedFactorForPawn(pawn));
 				options.Add(new FloatMenuOption(
-					"GM_CycleOption".Translate(label, DnaCostFor(cycle, pawn), ticks.ToStringTicksToPeriod()),
+					"GM_CycleOption".Translate(label, Tank.CostLabel(DnaCostFor(cycle, pawn)), ticks.ToStringTicksToPeriod()),
 					() => PrepareCycleJob(pawn, pawn, c, EnterBiosculpterJob())));
 			}
 			return options;
@@ -541,9 +566,13 @@ namespace GeneticMastery
 			}
 			text.AppendLine().Append("BiosculpterCycleTimeRemaining".Translate()).Append(": ")
 				.Append(((int)(TicksRemaining(this) / CycleSpeedFactor)).ToStringTicksToPeriod().Colorize(ColoredText.DateTimeColor));
-			if (DnaReserved >= 0.5f)
+			if (DnaStillNeeded >= 0.5f)
 			{
-				text.AppendLine().Append("GM_CycleDnaLeft".Translate(Mathf.RoundToInt(DnaReserved)));
+				text.AppendLine().Append("GM_CycleDnaLeft".Translate(Mathf.RoundToInt(DnaStillNeeded)));
+			}
+			if (dry && PowerOn)
+			{
+				text.AppendLine().Append("GM_CycleDry".Translate().Resolve().Colorize(ColorLibrary.RedReadable));
 			}
 			return text.ToString();
 		}
@@ -555,12 +584,36 @@ namespace GeneticMastery
 	/// </summary>
 	public class CompDnaTank : CompRefuelable
 	{
-		/// <summary>DNA free to spend: not already promised to the running cycle.</summary>
-		public float Available => Mathf.Max(0f, Fuel - (parent as Building_GeneSculpter)?.Pod.DnaReserved ?? Fuel);
+		/// <summary>
+		/// Why a cycle with this price can't start yet, or null. The tank doesn't have to hold all of it: filled to its target
+		/// level is enough, haulers bring the rest while the cycle runs. With no target, nobody does, so then it takes a full tank.
+		/// </summary>
+		public string? StartReason(int cost)
+		{
+			// Haulers stop when less than 1 is missing.
+			float full = (TargetFuelLevel > 0f ? TargetFuelLevel : Props.fuelCapacity) - 1f;
+			return TooLowReason(Mathf.CeilToInt(Mathf.Min(cost, full)));
+		}
 
-		/// <summary>Why the tank can't pay this cost, or null.</summary>
+		/// <summary>Why the tank can't pay this at once, or null.</summary>
 		public string? TooLowReason(int cost) =>
-			Available + 0.01f < cost ? "GM_TankTooLow".Translate(cost, Mathf.FloorToInt(Available)) : null;
+			Fuel + 0.01f < cost ? "GM_TankTooLow".Translate(cost, Mathf.FloorToInt(Fuel)) : null;
+
+		/// <summary>"960 DNA", and how much of it is still to be brought while the cycle runs, if it can start now.</summary>
+		public string CostLabel(int cost) =>
+			Fuel + 0.01f < cost && StartReason(cost) == null
+				? "GM_DnaCostTopUp".Translate(cost, Mathf.CeilToInt(cost - Fuel))
+				: "GM_DnaCost".Translate(cost);
+
+		public override void CompTick()
+		{
+			base.CompTick();
+			// The tank got smaller (setting): haulers would go on filling towards a level it can't reach.
+			if (parent.IsHashIntervalTick(250) && TargetFuelLevel > Props.fuelCapacity)
+			{
+				TargetFuelLevel = Props.fuelCapacity;
+			}
+		}
 
 		// Vanilla drops the remaining fuel as items here.
 		public override void PostDestroy(DestroyMode mode, Map previousMap)
@@ -585,11 +638,26 @@ namespace GeneticMastery
 		/// <summary>Total metabolism of the pawn's active genes.</summary>
 		public static int Metabolism(Pawn pawn) => pawn.genes?.GenesListForReading.Where(g => !g.Overridden).Sum(g => g.def.biostatMet) ?? 0;
 
-		/// <summary>Cycles that don't touch genes: the implant price of the pawn as they are, with a minimum.</summary>
-		public static int BodyCycleCost(Pawn pawn) => Math.Max(S.minBodyCycleCost, Complexity(pawn) * S.implantCumPerPoint);
+		/// <summary>DNA per day of work on someone of this complexity. Few genes still count as a few points.</summary>
+		public static int PricePerDay(int complexity) => Math.Max(S.minComplexity, complexity) * S.dnaPerPoint;
 
-		/// <summary>DNA per day to grow someone of this complexity; at least as much as complexity 5.</summary>
-		public static float GrowthDnaPerDay(int complexity) => Math.Max(5, complexity) * S.growthDnaPerPoint;
+		/// <summary>The one price rule: complexity x days. Uses a cycle's normal length, so speeding it up isn't cheaper.</summary>
+		public static int Price(int complexity, float days) => Mathf.RoundToInt(PricePerDay(complexity) * days);
+
+		/// <summary>
+		/// One tick of a running cycle: its share of what is still owed. With less than that in the tank, it uses what there
+		/// is and gets only that far. Returns the part of the share that was paid, 0 to 1.
+		/// </summary>
+		public static float PayStep(double owed, float left, float speed, float inTank, out double pay, out float progress)
+		{
+			float step = Mathf.Min(speed, left);
+			double share = left > 0f ? owed * step / left : owed;
+			// Rounding can leave a crumb unpaid at the end: don't wait for that.
+			float part = owed > 0.05 ? Mathf.Clamp01((float)(inTank / share)) : 1f;
+			pay = share * part;
+			progress = step * part;
+			return part;
+		}
 
 		/// <summary>DNA a prisoner yields: a base amount, plus some per trait and per point of complexity.</summary>
 		public static int ExtractionYield(Pawn pawn) => S.extractionBase

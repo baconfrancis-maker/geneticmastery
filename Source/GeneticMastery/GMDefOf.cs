@@ -16,6 +16,11 @@ namespace GeneticMastery
 		public static MemeDef GM_GeneticMastery = null!;
 		public static JobDef GM_ImplantGenepack = null!;
 		public static ThingDef GM_GeneSculpter = null!;
+		public static ThingDef GM_ShuttleWreckage = null!;
+		public static ThingDef GM_HypervirilityDrug = null!;
+
+		// Vanilla
+		public static ThingDef ShipChunkIncoming_SmallExplosion = null!;
 
 		// DNA-simulated vat children (DNASimulation.cs).
 		public static HediffDef GM_DNASimulated = null!;

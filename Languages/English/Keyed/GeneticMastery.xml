@@ -10,17 +10,21 @@
   <!-- Gene sculpter: menus -->
   <GM_SculptMenu>Gene sculpting...</GM_SculptMenu>
   <GM_SculptMenuDesc>Choose a colonist, then what the gene sculpter should do to them.\n\nYou can also select the colonist and right-click the gene sculpter. To extract a prisoner's DNA, select a colonist and right-click the prisoner.</GM_SculptMenuDesc>
-  <!-- {0} = cycle, {1} = DNA cost, {2} = duration -->
-  <GM_CycleOption>{0} ({1} DNA, {2})</GM_CycleOption>
+  <!-- {0} = cycle, {1} = GM_DnaCost or GM_DnaCostTopUp, {2} = duration -->
+  <GM_CycleOption>{0} ({1}, {2})</GM_CycleOption>
   <GM_DnaCost>{0} DNA</GM_DnaCost>
+  <GM_DnaCostTopUp>{0} DNA, {1} of it to be brought during the cycle</GM_DnaCostTopUp>
   <GM_CycleDnaLeft>DNA still needed: {0}</GM_CycleDnaLeft>
+  <GM_CycleDry>Paused: the cum tank is empty</GM_CycleDry>
+  <GM_CycleDryMessage>The gene sculpter's cum tank is empty. {PAWN_labelShort}'s cycle waits until someone refills it.</GM_CycleDryMessage>
+  <GM_FluidIncreaseMaxed>fluid is already grown to the limit (x{0})</GM_FluidIncreaseMaxed>
   <GM_GrowthDnaUse>DNA use: {0} per day</GM_GrowthDnaUse>
   <GM_InterruptCycleDesc>Stop the cycle and let the occupant out. The DNA used so far is lost, and the occupant will suffer biosculpting sickness.</GM_InterruptCycleDesc>
   <GM_CycleNeedsMeme>only for followers of an ideoligion with the {MEME} meme</GM_CycleNeedsMeme>
   <GM_CycleNoGenes>this pawn can't have genes</GM_CycleNoGenes>
   <GM_PodNotReady>the gene sculpter isn't ready</GM_PodNotReady>
   <GM_GrowthBusy>in use for growth</GM_GrowthBusy>
-  <GM_TankTooLow>needs {0} DNA, the tank has {1}</GM_TankTooLow>
+  <GM_TankTooLow>needs {0} DNA in the tank, it has {1}</GM_TankTooLow>
   <!-- Gene sculpter: gene implant -->
   <GM_NoGenepackLoaded>no genepack chosen</GM_NoGenepackLoaded>
   <GM_AlreadyHasGenes>already has every gene in it</GM_AlreadyHasGenes>
@@ -37,7 +41,7 @@
   <!-- Gene sculpter: xenogerm implant -->
   <GM_NoXenogermLoaded>no xenogerm chosen</GM_NoXenogermLoaded>
   <GM_NoXenogermsAvailable>No reachable xenogerms. Assemble one at a gene assembler.</GM_NoXenogermsAvailable>
-  <GM_ImplantXenogermConfirm>{PAWN_nameDef} will carry {XENOGERM} to the gene sculpter and spend about {DURATION} inside. This uses {COST} DNA. DNA rushes can shorten it. There is no xenogermination coma afterwards.</GM_ImplantXenogermConfirm>
+  <GM_ImplantXenogermConfirm>{PAWN_nameDef} will carry {XENOGERM} to the gene sculpter and spend about {DURATION} inside. This uses {COST}. DNA rushes can shorten it. There is no xenogermination coma afterwards.</GM_ImplantXenogermConfirm>
   <GM_XenogermImplanted>{PAWN_labelShort} came out of the gene sculpter changed: {1}.</GM_XenogermImplanted>
   <GM_EjectXenogerm>Eject xenogerm</GM_EjectXenogerm>
   <!-- Gene sculpter: gene removal -->
@@ -50,24 +54,28 @@
   <GM_GeneRemoved>{PAWN_labelShort} lost the {2} gene {1}.</GM_GeneRemoved>
   <!-- Gene sculpter: DNA extraction -->
   <GM_ExtractOption>Extract DNA (+{0} DNA, fatal)</GM_ExtractOption>
-  <GM_ExtractConfirm>The gene sculpter will extract all of {PAWN_nameDef}'s DNA. This kills {PAWN_objective} and adds {1} DNA to the tank (anything that doesn't fit is lost). Colonists may be upset, as with any killing of a prisoner.\n\nContinue?</GM_ExtractConfirm>
+  <GM_ExtractConfirm>The gene sculpter will extract all of {PAWN_nameDef}'s DNA. This kills {PAWN_objective} and adds {1} DNA to the tank (it has room for {2} now; anything that doesn't fit is lost). Colonists may be upset, as with any killing of a prisoner.\n\nContinue?</GM_ExtractConfirm>
   <GM_DnaExtracted>{PAWN_nameDef} died in the gene sculpter, yielding {1} DNA.</GM_DnaExtracted>
   <GM_ExtractPrisonersOnly>prisoners only</GM_ExtractPrisonersOnly>
   <GM_ExtractAdultsOnly>adults only</GM_ExtractAdultsOnly>
   <GM_NoFreeSculpter>no free, powered gene sculpter in reach</GM_NoFreeSculpter>
-  <!-- DNA rush. Desc args: {0} cost, {1} DNA in the tank, {2} current bonus %, {3} max bonus % -->
+  <!-- DNA rush. Desc args: {0} = one of the two payment lines, {1} current bonus %, {2} max bonus % -->
+  <GM_RushPaidOverCycle>Cost: {0} DNA, used up over the rest of the cycle.</GM_RushPaidOverCycle>
+  <GM_RushPaidNow>Cost: {0} DNA at once (the tank has {1}).</GM_RushPaidNow>
   <GM_RushPodLabel>DNA rush: +{0}% speed</GM_RushPodLabel>
-  <GM_RushPodDesc>Flood the machine with extra DNA to speed up the running cycle. Each rush adds 25% cycle speed until the cycle ends.\n\nCurrent bonus: +{2}% (up to +{3}%).\nCost: {0} DNA (the tank has {1} to spare).</GM_RushPodDesc>
+  <GM_RushPodDesc>Flood the machine with extra DNA to speed up the running cycle. Each rush adds 25% cycle speed until the cycle ends, for 25% of the cycle's price.\n\nCurrent bonus: +{1}% (up to +{2}%).\n{0}</GM_RushPodDesc>
   <GM_RushPodInspect>DNA rush: +{0}% cycle speed</GM_RushPodInspect>
   <GM_RushVatLabel>DNA rush: +{0}% learning</GM_RushVatLabel>
-  <GM_RushVatDesc>Feed extra DNA to the simulator. It builds a simulated world for the child inside to live and learn in.\n\nEach rush adds 25% learning: skill experience comes faster, and the child earns growth points (more trait and passion choices at birthdays), which a growth vat normally doesn't give at all. Four rushes match a child raised outside with a full learning need, and a child who gets them before 13 gets the DNA-simulated backstories at 13 (+8 Social). Growth speed doesn't change. The bonus lasts until the child leaves.\n\nCurrent bonus: +{2}% (up to +{3}%).\nCost: {0} DNA (the tank has {1}).</GM_RushVatDesc>
+  <GM_RushVatDesc>Feed extra DNA to the simulator. It builds a simulated world for the child inside to live and learn in.\n\nEach rush adds 25% learning: skill experience comes faster, and the child earns growth points (more trait and passion choices at birthdays), which a growth vat normally doesn't give at all. Four rushes match a child raised outside with a full learning need, and a child who gets them before 13 gets the DNA-simulated backstories at 13 (+8 Social). Growth speed doesn't change. The bonus lasts until the child leaves. A rush costs as much as the child uses in a day.\n\nCurrent bonus: +{1}% (up to +{2}%).\n{0}</GM_RushVatDesc>
   <GM_RushVatInspect>DNA simulation: +{0}% learning</GM_RushVatInspect>
   <GM_RushMaxed>already at the maximum bonus (+{0}%)</GM_RushMaxed>
   <!-- Sex part info card -->
   <GM_StatPartFluidMultiplier>Fluid multiplier (part)</GM_StatPartFluidMultiplier>
-  <GM_StatPartFluidMultiplierDesc>This part's own fluid multiplier. It belongs to the part, so it moves with it when the part is transplanted.\n\nRolled at random (about x0.75 to x1.25) when the part is made, then multiplied by fluid increase biosculpter cycles, fluid genes (much fluid, very much fluid, evergrowth) and lecithin. Cumpilation's fluid reset cycle sets it back to the part type's base value.</GM_StatPartFluidMultiplierDesc>
+  <GM_StatPartFluidMultiplierDesc>This part's own fluid multiplier. It belongs to the part, so it moves with it when the part is transplanted.\n\nRolled at random (about x0.75 to x1.25) when the part is made, then grown by evergrowth and fluid increase cycles.</GM_StatPartFluidMultiplierDesc>
+  <GM_StatPawnFluidMultiplier>Fluid multiplier (pawn)</GM_StatPawnFluidMultiplier>
+  <GM_StatPawnFluidMultiplierDesc>What the pawn adds to this part right now: fluid genes (much fluid, very much fluid), blue balls, drained, and drugs like lecithin. It belongs to the pawn, so it works on a transplanted part at once.</GM_StatPawnFluidMultiplierDesc>
   <GM_StatTotalFluidMultiplier>Fluid multiplier (total)</GM_StatTotalFluidMultiplier>
-  <GM_StatTotalFluidMultiplierDesc>The multiplier actually used for this part's fluid amount: the part's own multiplier, times the part type's base value, the part's size, and the owner's body size and age (lower past 50). Lowered if the part would go over the most cum per orgasm (mod settings).</GM_StatTotalFluidMultiplierDesc>
+  <GM_StatTotalFluidMultiplierDesc>The multiplier actually used for this part's fluid amount: the part's own multiplier, times the pawn's, times the part type's base value, the part's size, and the owner's body size and age (lower past 50). Lowered if the part would go over the most cum per orgasm (mod settings).</GM_StatTotalFluidMultiplierDesc>
   <!-- Mod settings -->
   <GM_SettingsFabrication>Gene fabrication (gene assembler)</GM_SettingsFabrication>
   <GM_SettingsCycles>Gene sculpter</GM_SettingsCycles>
@@ -81,26 +89,24 @@
   <GM_SettingArchiteMultiplierDesc>Archite genes cost this many times the normal cum. Their archite capsules are paid on top.</GM_SettingArchiteMultiplierDesc>
   <GM_SettingFabricationWork>Work to fabricate: {0}</GM_SettingFabricationWork>
   <GM_SettingFabricationWorkDesc>Work amount of a fabrication bill. Vanilla xenogerm assembly is comparable.</GM_SettingFabricationWorkDesc>
-  <GM_SettingRequireMeme>Gene sculpter needs the Genetic Mastery meme</GM_SettingRequireMeme>
-  <GM_SettingRequireMemeDesc>When on, the gene sculpter can only be built, and the DNA rush only used, while the colony's primary ideoligion has the Genetic Mastery meme, and only pawns who follow it can start gene implants, gene removals and DNA extractions.</GM_SettingRequireMemeDesc>
+  <GM_SettingRequireMeme>Gene sculpter and hypervirility need the Genetic Mastery meme</GM_SettingRequireMeme>
+  <GM_SettingRequireMemeDesc>When on, the gene sculpter can only be built, and the DNA rush only used, while the colony's primary ideoligion has the Genetic Mastery meme, and only pawns who follow it can start gene implants, gene removals and DNA extractions. Hypervirility can only be made while one of the colony's ideoligions has the meme.</GM_SettingRequireMemeDesc>
   <GM_SettingCycleHours>Gene cycle length: {0}</GM_SettingCycleHours>
   <GM_SettingCycleHoursDesc>Base length of gene implant, gene removal and DNA extraction. Biosculpting: Accelerated, cleanliness and DNA rushes still change it. A xenogerm implant takes six times as long.</GM_SettingCycleHoursDesc>
-  <GM_SettingRushCumPerStep>DNA rush: {0} DNA per rush</GM_SettingRushCumPerStep>
-  <GM_SettingRushCumPerStepDesc>Each DNA rush pays this much from the tank and adds 25%: speed for a running cycle, learning for a growing child. 0 makes it free.</GM_SettingRushCumPerStepDesc>
+  <GM_SettingRushCostFactor>DNA rush price: {0}</GM_SettingRushCostFactor>
+  <GM_SettingRushCostFactorDesc>At x1, a rush costs 25% of the running cycle's price for +25% speed. For a growing child it costs one day of the child's DNA for +25% learning. x0 makes it free.</GM_SettingRushCostFactorDesc>
   <GM_SettingRushMaxSteps>DNA rush: at most {0} rushes</GM_SettingRushMaxSteps>
   <GM_SettingRushMaxStepsDesc>How many DNA rushes one cycle or one growing child can take. 8 rushes = +200%.</GM_SettingRushMaxStepsDesc>
-  <GM_SettingImplantCumPerPoint>DNA per complexity point: {0}</GM_SettingImplantCumPerPoint>
-  <GM_SettingImplantCumPerPointDesc>A gene implant costs this much DNA per point of the pawn's total complexity after the implant. Biosculpting cycles cost the same per point of the pawn's current complexity. 0 makes implants free.</GM_SettingImplantCumPerPointDesc>
-  <GM_SettingXenogermCostFactor>Xenogerm implant: {0} the implant price</GM_SettingXenogermCostFactor>
-  <GM_SettingXenogermCostFactorDesc>A xenogerm costs this many times the DNA of a gene implant per complexity point, because it does everything at once. It counts the pawn's germline and the xenogerm's genes.</GM_SettingXenogermCostFactorDesc>
+  <GM_SettingDnaPerPoint>DNA per complexity point and day: {0}</GM_SettingDnaPerPoint>
+  <GM_SettingDnaPerPointDesc>The price of everything except gene removal: this much x the pawn's genetic complexity x days. Biosculpting cycles count their normal length, a gene implant counts as 1 day, and a growing child pays it every day (an embryo twice as much). Speeding a cycle up doesn't make it cheaper. 0 makes all of it free.</GM_SettingDnaPerPointDesc>
+  <GM_SettingMinComplexity>Complexity counts as at least: {0}</GM_SettingMinComplexity>
+  <GM_SettingMinComplexityDesc>For pawns with few or no genes.</GM_SettingMinComplexityDesc>
+  <GM_SettingXenogermDays>A xenogerm implant counts as {0} days</GM_SettingXenogermDays>
+  <GM_SettingXenogermDaysDesc>For its price only. A gene implant counts as 1 day; a xenogerm costs more because it does everything at once. It counts the pawn's germline and the xenogerm's genes.</GM_SettingXenogermDaysDesc>
   <GM_SettingRemovalCostFactor>Removal cost: {0} of the fabrication cost</GM_SettingRemovalCostFactor>
   <GM_SettingRemovalCostFactorDesc>Removing a gene costs this share of the cum it takes to fabricate that gene, in DNA. 0% makes removal free.</GM_SettingRemovalCostFactorDesc>
   <GM_SettingTankCapacity>Cum tank size: {0}</GM_SettingTankCapacity>
-  <GM_SettingTankCapacityDesc>How much DNA each gene sculpter's tank holds. This caps the most expensive implant: with 10 DNA per point, 5000 allows up to complexity 500.</GM_SettingTankCapacityDesc>
-  <GM_SettingMinBodyCycleCost>Biosculpting: at least {0} DNA</GM_SettingMinBodyCycleCost>
-  <GM_SettingMinBodyCycleCostDesc>The lowest cost of a biosculpting cycle (medic, age reversal and so on), for pawns with few or no genes.</GM_SettingMinBodyCycleCostDesc>
-  <GM_SettingGrowthDnaPerPoint>Growth: {0} DNA per complexity point per day</GM_SettingGrowthDnaPerPoint>
-  <GM_SettingGrowthDnaPerPointDesc>What a growing child uses each day, counted as at least 5 complexity. An embryo uses twice as much. 0 makes growth free.</GM_SettingGrowthDnaPerPointDesc>
+  <GM_SettingTankCapacityDesc>How much DNA each gene sculpter's tank holds. A cycle can cost more than that: it starts once the tank is filled to its target level, and haulers top it up while the cycle runs.</GM_SettingTankCapacityDesc>
   <GM_SettingExtractionBase>DNA extraction: {0} DNA per prisoner</GM_SettingExtractionBase>
   <GM_SettingExtractionBaseDesc>What any prisoner yields at least.</GM_SettingExtractionBaseDesc>
   <GM_SettingExtractionPerTrait>DNA extraction: +{0} per trait</GM_SettingExtractionPerTrait>
@@ -113,16 +119,16 @@
   <GM_CatchRangeDesc>Catches the cum of sex within {0} cells in the same room: cum that lands outside (handjobs, titjobs, masturbation) and the spill of pawns too full to hold more. Select it to see the area.</GM_CatchRangeDesc>
   <GM_CleanRangeDesc>Also slowly cleans up cum within {0} cells (the outer area).</GM_CleanRangeDesc>
 
-  <GM_SettingsYield>Huge balls gene</GM_SettingsYield>
-  <GM_SettingYieldPerDay>Growth per day: {0}</GM_SettingYieldPerDay>
-  <GM_SettingYieldPerDayDesc>Added to the fluid multiplier of an adult carrier's penis every day. An average one starts at about x1.</GM_SettingYieldPerDayDesc>
-  <GM_SettingYieldMax>Grows up to: {0}</GM_SettingYieldMax>
-  <GM_SettingYieldMaxDesc>The gene stops at this fluid multiplier, not counting fluid genes (much fluid, very much fluid), which multiply on top. Parts that are already higher keep their value.</GM_SettingYieldMaxDesc>
+  <GM_SettingsVirile>Virile gene and hypervirility</GM_SettingsVirile>
+  <GM_SettingVirileSpeed>Blue balls and recovery speed: {0}</GM_SettingVirileSpeed>
+  <GM_SettingVirileSpeedDesc>How much faster blue balls fill up (normally 4 days) and drained wears off, for carriers of the virile gene and pawns on hypervirility. At x1 neither does anything.</GM_SettingVirileSpeedDesc>
 
   <GM_SettingsCumBalance>Cum balance (fixes to other mods)</GM_SettingsCumBalance>
   <GM_SettingsCumBalanceDesc>These patch flaws in Cumpilation, RJW Onahole Extension and RJW Genes that make some ways of collecting cum give far too much or almost nothing. Turn one off if its mod fixes it.</GM_SettingsCumBalanceDesc>
   <GM_SettingMaxCumPerOrgasm>Most cum per orgasm: {0}</GM_SettingMaxCumPerOrgasm>
   <GM_SettingMaxCumPerOrgasmDesc>One penis never makes more cum than this in a single orgasm, whatever genes, cycles and drugs are combined. The part's own fluid multiplier isn't changed, so a higher limit takes effect at once. 0 = no limit.</GM_SettingMaxCumPerOrgasmDesc>
+  <GM_SettingFluidIncreaseDays>Fluid increase cycle: {0} days of growth</GM_SettingFluidIncreaseDays>
+  <GM_SettingFluidIncreaseDaysDesc>One fluid increase cycle grows a pawn's fluid as much as this many days of evergrowth (RJW Genes) would, also for pawns without that gene. A penis grows 5% a day up to x100, a vagina 2.5% a day. Breasts get Cumpilation's x1.3 per cycle whatever this says.</GM_SettingFluidIncreaseDaysDesc>
   <GM_SettingMaxCumPerDevice>Most cum per device from one ejaculation: {0}</GM_SettingMaxCumPerDevice>
   <GM_SettingMaxCumPerDeviceDesc>One cum bucket or onahole bed catches at most this much cum from a single ejaculation. The rest goes to the next device in range, then to the floor. 0 = no limit.\n\nFor buckets this needs the "share one orgasm" fix below.</GM_SettingMaxCumPerDeviceDesc>
   <GM_SettingCbSpill>Full pawns spill the rest (RJW, Cumpilation)</GM_SettingCbSpill>
@@ -141,12 +147,6 @@
   <GM_SettingCbOverflowDesc>A pawn over full cumflation sprays the excess on the floor at a fraction of its worth. With this on, it is worth what leaking it would be and goes into the pawn's onahole bed collector or a cum bucket in range, if there is one.</GM_SettingCbOverflowDesc>
   <GM_SettingCbMutualMasturbation>Mutual masturbation fills cum buckets (Cumpilation)</GM_SettingCbMutualMasturbation>
   <GM_SettingCbMutualMasturbationDesc>Cumpilation catches cum from handjobs and masturbation but not from mutual masturbation. With this on, it does.</GM_SettingCbMutualMasturbationDesc>
-  <GM_SettingCbFluidFactorRefresh>Blue balls and drained update on orgasm (Cumpilation)</GM_SettingCbFluidFactorRefresh>
-  <GM_SettingCbFluidFactorRefreshDesc>An orgasm empties blue balls (up to x4 cum) and adds to drained, but Cumpilation only applies that to the cum amount about 33 seconds later, so the next orgasm in that window still got the old amount. With this on, it changes right at the orgasm.</GM_SettingCbFluidFactorRefreshDesc>
-  <GM_SettingCbFluidReset>Fluid reset keeps active genes (Cumpilation, RJW Genes)</GM_SettingCbFluidReset>
-  <GM_SettingCbFluidResetDesc>The fluid reset cycle wipes everything from a part's fluid multiplier, including bonuses that are still active. With this on, it sets the part to x1 and then applies the pawn's fluid genes, blue balls, drained and lecithin again. Use it after a penis transplant to make the pawn's genes work on the new part.</GM_SettingCbFluidResetDesc>
-  <GM_SettingCbFluidGenes>Fluid genes take their bonus back (RJW Genes)</GM_SettingCbFluidGenes>
-  <GM_SettingCbFluidGenesDesc>After reloading a save, RJW Genes forgets that its fluid genes (much fluid, very much fluid...) already changed a pawn. Removing the gene then left the bonus behind, and adding it again multiplied it a second time. With this on, it is remembered in the save, and the bonus is only taken back from the parts that got it.</GM_SettingCbFluidGenesDesc>
   <GM_SettingCbOnaholeBed>Onahole bed collector catches cum properly (RJW Onahole Extension)</GM_SettingCbOnaholeBed>
   <GM_SettingCbOnaholeBedDesc>The collector only caught cum from a pawn bound to the bed or standing next to it, so the user's cum often landed on the floor. With this on, it also catches the cum of whoever is having sex with the bound pawn, and catches the whole orgasm when it is not inside anyone and no cum bucket is in range.</GM_SettingCbOnaholeBedDesc>
   <GM_SettingCbLivingCumbucket>Living cumbucket empties as it produces (RJW Genes)</GM_SettingCbLivingCumbucket>
