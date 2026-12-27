@@ -35,11 +35,14 @@ namespace GeneticMastery
 		private static readonly Material IdleFront = Fluid(GeneSculpting.MilkWhite, 0.62f);
 		private static readonly Material Surface = Fluid(Color.white, 0.7f);
 		private static readonly Material MilkBack = Fluid(GeneSculpting.MilkWhite, 0.9f);
-		private static readonly Material MilkFront = Fluid(GeneSculpting.MilkWhite, 0.72f);
+		private static readonly Material MilkFront = Fluid(GeneSculpting.MilkWhite, 0.5f);
 		private static readonly Material MilkLight = Light(GeneSculpting.MilkWhite);
 		private static readonly Material RedBack = Fluid(GeneSculpting.ExtractionRed, 0.8f);
-		private static readonly Material RedFront = Fluid(GeneSculpting.ExtractionRed, 0.6f);
+		private static readonly Material RedFront = Fluid(GeneSculpting.ExtractionRed, 0.4f);
 		private static readonly Material RedLight = Light(GeneSculpting.ExtractionRed);
+
+		/// <summary>The back layer's height: behind the occupant, in front of the pod's dark background.</summary>
+		private const float BehindOccupant = -0.05f;
 
 		private static Material Light(Color color) =>
 			MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.MoteGlow, new Color(color.r, color.g, color.b, 0.2f));
@@ -229,7 +232,7 @@ namespace GeneticMastery
 			if (PodBusy && Pod.Occupant is { } occupant && occupant.ageTracker.Adult)
 			{
 				bool extracting = Pod.CurrentCycle is CompBiosculpterPod_ExtractDnaCycle;
-				DrawWindow(extracting ? RedBack : MilkBack, 0, SculpterWindow.Steps, -0.002f);
+				DrawWindow(extracting ? RedBack : MilkBack, 0, SculpterWindow.Steps, BehindOccupant);
 				DrawWindow(extracting ? RedFront : MilkFront, 0, SculpterWindow.Steps, Altitudes.AltInc * 0.2f);
 				DrawWindow(extracting ? RedLight : MilkLight, 0, SculpterWindow.Steps, Altitudes.AltInc * 0.3f);
 				return;
@@ -243,7 +246,7 @@ namespace GeneticMastery
 			int level = Mathf.RoundToInt(Mathf.Clamp01(Tank.Fuel / full) * SculpterWindow.Steps);
 			if (level > 0)
 			{
-				DrawWindow(IdleBack, 0, level, -0.002f);
+				DrawWindow(IdleBack, 0, level, BehindOccupant);
 				DrawWindow(IdleFront, 0, level, Altitudes.AltInc * 0.2f);
 				if (level < SculpterWindow.Steps)
 				{

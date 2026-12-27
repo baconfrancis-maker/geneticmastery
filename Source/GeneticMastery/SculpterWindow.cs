@@ -32,13 +32,14 @@ namespace GeneticMastery
 			(21, 76, 115), (23, 73, 118), (25, 71, 120), (62, 71, 120), (65, 76, 115), (69, 77, 114), (86, 77, 114));
 		private static readonly Row[] North = Outline(96, 64, (17, 90, 101), (18, 84, 107), (19, 80, 111), (20, 78, 113),
 			(58, 77, 114), (61, 76, 115), (64, 72, 119), (89, 72, 119));
-		private static readonly Row[] East = Outline(64, 96, (63, 21, 100), (93, 21, 100));
+		private static readonly Row[] East = Outline(64, 96, (60, 20, 60), (61, 20, 62), (63, 20, 64), (63, 20, 100),
+			(93, 20, 100), (93, 20, 64), (95, 20, 60), (97, 20, 57), (98.5f, 20, 56));
 		// Vanilla mirrors the east texture.
 		private static readonly Row[] West = East.Select(r => new Row(r.z, -r.right, -r.left)).ToArray();
 
 		private static readonly Dictionary<(int rot, int from, int to), Mesh> Meshes = new Dictionary<(int, int, int), Mesh>();
 
-		private static Row[] Outline(float centreX, float centreY, params (int y, int left, int right)[] pixels) =>
+		private static Row[] Outline(float centreX, float centreY, params (float y, int left, int right)[] pixels) =>
 			pixels.Select(p => new Row((centreY - p.y) / 64f, (p.left - centreX) / 64f, (p.right - centreX) / 64f)).ToArray();
 
 		/// <summary>The part of the window between two fill heights, 0 (bottom) to <see cref="Steps"/> (top).</summary>
