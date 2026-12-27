@@ -158,7 +158,7 @@ Shared base `CompBiosculpterPod_GeneCycle`: the meme rule (setting) and the DNA 
   go under `GeneTuning.BiostatRange.min`. Cost = the price rule on the total complexity after the implant, for 1 day.
 - `CompBiosculpterPod_RemoveGeneCycle` (key `gm_removeXenogene`): takes a xenogene or an endogene (`germline` flag, saved
   as `gmRemoveGermline`, since a pawn can have one def in both lists). Cost = fabrication cost x removal factor.
-- `CompBiosculpterPod_ExtractDnaCycle` (key `gm_extractDna`): adult prisoners only, ordered by right-clicking the prisoner
+- `CompBiosculpterPod_ExtractDnaCycle` (key `gm_extractDna`): adult prisoners only, not with `XenogermReplicating`, ordered by right-clicking the prisoner
   (`FloatMenuOptionProvider_ExtractDna`; vanilla finds providers by subclass) through vanilla's carry job. The meme is
   checked on the hauler. It kills the prisoner on the last tick and adds `ExtractionYield`, up to the tank's capacity;
   thoughts as for `PawnExecutionKind.OrganHarvesting`.

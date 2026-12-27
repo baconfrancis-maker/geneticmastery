@@ -58,6 +58,8 @@
   <GM_DnaExtracted>{PAWN_nameDef} died in the gene sculpter, yielding {1} DNA.</GM_DnaExtracted>
   <GM_ExtractPrisonersOnly>prisoners only</GM_ExtractPrisonersOnly>
   <GM_ExtractAdultsOnly>adults only</GM_ExtractAdultsOnly>
+  <GM_ExtractRegrowing>genes regrowing ({0} left)</GM_ExtractRegrowing>
+  <GM_ExtractRegrowingNoTime>genes regrowing</GM_ExtractRegrowingNoTime>
   <GM_NoFreeSculpter>no free, powered gene sculpter in reach</GM_NoFreeSculpter>
   <!-- DNA rush. Desc args: {0} = one of the two payment lines, {1} current bonus %, {2} max bonus % -->
   <GM_RushPaidOverCycle>Cost: {0} DNA, used up over the rest of the cycle.</GM_RushPaidOverCycle>

@@ -67,6 +67,7 @@ The vanilla buildings are untouched again.
   - Before: a flat 10 x complexity for any biosculpting cycle, so bioregeneration (25 days) cost the same as medic (6).
 - **DNA extraction (author):** the way in for colonies without cum. A prisoner dies for 100 DNA + 25 per trait + 10 per
   complexity point. Prisoners only, adults only, confirmed first; colonists react as to organ harvesting.
+  Not while their genes are regrowing: new genes have to manifest first (author, 2026-12-27).
 - **DNA rush:** the former cum rush: +25%, at most 8. Cycle speed, or learning for a growing child. Costs 25% of the cycle's
   price, so all 8 give three times the speed for three times the DNA (author, 2026-12-27; was 100 flat); for a child one day's
   DNA. Its price joins what the cycle still owes. Extraction rushes are paid at once, or an empty tank could never be filled.

@@ -154,6 +154,7 @@ For a colony without enough cum. Select a colonist who follows the meme, right-c
 the tank is fuller.
 - **Yield:** 100 DNA, +25 per trait and +10 per point of gene complexity. What doesn't fit in the tank is lost; the
   confirmation tells you how much room there is.
+- **Not while their genes are regrowing** (after a xenogerm or a gene extraction). The menu shows how long is left.
 - Colonists may be upset, as when a prisoner is killed for their organs.
 
 ### Growing children and embryos

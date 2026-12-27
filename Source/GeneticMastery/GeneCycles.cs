@@ -412,7 +412,20 @@ namespace GeneticMastery
 			{
 				return "GM_ExtractPrisonersOnly".Translate();
 			}
-			return biosculptee.ageTracker.Adult ? base.CannotUseReason(hauler, biosculptee) : "GM_ExtractAdultsOnly".Translate();
+			if (!biosculptee.ageTracker.Adult)
+			{
+				return "GM_ExtractAdultsOnly".Translate();
+			}
+			// "Genes regrowing", after an implanted xenogerm or a vanilla gene extraction: nothing stable to take yet.
+			Hediff? regrowing = biosculptee.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.XenogermReplicating);
+			if (regrowing != null)
+			{
+				int ticks = regrowing.TryGetComp<HediffComp_Disappears>()?.ticksToDisappear ?? 0;
+				return ticks > 0
+					? "GM_ExtractRegrowing".Translate(ticks.ToStringTicksToPeriod())
+					: "GM_ExtractRegrowingNoTime".Translate();
+			}
+			return base.CannotUseReason(hauler, biosculptee);
 		}
 
 		public void Order(Pawn hauler, Pawn prisoner)
