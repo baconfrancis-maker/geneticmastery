@@ -91,8 +91,8 @@
   <GM_SettingArchiteMultiplierDesc>Archite genes cost this many times the normal cum. Their archite capsules are paid on top.</GM_SettingArchiteMultiplierDesc>
   <GM_SettingFabricationWork>Work to fabricate: {0}</GM_SettingFabricationWork>
   <GM_SettingFabricationWorkDesc>Work amount of a fabrication bill. Vanilla xenogerm assembly is comparable.</GM_SettingFabricationWorkDesc>
-  <GM_SettingRequireMeme>Gene sculpter and hypervirility need the Genetic Mastery meme</GM_SettingRequireMeme>
-  <GM_SettingRequireMemeDesc>When on, the gene sculpter can only be built, and the DNA rush only used, while the colony's primary ideoligion has the Genetic Mastery meme, and only pawns who follow it can start gene implants, gene removals and DNA extractions. Hypervirility can only be made while one of the colony's ideoligions has the meme.</GM_SettingRequireMemeDesc>
+  <GM_SettingRequireMeme>Gene sculpter and hypervirility pill need the Genetic Mastery meme</GM_SettingRequireMeme>
+  <GM_SettingRequireMemeDesc>When on, the gene sculpter can only be built, and the DNA rush only used, while the colony's primary ideoligion has the Genetic Mastery meme, and only pawns who follow it can start gene implants, gene removals and DNA extractions. Hypervirility pills can only be made while one of the colony's ideoligions has the meme.</GM_SettingRequireMemeDesc>
   <GM_SettingCycleHours>Gene cycle length: {0}</GM_SettingCycleHours>
   <GM_SettingCycleHoursDesc>Base length of gene implant, gene removal and DNA extraction. Biosculpting: Accelerated, cleanliness and DNA rushes still change it. A xenogerm implant takes six times as long.</GM_SettingCycleHoursDesc>
   <GM_SettingRushCostFactor>DNA rush price: {0}</GM_SettingRushCostFactor>

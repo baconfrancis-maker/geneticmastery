@@ -7,7 +7,7 @@
   <IdeoPresetDef>
     <defName>GM_GeneticMasters</defName>
     <label>genetic masters</label>
-    <description>Humanity must evolve itself to perfection. The genome is something to be perfected, one gene at a time.\n\nUnlocks the gene sculpter, which implants and removes single genes, and the drug hypervirility.</description>
+    <description>Humanity must evolve itself to perfection. The genome is something to be perfected, one gene at a time.\n\nUnlocks the gene sculpter, which implants and removes single genes, and the hypervirility pill.</description>
     <categoryDef>Strong</categoryDef>
     <memes>
       <li>GM_GeneticMastery</li>

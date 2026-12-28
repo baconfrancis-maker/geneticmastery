@@ -26,7 +26,8 @@
     <requiredCapacities>
       <li>Manipulation</li>
     </requiredCapacities>
-    <canBeDoneByMechs>false</canBeDoneByMechs>
+    <!-- Vanilla says false for its vat; a colony whose only pawn can't haul needs its lifters to do this. -->
+    <canBeDoneByMechs>true</canBeDoneByMechs>
   </WorkGiverDef>
 
   <WorkGiverDef>

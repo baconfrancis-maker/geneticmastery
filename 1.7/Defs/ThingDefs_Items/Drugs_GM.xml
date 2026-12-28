@@ -6,8 +6,8 @@
        Vanilla's yayo graphic, tinted, like lecithin. -->
   <ThingDef ParentName="MakeableDrugBase">
     <defName>GM_HypervirilityDrug</defName>
-    <label>hypervirility</label>
-    <description>A supplement for the testicles. For 3 days they swell up again within a day of being emptied, four times as fast as normal, and recover from overuse just as quickly. It is not addictive.\n\nThe formula is a secret. No trader has ever heard of it.\n\nAdds to the virile gene: together they work seven times as fast. A second dose lasts longer, but isn't stronger. Only works on adults with a penis.</description>
+    <label>hypervirility pill</label>
+    <description>A pill for the testicles. For 3 days they swell up again within a day of being emptied, four times as fast as normal, and recover from overuse just as quickly. It is not addictive.\n\nThe formula is a secret. No trader has ever heard of it.\n\nAdds to the virile gene: together they work seven times as fast. A second dose lasts longer, but isn't stronger. Only works on adults with a penis.</description>
     <descriptionHyperlinks>
       <HediffDef>GM_Hypervirility</HediffDef>
     </descriptionHyperlinks>
@@ -50,6 +50,8 @@
       </recipeUsers>
       <soundWorking>Recipe_Drug</soundWorking>
       <displayPriority>1851</displayPriority>
+      <!-- Lists the pill under drug production on the research screen. The meme lock below comes on top. -->
+      <researchPrerequisite>DrugProduction</researchPrerequisite>
       <!-- Only craftable with our meme. Cleared by GMSettings.ApplyToDefs while the "needs the meme" setting is off. -->
       <memePrerequisitesAny>
         <li>GM_GeneticMastery</li>

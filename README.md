@@ -33,7 +33,7 @@ Modders and the curious: see [docs/TECHNICAL.md](docs/TECHNICAL.md) for how it w
 | **DNA rush** | Pay extra DNA to speed up a running cycle, or to boost the learning of a growing child. |
 | **Fluid bonuses follow the pawn** | Fluid genes, blue balls and drugs work on whatever penis a pawn has, so a transplant loses only what was grown. |
 | **Virile gene** | An adult carrier's balls fill up in 1 day instead of 4, and recover from overuse four times as fast. |
-| **Hypervirility** | A drug with the same effect for 3 days. Not addictive. Made at the drug lab, only with the Genetic Mastery meme. |
+| **Hypervirility pill** | A drug with the same effect for 3 days. Not addictive. Made at the drug lab after researching drug production, only with the Genetic Mastery meme. |
 | **Cum nutrition** | Cum is tasty food, two cum digestion genes and two matching artificial stomachs. |
 | **The Mad Scientist** | A Mechanitor-style scenario with everything this mod needs researched from the start. |
 | **Ideoligion preset** | *Genetic masters*: a preset built on the Genetic Mastery meme. |
@@ -66,7 +66,7 @@ Transhumanist or Flesh Purity, and it requires one of these precepts:
 
 Accelerated biosculpting is a good pick, because it speeds up every gene sculpter cycle.
 
-The meme unlocks the gene sculpter, the drug *hypervirility*, transhumanist floors, the sleep accelerator and the neural supercharger, and gives
+The meme unlocks the gene sculpter, the *hypervirility pill*, transhumanist floors, the sleep accelerator and the neural supercharger, and gives
 a techist style. Only followers of the meme can implant or remove genes and extract DNA (you can turn the meme
 requirement off in the settings).
 
@@ -167,6 +167,8 @@ A **DNA rush** here costs as much as the child uses in a day and adds **+25% lea
 
 Growth speed is unchanged.
 
+A child who can't walk in on their own is brought by a hauler. Unlike with the vanilla vat, a **lifter** can do it too.
+
 **Backstories:** with 4+ rushes, a pawn who grows up in the machine gets the *DNA-simulated* childhood and adulthood
 backstories: +8 Social in total.
 
@@ -189,8 +191,8 @@ escaped to a new world with two mechanoids.
 - **Research:** Electricity, Batteries, Basic Mechtech and **Xenogermination**: enough for the gene assembler and the
   gene sculpter. Unlike in the Mechanitor start, Microelectronics is left to research, and so are Gene Processor and
   Archogenetics.
-- **Items:** the Mechanitor start's (900 steel, 100 plasteel, 55 components, 1000 silver, ...), plus **10 doses of
-  hypervirility** (30 days, at one dose every 3 days).
+- **Items:** the Mechanitor start's (900 steel, 100 plasteel, 55 components, 1000 silver, ...), plus **10 hypervirility
+  pills** (30 days, at one pill every 3 days).
 - **The first days** hold a few surprises.
 - **The world dislikes you:** every faction except permanent enemies starts at **−50 goodwill**. That is still neutral,
   so traders and quests come, but it takes little to turn a faction hostile. Gifts and quests win them back. Pirates
@@ -209,7 +211,7 @@ the same fluid output, so they stack:
 |---|---|---|
 | *Much fluid* / *very much fluid* gene (rjw-genes) | x3 / **x15** | always on, for any penis or vagina the pawn has |
 | *Evergrowth* gene (rjw-genes) | grows the penis to max size (x2) in ~5 days, then x1.05 fluid per day | its own growth stops at **x100**, after about 94 days. Everything else multiplies on top: with very much fluid **x1500** |
-| *Virile* gene or *hypervirility* (this mod) | blue balls (up to **x4** cum) are full after **1 day** instead of 4 | same maximum, reached more often; drained also wears off 4 times as fast. Adults only. Gene and drug together: **x7**, full in about 14 hours. More doses last longer, but aren't stronger |
+| *Virile* gene or *hypervirility pill* (this mod) | blue balls (up to **x4** cum) are full after **1 day** instead of 4 | same maximum, reached more often; drained also wears off 4 times as fast. Adults only. Gene and drug together: **x7**, full in about 14 hours. More pills last longer, but aren't stronger |
 | *Fluid increase* cycle (Cumpilation; gene sculpter or biosculpter pod) | **10 days of evergrowth** per cycle, permanent: **x1.63** | works with or without the evergrowth gene and shares its limit of x100, reached after 10 cycles. 2.25 days per cycle; accelerated biosculpting halves it |
 | *Lecithin* (Cumpilation, drug lab) | x1.5 for ~2 days | worth it only on a producer who orgasms often |
 
@@ -245,7 +247,7 @@ Options → Mod settings → **Genetic Mastery**. Every slider shows its default
 | Fabrication: cum per point / minimum cost | 100 / 100 |
 | Fabrication: archite cum multiplier | x2 |
 | Fabrication: work amount | 4000 |
-| Gene sculpter and hypervirility need the meme | on |
+| Gene sculpter and hypervirility pill need the meme | on |
 | Gene cycle length | 8 hours |
 | DNA rush: price | x1 (25% of the cycle's price; one day's DNA for a growing child; x0 = free) |
 | DNA rush: most rushes per cycle or growing child | 8 (+200%) |

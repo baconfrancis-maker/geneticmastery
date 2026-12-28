@@ -215,6 +215,7 @@ Decided 2026-12-08:
   same ingredients, not addictive, small overdose risk. A second dose adds 3 days, not strength. Gene and drug do add up (author): x7, full in about 14 hours, for a very active
   producer who also needs the sex drive to use it. Only followers of Genetic Mastery can make it (author, for the story);
   the meme setting covers that too. It is a secret (author): nobody buys or sells it, and it isn't in random loot.
+  Named "hypervirility pill" since 2026-12-28 and listed under drug production (author), still behind the meme.
 - **Fluid bonuses belong to the pawn, growth to the penis (2026-12-27, author):** much/very much fluid, blue balls, drained and
   lecithin are worked out live and never written on the part. A new penis gets them at once; an old one keeps only what
   evergrowth and fluid increase grew. "So it just works", without a fluid reset. This replaces four fixes: fluid genes after a

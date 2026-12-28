@@ -134,7 +134,8 @@ Currently applied to our two cum digestion genes (`1.7/Mods/RJWQuirks/Patches/Ge
   pod at startup, so cycles that mods patch onto it come along. It also fills vanilla's `cachedPodDefs` without our def,
   or "carry to biosculpter pod" would offer ours.
 - **Work givers** (`1.7/Defs/WorkGiverDefs/`): vanilla looks for growth vats by def, so enter, carry and embryo hauling
-  have subclasses or copies for our def.
+  have subclasses or copies for our def. Unlike vanilla's, the carry one allows mechs (`canBeDoneByMechs`), so a lifter
+  can bring a child when no colonist can haul.
 - **Build menu:** `PlaceWorker_GeneSculpter.IsBuildDesignatorVisible`, not the meme's `addDesignators`, so that the meme
   setting applies.
 - **Drawing (`DrawAt`):** the vanilla pod graphic, the embryo, then the vat's glass (`GrowthVatTop`, thinned to 30%, it is
@@ -200,7 +201,7 @@ settings window closes (`WriteSettings`).
 - `Cumpilation_Cum` preferability is set to `RawTasty`. Marked `incompatibleWith` the old `sugg.nutritious.cum`.
 
 ### Virile gene and hypervirility (`Virile.cs`)
-Gene `GM_RisingYield` / `Gene_RisingYield` (first names, both written in saves), label "virile"; drug `GM_HypervirilityDrug` with
+Gene `GM_RisingYield` / `Gene_RisingYield` (first names, both written in saves), label "virile"; drug `GM_HypervirilityDrug`, label "hypervirility pill" (recipe needs `DrugProduction` and the meme), with
 hediff `GM_Hypervirility` (`HediffComp_Virile`, 3 days per dose, no maximum severity). Both call
 `Virility.Tick`: every 250 ticks, for adults, it adds (`virileSpeed` - 1) times what Cumpilation itself does in that time, to
 `Cumpilation_BlueBalls` (rate read from the parts' `HediffComp_SpawnOtherHediffOverTime`, including its blocking by drained) and

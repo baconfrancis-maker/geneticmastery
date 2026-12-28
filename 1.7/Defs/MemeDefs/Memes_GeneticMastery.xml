@@ -7,7 +7,7 @@
   <MemeDef>
     <defName>GM_GeneticMastery</defName>
     <label>genetic mastery</label>
-    <description>Humanity must evolve itself to perfection.\n\nUnlocks the gene sculpter (after researching xenogenetics) and the drug hypervirility.</description>
+    <description>Humanity must evolve itself to perfection.\n\nUnlocks the gene sculpter (after researching xenogenetics) and the hypervirility pill (after researching drug production).</description>
     <!-- Vanilla xenogerm texture: the author preferred it over the generated art (2026-12-08). -->
     <iconPath>Things/Item/Special/Xenogerm</iconPath>
     <groupDef>Misc</groupDef>
